@@ -1,0 +1,137 @@
+    Finished `release` profile [optimized] target(s) in 3m 30s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hip_bridge-3464af0141ea3529)
+test result: ok. 132 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_cohere2moe-68e03a5f8e6ef1e3)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_deepseek4-7f188190606f1056)
+test result: ok. 100 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.18s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_diffusion-12e5d7b26230771f)
+test result: ok. 123 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_dots_ocr-68ca211d64f05cdc)
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_embeddinggemma2-8b8918b37460c94d)
+test result: ok. 71 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_gemma4-b3467378dd5bac4c)
+test result: ok. 50 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_inkling2-0cc95f2597990e4b)
+test result: ok. 312 passed; 0 failed; 23 ignored; 0 measured; 0 filtered out; finished in 1.14s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_lfm2_vl-1b44d6e4cb63d956)
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_lfm2moe-86f94c3262b0d050)
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_lfm3-cf2b027fc51cd6f8)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_lfm3_audio-ebb562b9731bdaff)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_lfm3_omni-33460b3ea4e7dbe7)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_lfm3_vl-8ff3d1502310a449)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_llama-0fa604b77ed470c2)
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_maple-dd1bafe84b67850d)
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_minimax-d41386e9914540b9)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_muse_glimmer-b3794ebfa756054d)
+test result: ok. 25 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_qwen2-5357ec273cd5a237)
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_qwen35-331af70ff807f802)
+test result: ok. 555 passed; 0 failed; 26 ignored; 0 measured; 0 filtered out; finished in 0.75s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_qwen35_embed-8b03668ab925f297)
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_qwen35_vl-4052738334e17c7b)
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_qwen4-5c09aab120081f03)
+test result: ok. 2603 passed; 0 failed; 10 ignored; 0 measured; 0 filtered out; finished in 2.31s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_raon-046ce6c1363d3a6c)
+test result: ok. 171 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_arch_toy-30a8f855bb3c512c)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_archcaps-fb22a822a721e739)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_atlas-f591ba9eec59c9cb)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_client-8782517a4f7cd502)
+test result: ok. 79 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.15s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_config-5350abc6f5bd9427)
+test result: ok. 408 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_conformance-f722991395fef536)
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_cpu-a980739e215a2028)
+test result: ok. 89 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.17s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_detect-248f3ec3d99d57d4)
+test result: ok. 51 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_dispatch-2a0c492420bfe0ae)
+test result: ok. 813 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 11.65s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_dispatch_tests-176ce65022f1d35c)
+test result: ok. 73 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_ds4_parent-65766d31135c0d89)
+test result: ok. 178 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.10s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_engine-afb471d2b769788e)
+test result: ok. 61 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_generate-237631f66e37bad0)
+test result: ok. 358 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_kernel_abi-1ba5ff659a92e6c4)
+test result: ok. 151 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_loader-647858a38b2c2ccd)
+test result: ok. 345 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.08s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_quantize-7d7d08ee83aa4caf)
+test result: ok. 107 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.85s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_reap-39b1cdba01a6e413)
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_registry-2eab303fcc62bd5e)
+test result: ok. 115 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_runtime-0ca1c82e29399178)
+test result: ok. 2208 passed; 0 failed; 20 ignored; 0 measured; 0 filtered out; finished in 25.93s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hipfire_xdna-6a60137cba2a63bb)
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/hsa_bridge-903822700c738a63)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/npu_tools-fef066a1b9049f2b)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/peacemaker_author-7aff632db81502c6)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/peacemaker_cdna-a02480b721bbcc75)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/peacemaker_ir-5bb6bc32c1213e19)
+test result: ok. 604 passed; 0 failed; 13 ignored; 0 measured; 0 filtered out; finished in 6.10s
+     Running unittests src/lib.rs (../q8g-target/release/deps/peacemaker_isa-b648daeec7eb7108)
+test result: ok. 333 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 63.62s
+     Running unittests src/lib.rs (../q8g-target/release/deps/peacemaker_lift-16489ef3028a15f9)
+test result: ok. 93 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.07s
+     Running unittests src/lib.rs (../q8g-target/release/deps/peacemaker_npu-ff4e728738752a54)
+test result: ok. 137 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.28s
+     Running unittests src/lib.rs (../q8g-target/release/deps/peacemaker_rip-e48b48313f1bdcc2)
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/peacemaker_x86-843f635721e0c575)
+test result: ok. 180 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/pm_census-4ed07941eb9a26c6)
+test result: ok. 203 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.16s
+     Running unittests src/lib.rs (../q8g-target/release/deps/radiowave-6eb4b71dff753bdd)
+test result: ok. 104 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running unittests src/lib.rs (../q8g-target/release/deps/railgun-15d88dbaab6de5a9)
+test result: ok. 422 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.47s
+     Running unittests src/lib.rs (../q8g-target/release/deps/railgun_cert-1fdea342e47e4140)
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+     Running unittests src/lib.rs (../q8g-target/release/deps/railgun_corpus-28aae165de028fab)
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+     Running unittests src/lib.rs (../q8g-target/release/deps/railgun_jitcorpus-544095e10ff5ea97)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running unittests src/lib.rs (../q8g-target/release/deps/rdna_compute-85e4873fc046b8ca)
+test result: ok. 1813 passed; 0 failed; 42 ignored; 0 measured; 0 filtered out; finished in 15.01s
+     Running unittests src/lib.rs (../q8g-target/release/deps/redline-0888749abb33754e)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/redline_dispatch-a4f270f7e488e9c1)
+test result: ok. 110 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/lib.rs (../q8g-target/release/deps/redline_rocr-65cf005b151ca21f)
+test result: ok. 101 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/lib.rs (../q8g-target/release/deps/saddle_core-6650218a537f1f8f)
+test result: ok. 252 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.16s
+     Running unittests src/lib.rs (../q8g-target/release/deps/saddle_lab-8ed4fb9800df7c56)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (../q8g-target/release/deps/saddle_quant-f9b47c2a46fb1448)
+test result: ok. 130 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running unittests src/lib.rs (../q8g-target/release/deps/va_bridge-ef733c9989bf1680)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

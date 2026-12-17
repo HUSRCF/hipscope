@@ -1,0 +1,6 @@
+    Finished `test` profile [unoptimized] target(s) in 1m 22s
+test bundle::session_pair::tests::pair_end_rows_cannot_be_published_at_a_boundary - should panic ... ok
+test bundle::session_pair::tests::staged_layout_matches_sequential_without_device_buffers ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 2596 filtered out; finished in 0.00s
+test dispatch::tests::kernarg_cross_check_rejects_params_order_mismatch - should panic ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1855 filtered out; finished in 0.00s

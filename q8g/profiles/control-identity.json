@@ -1,0 +1,10 @@
+{
+  "prompt_md5": "243e2c64fa7db53686dc0a1d58099654",
+  "arch": "gfx1151",
+  "model_md5": "0cb0e20294871733b6ff33d482aad72f",
+  "model": "qwen4-35b-a3b.mq4-xts-rtn-sym",
+  "head": "e595d65ff705c4ece9539033b4ed84ec3cfb790a",
+  "patch_md5": "78210090c5c109f956fb317b403dc3dd",
+  "daemon_md5": "65ce815ccbf7784dac798b1131c2b498",
+  "cli_md5": "b9d76dc873f49b3c4141ac83e6a3a82b"
+}

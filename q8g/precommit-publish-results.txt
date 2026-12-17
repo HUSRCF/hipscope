@@ -1,0 +1,35 @@
+== bash scripts/ci-gates.sh origin/beta ==
+== bash scripts/leanup-ratchets.sh ==
+== python3 scripts/check-crate-maps.py --check ==
+== python3 scripts/check-scratch-growth.py ==
+== python3 scripts/check-changelog.py ==
+== python3 scripts/check-conflict-markers.py ==
+== python3 scripts/check-selector-receipts.py ==
+== python3 scripts/check-env-docs.py ==
+== python3 scripts/flags-golden-extract.py ==
+== python3 scripts/check-unix-externs.py --self-test ==
+== python3 scripts/check-unix-externs.py ==
+== python3 scripts/test_qsa_mrope_position.py ==
+== python3 scripts/check-pins.py --self-test ==
+== python3 scripts/check-pins.py ==
+== python3 scripts/check-lifecycle.py ==
+== python3 scripts/check-mtp-parity-ratchet.py --self-test ==
+== python3 scripts/check-mtp-parity-ratchet.py fixture ==
+== python3 scripts/check-pm-code-end.py --self-test ==
+== python3 scripts/check-pm-generated-pins.py --self-test ==
+== python3 scripts/check-pm-generated-pins.py ==
+== python3 scripts/hw-gate/run.py --self-test ==
+== python3 scripts/device_mesh_matrix.py --self-test ==
+== python3 scripts/promotion-lane/lane.py --self-test ==
+== python3 scripts/promotion-lane/lane.py check ==
+== python3 scripts/check-attribution.py --self-test ==
+== bash scripts/ratchet-diff.sh origin/beta ==
+== python3 scripts/check-mtp-parity-ratchet.py guard --base origin/beta ==
+== python3 scripts/check-attribution.py --range origin/beta..HEAD ==
+== cargo deny check bans licenses sources ==
+bans ok, licenses ok, sources ok
+== cargo-fmt --all -- --check ==
+== bash scripts/ci-rustfmt-changed.sh ==
+== cargo clippy --workspace --all-targets --locked ==
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 34.81s
+pre-commit-ci: all checks passed.

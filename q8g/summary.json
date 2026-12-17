@@ -1,0 +1,397 @@
+{
+  "identity": {
+    "model": "qwen4-35b-a3b.mq4-xts-rtn-sym",
+    "model_md5": "0cb0e20294871733b6ff33d482aad72f",
+    "prompt_md5": "243e2c64fa7db53686dc0a1d58099654",
+    "base": "e595d65ff705c4ece9539033b4ed84ec3cfb790a",
+    "tree": "7beb5162bf386339833edfde57d37dc5e7832b79",
+    "hipfire-fill": "b9d76dc873f49b3c4141ac83e6a3a82b",
+    "daemon-fill": "0541cdabb694e5b590e3ebe2a6f6e485",
+    "hipfire-grid": "424c311ae6c543a57dc8cd4268f6679b",
+    "daemon-grid": "e56f551f0de50b07ccf33bba28caefd8",
+    "patch_md5": "4469e2e1d93eb0727c244be2dde0c5f3"
+  },
+  "answer_md5": "619fd115f1fbbdfaef6e59d0f7368ee5",
+  "timing": {
+    "32": {
+      "fill": {
+        "median": {
+          "first": 2986.6,
+          "decode_tps": 68.5,
+          "done": 3471.66,
+          "wall_tps": 9.2175,
+          "tau": 1.82,
+          "fast_ppt_pct": 65.5
+        },
+        "by_process": [
+          {
+            "first": 2986.9,
+            "decode_tps": 68.8,
+            "done": 3477.32,
+            "wall_tps": 9.2025,
+            "tau": 1.82,
+            "fast_ppt_pct": 65.9
+          },
+          {
+            "first": 2983.1,
+            "decode_tps": 67.3,
+            "done": 3471.66,
+            "wall_tps": 9.2175,
+            "tau": 1.82,
+            "fast_ppt_pct": 64.7
+          },
+          {
+            "first": 2986.6,
+            "decode_tps": 68.5,
+            "done": 3470.52,
+            "wall_tps": 9.2205,
+            "tau": 1.82,
+            "fast_ppt_pct": 65.5
+          }
+        ]
+      },
+      "grid": {
+        "median": {
+          "first": 2988.1,
+          "decode_tps": 76.5,
+          "done": 3427.43,
+          "wall_tps": 9.3364,
+          "tau": 1.82,
+          "fast_ppt_pct": 69.4
+        },
+        "by_process": [
+          {
+            "first": 2987.2,
+            "decode_tps": 76.2,
+            "done": 3429.33,
+            "wall_tps": 9.3313,
+            "tau": 1.82,
+            "fast_ppt_pct": 69.8
+          },
+          {
+            "first": 2989.4,
+            "decode_tps": 76.5,
+            "done": 3422.92,
+            "wall_tps": 9.3487,
+            "tau": 1.82,
+            "fast_ppt_pct": 59.1
+          },
+          {
+            "first": 2988.1,
+            "decode_tps": 76.5,
+            "done": 3427.43,
+            "wall_tps": 9.3364,
+            "tau": 1.82,
+            "fast_ppt_pct": 69.4
+          }
+        ]
+      },
+      "change": {
+        "first": 1.5,
+        "decode_tps": 8.0,
+        "done": -44.23,
+        "wall_tps": 0.1189,
+        "tau": 0.0,
+        "fast_ppt_pct": 3.9
+      },
+      "wall_speedup_pct": 1.29
+    },
+    "256": {
+      "fill": {
+        "median": {
+          "first": 3017.8477,
+          "gap": 145.9777,
+          "second": 3163.2303,
+          "rest": 2311.9048,
+          "done": 5498.8977,
+          "decode_tps": 103.4,
+          "wall_tps": 46.5548,
+          "tau": 2.4,
+          "events": 255
+        },
+        "by_process": [
+          {
+            "first": 3017.8477,
+            "gap": 145.539,
+            "second": 3163.2303,
+            "rest": 2310.4376,
+            "done": 5491.5023,
+            "decode_tps": 103.5,
+            "wall_tps": 46.6175,
+            "tau": 2.4,
+            "events": 255
+          },
+          {
+            "first": 3013.2246,
+            "gap": 146.1958,
+            "second": 3158.3652,
+            "rest": 2311.9048,
+            "done": 5498.8977,
+            "decode_tps": 103.4,
+            "wall_tps": 46.5548,
+            "tau": 2.4,
+            "events": 255
+          },
+          {
+            "first": 3020.186,
+            "gap": 145.9777,
+            "second": 3165.5333,
+            "rest": 2313.3019,
+            "done": 5501.2758,
+            "decode_tps": 103.4,
+            "wall_tps": 46.5347,
+            "tau": 2.4,
+            "events": 255
+          }
+        ]
+      },
+      "grid": {
+        "median": {
+          "first": 3010.4285,
+          "gap": 102.7044,
+          "second": 3113.0205,
+          "rest": 2318.0342,
+          "done": 5444.5592,
+          "decode_tps": 105.0,
+          "wall_tps": 47.0194,
+          "tau": 2.4,
+          "events": 255
+        },
+        "by_process": [
+          {
+            "first": 3010.7288,
+            "gap": 102.6751,
+            "second": 3113.2165,
+            "rest": 2321.696,
+            "done": 5444.5012,
+            "decode_tps": 104.8,
+            "wall_tps": 47.0199,
+            "tau": 2.4,
+            "events": 255
+          },
+          {
+            "first": 3010.4285,
+            "gap": 102.7044,
+            "second": 3113.0205,
+            "rest": 2317.6345,
+            "done": 5446.4931,
+            "decode_tps": 105.0,
+            "wall_tps": 47.0027,
+            "tau": 2.4,
+            "events": 255
+          },
+          {
+            "first": 3010.0975,
+            "gap": 103.0887,
+            "second": 3112.6933,
+            "rest": 2318.0342,
+            "done": 5444.5592,
+            "decode_tps": 105.0,
+            "wall_tps": 47.0194,
+            "tau": 2.4,
+            "events": 255
+          }
+        ]
+      },
+      "change": {
+        "first": -7.4192,
+        "gap": -43.2733,
+        "second": -50.2098,
+        "rest": 6.1294,
+        "done": -54.3385,
+        "decode_tps": 1.6,
+        "wall_tps": 0.4646,
+        "tau": 0.0,
+        "events": 0
+      },
+      "wall_speedup_pct": 0.998
+    }
+  },
+  "phases": {
+    "host_trunk_ms": [
+      2969.3124,
+      2974.3826,
+      5.0702
+    ],
+    "host_head_ms": [
+      10.7352,
+      7.2271,
+      -3.5081
+    ],
+    "event_head_ms": [
+      131.7638,
+      81.4289,
+      -50.3349
+    ],
+    "wait_ms": [
+      120.8605,
+      73.7113,
+      -47.1492
+    ],
+    "edge_count": [
+      1053.0,
+      1053.0,
+      0.0
+    ],
+    "first": [
+      3104.3465,
+      3059.674,
+      -44.6725
+    ],
+    "second": [
+      3134.0923,
+      3090.1239,
+      -43.9684
+    ],
+    "gap": [
+      29.7459,
+      30.1348,
+      0.3889
+    ],
+    "rest": [
+      299.5419,
+      298.4932,
+      -1.0487
+    ],
+    "done": [
+      3467.3704,
+      3422.0797,
+      -45.2907
+    ],
+    "tau": [
+      1.82,
+      1.82,
+      0.0
+    ],
+    "cycles": [
+      11,
+      11,
+      0
+    ],
+    "phase_broadcast": [
+      0.9995,
+      0.9878,
+      -0.0117
+    ],
+    "phase_embed": [
+      1.0795,
+      1.0495,
+      -0.03
+    ],
+    "phase_fc_embedding": [
+      18.3274,
+      8.5942,
+      -9.7332
+    ],
+    "phase_fc_hidden": [
+      72.7126,
+      31.0551,
+      -41.6575
+    ],
+    "phase_hc_down": [
+      1.0775,
+      1.0813,
+      0.0038
+    ],
+    "phase_hc_gemv_down": [
+      9.1779,
+      9.2749,
+      0.097
+    ],
+    "phase_hc_mix": [
+      0.9431,
+      0.9632,
+      0.0201
+    ],
+    "phase_hc_up": [
+      8.2728,
+      8.4553,
+      0.1825
+    ],
+    "phase_head": [
+      0.5112,
+      0.4692,
+      -0.042
+    ],
+    "phase_hidden_norm": [
+      1.6246,
+      1.6391,
+      0.0145
+    ],
+    "phase_pool": [
+      0.5396,
+      0.5323,
+      -0.0073
+    ],
+    "phase_qsa_index": [
+      5.3582,
+      5.7016,
+      0.3434
+    ],
+    "phase_qsa_k": [
+      5.1307,
+      5.2233,
+      0.0926
+    ],
+    "phase_qsa_kv": [
+      0.7759,
+      0.791,
+      0.0151
+    ],
+    "phase_qsa_proj": [
+      0.1871,
+      0.1864,
+      -0.0007
+    ],
+    "phase_qsa_v": [
+      5.1469,
+      5.2462,
+      0.0993
+    ],
+    "phase_trunk": [
+      2968.9783,
+      2973.4707,
+      4.4924
+    ],
+    "window_ms": [
+      29.7035,
+      30.0536,
+      0.3501
+    ],
+    "accepted": [
+      3,
+      3,
+      0
+    ],
+    "k": [
+      3,
+      3,
+      0
+    ],
+    "win_verify": [
+      25.9669,
+      26.1156,
+      0.1487
+    ],
+    "win_accept": [
+      0.0071,
+      0.0069,
+      -0.0002
+    ],
+    "win_mtp_commit": [
+      0.4127,
+      0.4163,
+      0.0036
+    ],
+    "win_commit": [
+      0.0204,
+      0.0197,
+      -0.0007
+    ],
+    "gpu_minus_submit": [
+      120.8884,
+      73.7265,
+      -47.1619
+    ]
+  }
+}
