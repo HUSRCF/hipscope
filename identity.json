@@ -1,0 +1,24 @@
+{
+  "arms": {
+    "A1": {
+      "sha256": "7af50bcfd2ca687100e07a186b0f80b12627063c4c0aac36f3b6a7d90b3d77e4",
+      "commit": "30d9d116c16017f1fca4a1f02a55bbab156f6a4b"
+    },
+    "B": {
+      "sha256": "aaebddaa519b578842972ca2f7f87e3ec5026bfef622dd6d62499301d589ea69",
+      "commit": "d30650ad2afa96d92a4f821fe0623fd565cb339f"
+    },
+    "A2": {
+      "sha256": "7af50bcfd2ca687100e07a186b0f80b12627063c4c0aac36f3b6a7d90b3d77e4",
+      "commit": "30d9d116c16017f1fca4a1f02a55bbab156f6a4b"
+    }
+  },
+  "model": {
+    "name": "qwen3.8-27b-vision.hfq",
+    "sha256": "269457cb42adc9d2fd20b33d2911e1b3015a30ef2033927f500c7fbe508753c9"
+  },
+  "images": {
+    "doge.jpeg": "4ab70bcb55ddd942b81485aeb04747531c265778280bf4ca89debbe84209ff41",
+    "doge_napping.png": "7c114d46d0433c64f69a7e9b7424688c8a54db6ac80d7034df544feb2808d23a"
+  }
+}

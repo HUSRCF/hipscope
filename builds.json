@@ -1,0 +1,160 @@
+{
+  "A": {
+    "commit": "30d9d116c16017f1fca4a1f02a55bbab156f6a4b",
+    "git_tree": "938308f97901d2108dae19e631721c36d1f94154",
+    "git_archive_tar_sha256": "7f81f6d1c9ff5b428591c770d2e0c35fc8e0ad92275ef1a2a508a0415108d593",
+    "cargo_lock_sha256": "869c11ddb56b2276fd18d258d27655469363aff33937aae612d05f247fc0c4a6",
+    "cargo_config_sha256": "30594738eae388a85046f2c02f381a20aaedff0f0111f29f1ac42bba03d4daf4",
+    "merger_rs_sha256": "f4448d7174e19115b07493308d98f90129eec6ef18353e40bc16c6fc4c164496",
+    "original": {
+      "size": 7962416,
+      "sha256": "7af50bcfd2ca687100e07a186b0f80b12627063c4c0aac36f3b6a7d90b3d77e4",
+      "build_id": "3f572f29d06f3e7f8ce75c1b5112fa20cdfe24a6",
+      "comment": "String dump of section '.comment':\n  [     1]  GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\n  [    2e]  rustc version 1.99.1 (58cf8f9c3 2026-10-13)\n  [    5a]  Linker: LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145)"
+    },
+    "reference": {
+      "size": 7962416,
+      "sha256": "7af50bcfd2ca687100e07a186b0f80b12627063c4c0aac36f3b6a7d90b3d77e4",
+      "build_id": "3f572f29d06f3e7f8ce75c1b5112fa20cdfe24a6",
+      "comment": "String dump of section '.comment':\n  [     1]  GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\n  [    2e]  rustc version 1.99.1 (58cf8f9c3 2026-10-13)\n  [    5a]  Linker: LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145)"
+    },
+    "cmp_exit": 0,
+    "build": {
+      "argv": [
+        "cargo",
+        "build",
+        "--offline",
+        "--release",
+        "--locked",
+        "-p",
+        "hipfire-arch-qwen35-vl",
+        "--features",
+        "lab",
+        "--example",
+        "vl_tower_dump"
+      ],
+      "cwd": "<src>/A",
+      "env": {
+        "CARGO_BUILD_JOBS": "12",
+        "CARGO_HOME": "/home/<user>/.cargo",
+        "CARGO_TARGET_DIR": "<work>/pinned-A/target",
+        "HIPFIRE_BUILD_COMMIT_OVERRIDE": "30d9d116c16017f1fca4a1f02a55bbab156f6a4b",
+        "HOME": "<work>/pinned-A/home",
+        "LANG": "C.UTF-8",
+        "PATH": "/home/<user>/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin:<work>/gcc-old/usr/bin:/usr/bin:/opt/rocm/bin",
+        "ROCM_PATH": "/opt/rocm",
+        "TMPDIR": "<work>/pinned-A/tmp"
+      }
+    },
+    "diagnostic_current_cc": {
+      "elf": {
+        "size": 7962416,
+        "sha256": "f287f2e0a725043ef29807533986b04f7049659689e29d7fc1191a45efd88933",
+        "build_id": "30cd546033c862b8dc3ff4f5e17fa6d879078f75",
+        "comment": "String dump of section '.comment':\n  [     1]  GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0\n  [    2e]  rustc version 1.99.1 (58cf8f9c3 2026-10-13)\n  [    5a]  Linker: LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145)"
+      },
+      "different_byte_offsets": [
+        812,
+        813,
+        814,
+        815,
+        816,
+        817,
+        818,
+        819,
+        820,
+        821,
+        822,
+        823,
+        824,
+        825,
+        826,
+        827,
+        828,
+        829,
+        830,
+        831,
+        5760140
+      ]
+    }
+  },
+  "B": {
+    "commit": "d30650ad2afa96d92a4f821fe0623fd565cb339f",
+    "git_tree": "4fb73e85677b7f7ac381c60605f840a254d31e28",
+    "git_archive_tar_sha256": "141c7003b98d1e7c7613ea68c7fdf10d860f5f8a8c7bab30c51a47ff8dcfb618",
+    "cargo_lock_sha256": "869c11ddb56b2276fd18d258d27655469363aff33937aae612d05f247fc0c4a6",
+    "cargo_config_sha256": "30594738eae388a85046f2c02f381a20aaedff0f0111f29f1ac42bba03d4daf4",
+    "merger_rs_sha256": "bfaf75e156e9ca52c243226ef11a3c9e5a2cd1f0aec3373b42ad369fcd2573ea",
+    "original": {
+      "size": 7961024,
+      "sha256": "aaebddaa519b578842972ca2f7f87e3ec5026bfef622dd6d62499301d589ea69",
+      "build_id": "710d9ec87cf43ccba3f84ff37ff0411742b5c822",
+      "comment": "String dump of section '.comment':\n  [     1]  GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\n  [    2e]  rustc version 1.99.1 (58cf8f9c3 2026-10-13)\n  [    5a]  Linker: LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145)"
+    },
+    "reference": {
+      "size": 7961024,
+      "sha256": "aaebddaa519b578842972ca2f7f87e3ec5026bfef622dd6d62499301d589ea69",
+      "build_id": "710d9ec87cf43ccba3f84ff37ff0411742b5c822",
+      "comment": "String dump of section '.comment':\n  [     1]  GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\n  [    2e]  rustc version 1.99.1 (58cf8f9c3 2026-10-13)\n  [    5a]  Linker: LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145)"
+    },
+    "cmp_exit": 0,
+    "build": {
+      "argv": [
+        "cargo",
+        "build",
+        "--offline",
+        "--release",
+        "--locked",
+        "-p",
+        "hipfire-arch-qwen35-vl",
+        "--features",
+        "lab",
+        "--example",
+        "vl_tower_dump"
+      ],
+      "cwd": "<src>/from-github",
+      "env": {
+        "CARGO_BUILD_JOBS": "12",
+        "CARGO_HOME": "/home/<user>/.cargo",
+        "CARGO_TARGET_DIR": "<work>/pinned-B/target",
+        "HIPFIRE_BUILD_COMMIT_OVERRIDE": "d30650ad2afa96d92a4f821fe0623fd565cb339f",
+        "HOME": "<work>/pinned-B/home",
+        "LANG": "C.UTF-8",
+        "PATH": "/home/<user>/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin:<work>/gcc-old/usr/bin:/usr/bin:/opt/rocm/bin",
+        "ROCM_PATH": "/opt/rocm",
+        "TMPDIR": "<work>/pinned-B/tmp"
+      }
+    },
+    "diagnostic_current_cc": {
+      "elf": {
+        "size": 7961024,
+        "sha256": "fa3c5077bf6dcb24600546f9ad863175bf356da5de32e00a28e32d848400bef8",
+        "build_id": "9c96c96ba8a61eb494d9f6cf8101fd15001272c7",
+        "comment": "String dump of section '.comment':\n  [     1]  GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0\n  [    2e]  rustc version 1.99.1 (58cf8f9c3 2026-10-13)\n  [    5a]  Linker: LLD 23.1.1 (/checkout/src/llvm-project/llvm 1b9c0d5ff9bbe7634aead059efe6b11a7eeba145)"
+      },
+      "different_byte_offsets": [
+        812,
+        813,
+        814,
+        815,
+        816,
+        817,
+        818,
+        819,
+        820,
+        821,
+        822,
+        823,
+        824,
+        825,
+        826,
+        827,
+        828,
+        829,
+        830,
+        831,
+        5758924
+      ]
+    }
+  }
+}

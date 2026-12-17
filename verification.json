@@ -1,0 +1,101 @@
+{
+  "attachment_sha256": "3eccaf1a2f544af46f8e94ccf01c51f1017913f788076def20aa20cdf9ee6e35",
+  "binaries": {
+    "A1": {
+      "sha256": "7af50bcfd2ca687100e07a186b0f80b12627063c4c0aac36f3b6a7d90b3d77e4",
+      "commit": "30d9d116c16017f1fca4a1f02a55bbab156f6a4b",
+      "reference_sha256": "7af50bcfd2ca687100e07a186b0f80b12627063c4c0aac36f3b6a7d90b3d77e4",
+      "bytes": 7962416,
+      "elf_build_id": "3f572f29d06f3e7f8ce75c1b5112fa20cdfe24a6"
+    },
+    "B": {
+      "sha256": "aaebddaa519b578842972ca2f7f87e3ec5026bfef622dd6d62499301d589ea69",
+      "commit": "d30650ad2afa96d92a4f821fe0623fd565cb339f",
+      "reference_sha256": "aaebddaa519b578842972ca2f7f87e3ec5026bfef622dd6d62499301d589ea69",
+      "bytes": 7961024,
+      "elf_build_id": "710d9ec87cf43ccba3f84ff37ff0411742b5c822"
+    }
+  },
+  "cells": [
+    {
+      "image": "doge.jpeg",
+      "placement": "resident",
+      "grid": [
+        34,
+        34
+      ],
+      "shape": [
+        289,
+        5120
+      ],
+      "post_merger_sha256": "4d8ab30a84c52991cdb2ee69870e0bc87ac06b55b61f84eaf94b46ac769fc388",
+      "arms": [
+        "A1",
+        "B",
+        "A2"
+      ]
+    },
+    {
+      "image": "doge.jpeg",
+      "placement": "streamed",
+      "grid": [
+        34,
+        34
+      ],
+      "shape": [
+        289,
+        5120
+      ],
+      "post_merger_sha256": "4d8ab30a84c52991cdb2ee69870e0bc87ac06b55b61f84eaf94b46ac769fc388",
+      "arms": [
+        "A1",
+        "B",
+        "A2"
+      ]
+    },
+    {
+      "image": "doge_napping.png",
+      "placement": "resident",
+      "grid": [
+        40,
+        60
+      ],
+      "shape": [
+        600,
+        5120
+      ],
+      "post_merger_sha256": "182e1a762ed85958c4f57e4ff3ab438b124f0ab83c1e6c44139f5cc3c7e40e4b",
+      "arms": [
+        "A1",
+        "B",
+        "A2"
+      ]
+    },
+    {
+      "image": "doge_napping.png",
+      "placement": "streamed",
+      "grid": [
+        40,
+        60
+      ],
+      "shape": [
+        600,
+        5120
+      ],
+      "post_merger_sha256": "182e1a762ed85958c4f57e4ff3ab438b124f0ab83c1e6c44139f5cc3c7e40e4b",
+      "arms": [
+        "A1",
+        "B",
+        "A2"
+      ]
+    }
+  ],
+  "model": {
+    "name": "qwen3.8-27b-vision.hfq",
+    "sha256": "269457cb42adc9d2fd20b33d2911e1b3015a30ef2033927f500c7fbe508753c9"
+  },
+  "images": {
+    "doge.jpeg": "4ab70bcb55ddd942b81485aeb04747531c265778280bf4ca89debbe84209ff41",
+    "doge_napping.png": "7c114d46d0433c64f69a7e9b7424688c8a54db6ac80d7034df544feb2808d23a"
+  }
+}

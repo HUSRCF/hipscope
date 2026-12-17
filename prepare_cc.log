@@ -1,0 +1,14 @@
+gpgv: Signature made Sat Nov 14 13:25:32 2026 CST
+gpgv:                using RSA key F6ECB3762474EDA9D21B7022871920D1991BC93C
+gpgv: Good signature from "Ubuntu Archive Automatic Signing Key (2018) <ftpmaster@ubuntu.com>"
+verified libgcc-13-dev cd689db2691edaa10f37329307292796bb599e722e0505c79e14caaa1fe9a93a
+verified cpp-13-x86-64-linux-gnu 2ca48bf0c2d6465bc39322899715a85d934b4d7442dd5586a7bebbe3ce0f806b
+curl: (18) transfer closed with 16604650 bytes remaining to read
+verified gcc-13-x86-64-linux-gnu a134b0319a82d14581b3a14820d2832af4ec9778ed8b9b4ddaeecfb0555ec325
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+<work>/gcc-old/usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtbeginS.o
+<work>/gcc-old/usr/bin/../libexec/gcc/x86_64-linux-gnu/13/cc1

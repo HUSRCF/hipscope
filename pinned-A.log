@@ -1,0 +1,1058 @@
+{"argv": ["cargo", "build", "--offline", "--release", "--locked", "-p", "hipfire-arch-qwen35-vl", "--features", "lab", "--example", "vl_tower_dump"], "cwd": "<src>/A", "env": {"CARGO_BUILD_JOBS": "12", "CARGO_HOME": "/home/<user>/.cargo", "CARGO_TARGET_DIR": "<work>/pinned-A/target", "HIPFIRE_BUILD_COMMIT_OVERRIDE": "30d9d116c16017f1fca4a1f02a55bbab156f6a4b", "HOME": "<work>/pinned-A/home", "LANG": "C.UTF-8", "PATH": "/home/<user>/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin:<work>/gcc-old/usr/bin:/usr/bin:/opt/rocm/bin", "ROCM_PATH": "/opt/rocm", "TMPDIR": "<work>/pinned-A/tmp"}}
+Landlock ABI 8 home read, GPU, source write, IPv4/IPv6 sockets denied
+['cc', '--version'] cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+['cc', '-print-file-name=crtbeginS.o'] <work>/gcc-old/usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtbeginS.o
+['cc', '-print-file-name=crtendS.o'] <work>/gcc-old/usr/bin/../lib/gcc/x86_64-linux-gnu/13/crtendS.o
+['cc', '-print-prog-name=cc1'] <work>/gcc-old/usr/bin/../libexec/gcc/x86_64-linux-gnu/13/cc1
+['rustc', '-vV'] rustc 1.99.1 (58cf8f9c3 2026-10-13)
+binary: rustc
+commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
+commit-date: 2026-10-13
+host: x86_64-unknown-linux-gnu
+release: 1.99.1
+LLVM version: 23.1.1
+['cargo', '-vV'] cargo 1.99.1 (5f94df478 2026-08-27)
+release: 1.99.1
+commit-hash: 5f94df4789f005f9a352888e8355ffc645b7ed0e
+commit-date: 2026-08-27
+host: x86_64-unknown-linux-gnu
+libgit2: 1.9.6 (sys:0.21.0 vendored)
+libcurl: 8.21.0-DEV (sys:0.4.90+curl-8.21.0 vendored ssl:OpenSSL/3.6.3)
+ssl: OpenSSL 3.6.3 9 Jun 2026
+os: Ubuntu 24.4.0 (noble) [64-bit]
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.46
+   Compiling unicode-ident v1.0.24
+   Compiling cfg-if v1.0.4
+   Compiling serde_core v1.0.228
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.3
+   Compiling equivalent v1.0.2
+   Compiling zmij v1.0.23
+   Compiling hashbrown v0.17.1
+   Compiling libc v0.2.186
+   Compiling serde v1.0.228
+   Compiling serde_json v1.0.150
+   Compiling version_check v0.9.5
+   Compiling thiserror v2.0.18
+   Compiling typenum v1.20.1
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.9
+   Compiling subtle v2.6.1
+   Compiling crossbeam-utils v0.8.22
+   Compiling generic-array v0.14.7
+   Compiling cc v1.2.65
+   Compiling winnow v1.0.4
+   Compiling cpufeatures v0.2.17
+   Compiling crossbeam-epoch v0.9.20
+   Compiling untrusted v0.9.0
+   Compiling winnow v0.7.15
+   Compiling toml_writer v1.1.2+spec-1.1.0
+   Compiling crossbeam-deque v0.8.7
+   Compiling simd-adler32 v0.3.10
+   Compiling indexmap v2.14.0
+   Compiling syn v2.0.119
+   Compiling toml_parser v1.1.2+spec-1.1.0
+   Compiling crc32fast v1.5.0
+   Compiling base64 v0.22.1
+   Compiling once_cell v1.21.4
+   Compiling getrandom v0.2.17
+   Compiling rayon-core v1.13.0
+   Compiling libloading v0.9.0
+   Compiling adler2 v2.0.1
+   Compiling zeroize v1.9.0
+   Compiling miniz_oxide v0.8.9
+   Compiling rustls-pki-types v1.14.1
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling ring v0.17.14
+   Compiling autocfg v1.5.1
+   Compiling bitflags v2.13.1
+   Compiling digest v0.10.7
+   Compiling httparse v1.10.1
+   Compiling sha2 v0.10.9
+   Compiling either v1.16.0
+   Compiling num-traits v0.2.19
+   Compiling flate2 v1.1.9
+   Compiling getrandom v0.4.3
+   Compiling rayon v1.12.0
+   Compiling bytes v1.12.1
+   Compiling rustix v1.1.4
+   Compiling rustls v0.23.46
+   Compiling log v0.4.33
+   Compiling zerocopy v0.8.54
+   Compiling linux-raw-sys v0.12.1
+   Compiling http v1.4.2
+   Compiling serde_spanned v1.1.1
+   Compiling toml_datetime v0.7.5+spec-1.1.0
+   Compiling webpki-roots v1.0.10
+   Compiling fdeflate v0.3.7
+   Compiling aho-corasick v1.1.4
+   Compiling smallvec v1.15.2
+   Compiling toml v0.9.12+spec-1.1.0
+   Compiling utf8-zero v0.8.1
+   Compiling foldhash v0.2.0
+   Compiling pxfm v0.1.30
+   Compiling allocator-api2 v0.2.21
+   Compiling fastrand v2.4.1
+   Compiling ureq-proto v0.6.0
+   Compiling percent-encoding v2.3.2
+   Compiling memo-map v0.3.3
+   Compiling regex-syntax v0.8.11
+   Compiling hashbrown v0.16.1
+   Compiling hipfire-cpu v0.4.6 (<src>/A/crates/hipfire-cpu)
+   Compiling tempfile v3.27.0
+warning: function `mq4g256_row_dot_scalar` is never used
+   --> crates/hipfire-cpu/src/gemv.rs:791:15
+    |
+791 | pub(crate) fn mq4g256_row_dot_scalar(row: &[u8], k: usize, x: &[f32]) -> f32 {
+    |               ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling png v0.18.1
+   Compiling tracing-core v0.1.36
+   Compiling serde_derive v1.0.228
+   Compiling thiserror-impl v2.0.18
+   Compiling zerocopy-derive v0.8.54
+   Compiling tracing-attributes v0.1.31
+   Compiling moxcms v0.8.1
+   Compiling regex-automata v0.4.16
+   Compiling byteorder-lite v0.1.0
+   Compiling bytemuck v1.25.1
+   Compiling pin-project-lite v0.2.17
+   Compiling tracing v0.1.44
+   Compiling libjpeg-turbo-rs v0.8.0
+   Compiling unicode-normalization-alignments v0.1.12
+   Compiling memmap2 v0.9.11
+   Compiling md5 v0.7.0
+   Compiling byteorder v1.5.0
+warning: `hipfire-cpu` (lib) generated 1 warning
+   Compiling hipfire-config v0.4.6 (<src>/A/crates/hipfire-config)
+   Compiling hipfire-kernel-abi v0.4.6 (<src>/A/crates/hipfire-kernel-abi)
+   Compiling railgun-corpus v0.4.6 (<src>/A/crates/railgun-corpus)
+   Compiling radiowave v0.4.6 (<src>/A/crates/radiowave)
+   Compiling minijinja v2.21.0
+   Compiling railgun v0.4.6 (<src>/A/crates/railgun)
+   Compiling redline-rocr v0.4.6 (<src>/A/crates/redline-rocr)
+   Compiling hip-bridge v0.4.6 (<src>/A/crates/hip-bridge)
+   Compiling rustls-webpki v0.103.16
+   Compiling half v2.7.1
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+    --> crates/hip-bridge/src/ffi.rs:2330:18
+     |
+2330 |                 .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+     |                  ^^^^^^^^^^^^
+     |
+     = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+     |
+2330 -                 .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+2330 +                 .try_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+     |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+    --> crates/hip-bridge/src/ffi.rs:2851:18
+     |
+2851 |                 .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+     |                  ^^^^^^^^^^^^
+     |
+help: replace the use of the deprecated method
+     |
+2851 -                 .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+2851 +                 .try_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+     |
+
+   Compiling image v0.25.10
+   Compiling redline-dispatch v0.4.6 (<src>/A/crates/redline-dispatch)
+warning: method `replay_and_wait_inner` is never used
+   --> crates/redline-dispatch/src/aql/replay.rs:725:15
+    |
+135 | impl SingleQueuePm4Ib {
+    | --------------------- method in this implementation
+...
+725 |     unsafe fn replay_and_wait_inner(&mut self) -> Result<(), ReplayError> {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling rdna-compute v0.4.6 (<src>/A/crates/rdna-compute)
+   Compiling minijinja-contrib v2.21.0
+warning: `hip-bridge` (lib) generated 2 warnings (run `cargo fix --lib -p hip-bridge` to apply 2 suggestions)
+   Compiling ureq v3.3.0
+   Compiling regex v1.13.1
+   Compiling hipfire-registry v0.4.6 (<src>/A/crates/hipfire-registry)
+warning: fields `schema_version` and `ledger_source` are never read
+   --> crates/hipfire-registry/src/receipts.rs:153:5
+    |
+152 | struct ReceiptFile {
+    |        ----------- fields in this struct
+153 |     schema_version: u32,
+    |     ^^^^^^^^^^^^^^
+...
+156 |     ledger_source: String,
+    |     ^^^^^^^^^^^^^
+    |
+    = note: `ReceiptFile` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `redline-dispatch` (lib) generated 1 warning
+   Compiling safetensors v0.8.0
+warning: unused variable: `func`
+     --> crates/rdna-compute/src/attention.rs:16284:13
+      |
+16284 |         let func = &self.functions["kv_cache_write"];
+      |             ^^^^ help: if this is intentional, prefix it with an underscore: `_func`
+      |
+      = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary `unsafe` block
+    --> crates/rdna-compute/src/dispatch.rs:9185:9
+     |
+9185 |         unsafe { self.hip.memcpy_htod(&tensor.buf, bytes)? }
+     |         ^^^^^^ unnecessary `unsafe` block
+     |
+     = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> crates/rdna-compute/src/dispatch.rs:9182:13
+     |
+9182 |         let mut tensor = self.alloc_host_mapped_tensor(byte_size, shape, DType::F32)?;
+     |             ----^^^^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> crates/rdna-compute/src/dispatch.rs:9662:13
+     |
+9662 |         let mut tensor = self.alloc_host_mapped_tensor(data.len(), shape, DType::Raw)?;
+     |             ----^^^^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: `hipfire-registry` (lib) generated 1 warning
+warning: unused variable: `func`
+     --> crates/rdna-compute/src/gemm.rs:34060:13
+      |
+34060 |         let func = &self.functions["gemv_q8_0_moe_gate_up_k8_indexed"];
+      |             ^^^^ help: if this is intentional, prefix it with an underscore: `_func`
+
+warning: variable does not need to be mutable
+     --> crates/rdna-compute/src/gemm.rs:37409:13
+      |
+37409 |         let mut yg_tmp = self.alloc_tensor(&[n_padded, gate_m], DType::F32)?;
+      |             ----^^^^^^
+      |             |
+      |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+     --> crates/rdna-compute/src/gemm.rs:37410:13
+      |
+37410 |         let mut yu_tmp = self.alloc_tensor(&[n_padded, up_m], DType::F32)?;
+      |             ----^^^^^^
+      |             |
+      |             help: remove this `mut`
+
+warning: unused variable: `func_name`
+     --> crates/rdna-compute/src/gemm.rs:41396:13
+      |
+41396 |         let func_name = "fused_qkvza_mq4g256v2_lloyd";
+      |             ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_func_name`
+
+warning: unused variable: `force_baseline`
+   --> crates/rdna-compute/src/kernels.rs:390:5
+    |
+390 |     force_baseline: bool,
+    |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_force_baseline`
+
+warning: unused variable: `force_baseline`
+   --> crates/rdna-compute/src/kernels.rs:407:5
+    |
+407 |     force_baseline: bool,
+    |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_force_baseline`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:472:9
+    |
+472 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:497:9
+    |
+497 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:522:9
+    |
+522 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:541:9
+    |
+541 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:846:9
+    |
+846 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:873:9
+    |
+873 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:900:9
+    |
+900 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:920:9
+    |
+920 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `func`
+    --> crates/rdna-compute/src/norm.rs:1397:13
+     |
+1397 |         let func = &self.functions["rope_f32"];
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_func`
+
+warning: unused variable: `func`
+    --> crates/rdna-compute/src/norm.rs:8077:13
+     |
+8077 |         let func = &self.functions["bias_add_f32"];
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_func`
+
+warning: variable does not need to be mutable
+    --> crates/rdna-compute/src/replay.rs:6767:13
+     |
+6767 |         let mut dynamic_gdn_frames = Vec::new();
+     |             ----^^^^^^^^^^^^^^^^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/rdna-compute/src/slab_moe.rs:4747:13
+     |
+4747 |         let mut run = |gpu: &mut crate::dispatch::Gpu,
+     |             ----^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: constant `N_TILE` is never used
+    --> crates/rdna-compute/src/attention.rs:6474:15
+     |
+6474 |         const N_TILE: usize = 16;
+     |               ^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `QWEN4_G942_HC_GATES_TILED` is never used
+   --> crates/rdna-compute/src/cdna/gfx942.rs:923:18
+    |
+923 | pub(crate) const QWEN4_G942_HC_GATES_TILED: [&str; 7] = [
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `inkling2_mix_one_row_z` is never used
+   --> crates/rdna-compute/src/inkling2_mix_pm.rs:830:19
+    |
+590 | impl Gpu {
+    | -------- associated function in this implementation
+...
+830 |     pub(crate) fn inkling2_mix_one_row_z(a: &Inkling2FzMixNormRot<'_>) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `any_rot` is never used
+   --> crates/rdna-compute/src/inkling2_mix_pm.rs:242:16
+    |
+217 |     impl Shape {
+    |     ---------- method in this implementation
+...
+242 |         pub fn any_rot(&self) -> bool {
+    |                ^^^^^^^
+
+warning: function `mq6_x4_rowtile_admits` is never used
+   --> crates/rdna-compute/src/lane_rows_pm.rs:175:15
+    |
+175 | pub(crate) fn mq6_x4_rowtile_admits(ms: [usize; 4], k: usize, rows: usize) -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `q8_k320_rowtile_admits` is never used
+   --> crates/rdna-compute/src/lane_rows_pm.rs:197:15
+    |
+197 | pub(crate) fn q8_k320_rowtile_admits(m: usize, k: usize, rows: usize) -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `q8_small_rowtile_admits` is never used
+   --> crates/rdna-compute/src/lane_rows_pm.rs:208:15
+    |
+208 | pub(crate) fn q8_small_rowtile_admits(m: usize, k: usize, rows: usize) -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: variant `Hipcc` is never constructed
+  --> crates/rdna-compute/src/npu_trunk.rs:23:5
+   |
+19 | enum PackRoute {
+   |      --------- variant in this enum
+...
+23 |     Hipcc,
+   |     ^^^^^
+   |
+   = note: `PackRoute` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: method `refcount` is never used
+   --> crates/rdna-compute/src/page_pool.rs:621:19
+    |
+358 | impl PagePool {
+    | ------------- method in this implementation
+...
+621 |     pub(crate) fn refcount(&self, phys: u32) -> u32 {
+    |                   ^^^^^^^^
+
+warning: field `pgm_rsrc2` is never read
+   --> crates/rdna-compute/src/profiler.rs:443:5
+    |
+441 | struct RawKernelMeta {
+    |        ------------- field in this struct
+442 |     pgm_rsrc1: u32,
+443 |     pgm_rsrc2: u32,
+    |     ^^^^^^^^^
+
+warning: method `synthesized_position_bindings` is never used
+    --> crates/rdna-compute/src/replay.rs:4812:19
+     |
+4809 | impl ReplayController {
+     | --------------------- method in this implementation
+...
+4812 |     pub(crate) fn synthesized_position_bindings(&self) -> &[(usize, ReplayKernargBinding)] {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `replay_and_wait_profiled` and `replay_and_wait_profiled_checked` are never used
+    --> crates/rdna-compute/src/replay.rs:5422:15
+     |
+5418 | impl PreparedPm4Graph {
+     | --------------------- methods in this implementation
+...
+5422 |     unsafe fn replay_and_wait_profiled(&mut self) -> Result<GpuMultiQueueTiming, String> {
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+5432 |     unsafe fn replay_and_wait_profiled_checked(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `use_blob_path` is never used
+    --> crates/rdna-compute/src/scratch.rs:1390:15
+     |
+1390 | pub(crate) fn use_blob_path(is_recording: bool, capture_mode: bool, force_blob_path: bool) -> bool {
+     |               ^^^^^^^^^^^^^
+
+warning: unused `Result` that must be used
+     --> crates/rdna-compute/src/gemv.rs:17642:9
+      |
+17642 |         crate::profile::end_timer(&self.hip, timer);
+      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+      = note: this `Result` may be an `Err` variant, which should be handled
+      = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+      |
+17642 |         let _ = crate::profile::end_timer(&self.hip, timer);
+      |         +++++++
+
+   Compiling hipfire-dispatch v0.4.6 (<src>/A/crates/hipfire-dispatch)
+   Compiling saddle-core v0.4.6 (<src>/A/crates/saddle-core)
+warning: enum `JsonType` is never used
+    --> crates/saddle-core/src/grammar.rs:3061:14
+     |
+3061 |         enum JsonType {
+     |              ^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variants `Object` and `Array` are never constructed
+    --> crates/saddle-core/src/grammar.rs:3520:13
+     |
+3517 |         enum Frame {
+     |              ----- variants in this enum
+...
+3520 |             Object {
+     |             ^^^^^^
+...
+3526 |             Array {
+     |             ^^^^^
+     |
+     = note: `Frame` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: methods `prefix_k_bytes` and `prefix_v_bytes` are never used
+   --> crates/saddle-core/src/kv.rs:619:8
+    |
+615 | impl VmmKvLayout {
+    | ---------------- methods in this implementation
+...
+619 |     fn prefix_k_bytes(self, n_positions: usize) -> HipResult<usize> {
+    |        ^^^^^^^^^^^^^^
+...
+625 |     fn prefix_v_bytes(self, n_positions: usize) -> HipResult<usize> {
+    |        ^^^^^^^^^^^^^^
+
+warning: associated functions `q8_vmm_layout` and `fwht3_vmm_layout` are never used
+   --> crates/saddle-core/src/kv.rs:951:8
+    |
+630 | impl KvCache {
+    | ------------ associated functions in this implementation
+...
+951 |     fn q8_vmm_layout(
+    |        ^^^^^^^^^^^^^
+...
+966 |     fn fwht3_vmm_layout(
+    |        ^^^^^^^^^^^^^^^^
+
+warning: unused import: `project_prepared_rows`
+  --> crates/hipfire-dispatch/src/pipeline/mla/rows.rs:17:40
+   |
+17 | use super::project::{project_prepared, project_prepared_rows};
+   |                                        ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `super::RowsProjection`
+  --> crates/hipfire-dispatch/src/pipeline/mla/rows.rs:18:5
+   |
+18 | use super::RowsProjection;
+   |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> crates/hipfire-dispatch/src/families/moe_residency.rs:219:14
+    |
+219 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+    |              ^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+    |
+219 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+219 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+    |
+
+warning: `saddle-core` (lib) generated 4 warnings
+warning: unused variable: `is_mq4v2`
+   --> crates/hipfire-dispatch/src/families/fused_qkv.rs:170:9
+    |
+170 |     let is_mq4v2 = is_fused_mq4v2_key(key);
+    |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_is_mq4v2`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-dispatch/src/pipeline/slowlink_prefill.rs:3026:17
+     |
+3026 |             let mut put =
+     |                 ----^^^
+     |                 |
+     |                 help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `x_rot`
+   --> crates/hipfire-dispatch/src/pipeline/batched.rs:941:5
+    |
+941 |     x_rot: &GpuTensor,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_x_rot`
+
+warning: unused variable: `kv_dim`
+    --> crates/hipfire-dispatch/src/pipeline/batched_attention.rs:2902:9
+     |
+2902 |     let kv_dim = config.n_kv_heads * config.head_dim;
+     |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_kv_dim`
+
+warning: unused variable: `x_rot`
+   --> crates/hipfire-dispatch/src/pipeline/batched_deltanet.rs:194:5
+    |
+194 |     x_rot: &GpuTensor,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_x_rot`
+
+warning: unused variable: `y_beta`
+   --> crates/hipfire-dispatch/src/pipeline/layer_ops.rs:984:48
+    |
+984 | ...                   Some((f, [y_z, y_beta, y_alpha])) if j == f.z => y_z,
+    |                                      ^^^^^^ help: if this is intentional, prefix it with an underscore: `_y_beta`
+
+warning: unused variable: `y_alpha`
+   --> crates/hipfire-dispatch/src/pipeline/layer_ops.rs:984:56
+    |
+984 | ...                   Some((f, [y_z, y_beta, y_alpha])) if j == f.z => y_z,
+    |                                              ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_y_alpha`
+
+warning: unused variable: `y_z`
+   --> crates/hipfire-dispatch/src/pipeline/layer_ops.rs:985:43
+    |
+985 | ...                   Some((f, [y_z, y_beta, y_alpha])) if j == f.beta => y_beta,
+    |                                 ^^^ help: if this is intentional, prefix it with an underscore: `_y_z`
+
+warning: unused variable: `y_alpha`
+   --> crates/hipfire-dispatch/src/pipeline/layer_ops.rs:985:56
+    |
+985 | ...                   Some((f, [y_z, y_beta, y_alpha])) if j == f.beta => y_beta,
+    |                                              ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_y_alpha`
+
+warning: unused variable: `y_z`
+   --> crates/hipfire-dispatch/src/pipeline/layer_ops.rs:986:43
+    |
+986 | ...                   Some((f, [y_z, y_beta, y_alpha])) if j == f.alpha => y_alpha,
+    |                                 ^^^ help: if this is intentional, prefix it with an underscore: `_y_z`
+
+warning: unused variable: `y_beta`
+   --> crates/hipfire-dispatch/src/pipeline/layer_ops.rs:986:48
+    |
+986 | ...                   Some((f, [y_z, y_beta, y_alpha])) if j == f.alpha => y_alpha,
+    |                                      ^^^^^^ help: if this is intentional, prefix it with an underscore: `_y_beta`
+
+warning: unused variable: `ctx`
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:3668:5
+     |
+3668 |     ctx: &DispatchCtx,
+     |     ^^^ help: if this is intentional, prefix it with an underscore: `_ctx`
+
+warning: type `AfterClear` is more private than the item `execute_sealed_after_clear`
+    --> crates/hipfire-dispatch/src/pipeline/sealed_moe.rs:2933:1
+     |
+2933 | / pub(crate) fn execute_sealed_after_clear(
+2934 | |     gpu: &mut Gpu,
+2935 | |     call: &SealedMoeCall<'_>,
+2936 | |     clear: &super::layer_ops::ClearOp<'_>,
+...    |
+2941 | |     )>,
+2942 | | ) -> Result<moe_program::AfterClear, DispatchError> {
+     | |___________________________________________________^ function `execute_sealed_after_clear` is reachable at visibility `pub(crate)`
+     |
+note: but type `AfterClear` is only usable at visibility `pub(in crate::pipeline)`
+    --> crates/hipfire-dispatch/src/pipeline/moe_program.rs:3550:1
+     |
+3550 | pub(super) struct AfterClear {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = note: `#[warn(private_interfaces)]` on by default
+
+warning: function `is_contiguous_prefill_prefix` is never used
+   --> crates/hipfire-dispatch/src/families/attention.rs:101:4
+    |
+101 | fn is_contiguous_prefill_prefix(pos: usize, batch_size: usize, max_ctx_len: usize) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `native_asym4_wmma_eligible` is never used
+   --> crates/hipfire-dispatch/src/families/attention.rs:252:4
+    |
+252 | fn native_asym4_wmma_eligible(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `DISPATCHED_KV_WRITE_KEYS` is never used
+    --> crates/hipfire-dispatch/src/families/attention.rs:2613:18
+     |
+2613 | pub(crate) const DISPATCHED_KV_WRITE_KEYS: &[KernelKey] = &[
+     |                  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `DISPATCHED_ATTEND_KEYS` is never used
+    --> crates/hipfire-dispatch/src/families/attention.rs:2637:18
+     |
+2637 | pub(crate) const DISPATCHED_ATTEND_KEYS: &[KernelKey] = &[
+     |                  ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `DISPATCHED_FULL_ATTENTION_KEYS` is never used
+    --> crates/hipfire-dispatch/src/families/attention.rs:2672:7
+     |
+2672 | const DISPATCHED_FULL_ATTENTION_KEYS: &[KernelKey] = &[
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `mixed_expert_dtype_tag` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2155:15
+     |
+2155 | pub(crate) fn mixed_expert_dtype_tag(gate: DType, down: DType) -> Option<u8> {
+     |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `prefill_path1_gate_up_kind_tag_aware` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2263:15
+     |
+2263 | pub(crate) fn prefill_path1_gate_up_kind_tag_aware(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `prefill_path1_down_kind_tag_aware` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2280:15
+     |
+2280 | pub(crate) fn prefill_path1_down_kind_tag_aware(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `ninepath_d4_family` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2293:15
+     |
+2293 | pub(crate) fn ninepath_d4_family(gate: DType, down: DType) -> Option<&'static str> {
+     |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `decode_expanded_down_kind` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2305:15
+     |
+2305 | pub(crate) fn decode_expanded_down_kind(down: DType) -> Option<&'static str> {
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `prefill_path1_gate_up_kind` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2323:15
+     |
+2323 | pub(crate) fn prefill_path1_gate_up_kind(gate_up: DType) -> Option<&'static str> {
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `prefill_path1_down_kind` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2336:15
+     |
+2336 | pub(crate) fn prefill_path1_down_kind(down: DType) -> Option<&'static str> {
+     |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `grouped_gemm_kind` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2350:15
+     |
+2350 | pub(crate) fn grouped_gemm_kind(dtype: DType) -> Option<&'static str> {
+     |               ^^^^^^^^^^^^^^^^^
+
+warning: function `grouped_gemm_down_kind` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2366:15
+     |
+2366 | pub(crate) fn grouped_gemm_down_kind(dtype: DType) -> Option<&'static str> {
+     |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `shared_dense_down_kind` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2400:15
+     |
+2400 | pub(crate) fn shared_dense_down_kind(dtype: DType) -> Option<&'static str> {
+     |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `build_contiguous_permutation` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2597:4
+     |
+2597 | fn build_contiguous_permutation(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `dtype_name` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2616:4
+     |
+2616 | fn dtype_name(d: DType) -> &'static str {
+     |    ^^^^^^^^^^
+
+warning: function `validate_split_prefill` is never used
+    --> crates/hipfire-dispatch/src/pipeline/moe_program.rs:4359:15
+     |
+4359 | pub(super) fn validate_split_prefill(
+     |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `monolithic` is never used
+    --> crates/hipfire-dispatch/src/pipeline/slowlink_prefill.rs:2897:8
+     |
+2897 |     fn monolithic(
+     |        ^^^^^^^^^^
+
+warning: function `canonical_combine_exact_body` is never used
+    --> crates/hipfire-dispatch/src/pipeline/slowlink_prefill.rs:3772:8
+     |
+3772 |     fn canonical_combine_exact_body(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `within_expert_panel_canary_body` is never used
+    --> crates/hipfire-dispatch/src/pipeline/slowlink_prefill.rs:3816:8
+     |
+3816 |     fn within_expert_panel_canary_body(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `decode_tail_cohort_body` is never used
+    --> crates/hipfire-dispatch/src/pipeline/slowlink_prefill.rs:4247:8
+     |
+4247 |     fn decode_tail_cohort_body(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `zero_row_panel_body` is never used
+    --> crates/hipfire-dispatch/src/pipeline/slowlink_prefill.rs:4482:8
+     |
+4482 |     fn zero_row_panel_body(
+     |        ^^^^^^^^^^^^^^^^^^^
+
+   Compiling hipfire-runtime v0.4.6 (<src>/A/crates/hipfire-runtime)
+warning: unused import: `std::fmt`
+ --> crates/hipfire-runtime/src/kv_backend.rs:7:5
+  |
+7 | use std::fmt;
+  |     ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `DEFAULT_KV_CHUNK_TOKENS`, `DEFAULT_VMM_PHYSICAL_CHUNK_BYTES`, and `KvChunkPlan`
+  --> crates/hipfire-runtime/src/llama.rs:11:16
+   |
+11 |     KvBackend, KvChunkPlan, DEFAULT_KV_CHUNK_TOKENS, DEFAULT_VMM_PHYSICAL_CHUNK_BYTES,
+   |                ^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `ExpertResidency` and `WeightResidency`
+  --> crates/hipfire-runtime/src/model_load.rs:12:22
+   |
+12 | use crate::offload::{ExpertResidency, LayerResidency, Placement, WeightResidency};
+   |                      ^^^^^^^^^^^^^^^                             ^^^^^^^^^^^^^^^
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> crates/hipfire-runtime/src/mesh_family.rs:155:14
+    |
+155 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |id| id.checked_add(1))
+    |              ^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+    |
+155 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |id| id.checked_add(1))
+155 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |id| id.checked_add(1))
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+    --> crates/hipfire-runtime/src/multi_gpu/executor.rs:2345:14
+     |
+2345 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+     |              ^^^^^^^^^^^^
+     |
+help: replace the use of the deprecated method
+     |
+2345 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+2345 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+     |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> crates/hipfire-runtime/src/multi_gpu/transport.rs:207:10
+    |
+207 |         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+    |          ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+207 -         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+207 +         .try_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+    |
+
+warning: `hipfire-dispatch` (lib) generated 39 warnings (run `cargo fix --lib -p hipfire-dispatch` to apply 15 suggestions)
+warning: unused import: `ModelSource`
+  --> crates/hipfire-runtime/src/hfq.rs:13:5
+   |
+13 |     ModelSource, SourceError, SourceFileIdentity, SourceFormat, SourceIdentity,
+   |     ^^^^^^^^^^^
+
+warning: unused import: `std::str::FromStr`
+ --> crates/hipfire-runtime/src/kv_backend.rs:8:5
+  |
+8 | use std::str::FromStr;
+  |     ^^^^^^^^^^^^^^^^^
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-runtime/src/dspark_core.rs:1994:14
+     |
+1994 |         let (mut drafts, draft_confidence): (Vec<u32>, Vec<f32>) = if block == 0 {
+     |              ----^^^^^^
+     |              |
+     |              help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `index_start`
+    --> crates/hipfire-runtime/src/hfq.rs:1179:13
+     |
+1179 |         let index_start = metadata_offset;
+     |             ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_index_start`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `name`
+    --> crates/hipfire-runtime/src/hfq.rs:2219:27
+     |
+2219 |     fn tensor_data(&self, name: &str) -> Option<(&crate::model_source::TensorInfo, &[u8])> {
+     |                           ^^^^ help: if this is intentional, prefix it with an underscore: `_name`
+
+warning: unused variable: `name`
+    --> crates/hipfire-runtime/src/hfq.rs:2228:27
+     |
+2228 |     fn tensor_info(&self, name: &str) -> Option<&crate::model_source::TensorInfo> {
+     |                           ^^^^ help: if this is intentional, prefix it with an underscore: `_name`
+
+warning: unused variable: `i`
+    --> crates/hipfire-runtime/src/llama.rs:1763:13
+     |
+1763 |         for i in 0..batch {
+     |             ^
+     |
+help: you might have meant to pattern match on the similarly named constant `K`
+     |
+1763 -         for i in 0..batch {
+1763 +         for dflash_online::K in 0..batch {
+     |
+help: if this is intentional, prefix it with an underscore
+     |
+1763 |         for _i in 0..batch {
+     |             +
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-runtime/src/llama.rs:4435:9
+     |
+4435 |     let mut x = gpu.alloc_tensor(&[dim], DType::F32)?;
+     |         ----^
+     |         |
+     |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-runtime/src/llama.rs:4639:9
+     |
+4639 |     let mut x = gpu.alloc_tensor(&[dim], DType::F32)?;
+     |         ----^
+     |         |
+     |         help: remove this `mut`
+
+warning: value assigned to `used` is never read
+   --> crates/hipfire-runtime/src/scheduler.rs:392:25
+    |
+392 |                         used += take;
+    |                         ^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `avail`
+   --> crates/hipfire-runtime/src/serve_fairness.rs:464:17
+    |
+464 |             let avail = match remaining_rows.checked_sub(used) {
+    |                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_avail`
+
+warning: value assigned to `starved_oldest` is never read
+   --> crates/hipfire-runtime/src/serve_fairness.rs:644:34
+    |
+644 |         let mut starved_oldest = false;
+    |                                  ^^^^^ this value is reassigned later and never used
+...
+680 |         starved_oldest = best_starved.is_some();
+    |         --------------------------------------- `starved_oldest` is overwritten here before the previous value is read
+
+warning: variable does not need to be mutable
+   --> crates/hipfire-runtime/src/swap/snapshot.rs:217:13
+    |
+217 |         let mut u64_at = |o: &mut usize| {
+    |             ----^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/hipfire-runtime/src/swap/snapshot.rs:225:13
+    |
+225 |         let mut u32_at = |o: &mut usize| {
+    |             ----^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/hipfire-runtime/src/eos_filter.rs:426:13
+    |
+426 |         let mut end = utf8_safe_end(slice) + lo;
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-runtime/src/tokenizer.rs:1987:13
+     |
+1987 |         let mut syms: Vec<u32> = chunk_bytes
+     |             ----^^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: method `token_span` is never used
+   --> crates/hipfire-runtime/src/prefix_index.rs:140:8
+    |
+112 | impl Node {
+    | --------- method in this implementation
+...
+140 |     fn token_span(&self) -> u64 {
+    |        ^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `exhausted_query` is never read
+   --> crates/hipfire-runtime/src/prefix_index.rs:400:5
+    |
+393 | struct WalkResult {
+    |        ---------- field in this struct
+...
+400 |     exhausted_query: bool,
+    |     ^^^^^^^^^^^^^^^
+
+warning: field `decode_lanes` is never read
+   --> crates/hipfire-runtime/src/serve_fairness.rs:217:5
+    |
+215 | pub struct FairQueue {
+    |            --------- field in this struct
+216 |     max_batch_tokens: u64,
+217 |     decode_lanes: u64,
+    |     ^^^^^^^^^^^^
+    |
+    = note: `FairQueue` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: type alias `FnWidthPriceRow` is never used
+    --> crates/hipfire-runtime/src/spec_economics.rs:3875:6
+     |
+3875 | type FnWidthPriceRow = (
+     |      ^^^^^^^^^^^^^^^
+
+warning: type alias `FnWidthRouteField` is never used
+    --> crates/hipfire-runtime/src/spec_economics.rs:3889:6
+     |
+3889 | type FnWidthRouteField = (&'static str, &'static str, &'static str, &'static str);
+     |      ^^^^^^^^^^^^^^^^^
+
+warning: function `measured_oracle_load_identity` is never used
+    --> crates/hipfire-runtime/src/spec_economics.rs:4119:4
+     |
+4119 | fn measured_oracle_load_identity<'a>(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `measured_index_price` is never used
+    --> crates/hipfire-runtime/src/spec_economics.rs:4642:4
+     |
+4642 | fn measured_index_price(
+     |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: method `take` is never used
+   --> crates/hipfire-runtime/src/weight_store.rs:817:8
+    |
+623 | impl WeightStore {
+    | ---------------- method in this implementation
+...
+817 |     fn take(&mut self, name: &str, layer: Option<usize>, device: usize) -> Option<WeightHandle> {
+    |        ^^^^
+
+warning: method `append_assistant_turn_tokens` is never used
+   --> crates/hipfire-runtime/src/prompt_frame.rs:407:8
+    |
+351 | impl<'a> ChatScaffold<'a> {
+    | ------------------------- method in this implementation
+...
+407 |     fn append_assistant_turn_tokens(&self, out: &mut Vec<u32>, body: &[u32]) {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `bf16_bits_to_f32` is never used
+  --> crates/hipfire-runtime/src/calibration.rs:24:4
+   |
+24 | fn bf16_bits_to_f32(bits: u16) -> f32 {
+   |    ^^^^^^^^^^^^^^^^
+
+   Compiling hipfire-arch-qwen35-vl v0.4.6 (<src>/A/crates/hipfire-arch-qwen35-vl)
+warning: `hipfire-runtime` (lib) generated 32 warnings (run `cargo fix --lib -p hipfire-runtime` to apply 18 suggestions)
+warning: `rdna-compute` (lib) generated 36 warnings (run `cargo fix --lib -p rdna-compute` to apply 21 suggestions)
+    Finished `release` profile [optimized] target(s) in 1m 22s

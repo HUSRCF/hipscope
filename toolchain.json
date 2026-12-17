@@ -1,0 +1,73 @@
+{
+  "rustc -vV": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+  "cargo -vV": "cargo 1.99.1 (5f94df478 2026-08-27)\nrelease: 1.99.1\ncommit-hash: 5f94df4789f005f9a352888e8355ffc645b7ed0e\ncommit-date: 2026-08-27\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.6 (sys:0.21.0 vendored)\nlibcurl: 8.21.0-DEV (sys:0.4.90+curl-8.21.0 vendored ssl:OpenSSL/3.6.3)\nssl: OpenSSL 3.6.3 9 Jun 2026\nos: Ubuntu 24.4.0 (noble) [64-bit]",
+  "git --version": "git version 2.43.0",
+  "<work>/gcc-old/usr/bin/cc --version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "as --version": "GNU assembler (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `x86_64-linux-gnu'.",
+  "ld --version": "GNU ld (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.",
+  "ldd --version": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.13) 2.39\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\nWritten by Roland McGrath and Ulrich Drepper.",
+  "/usr/bin/python3 --version": "Python 3.12.3",
+  "/opt/rocm/bin/hipcc --version": "HIP version: 7.16.26385-0000000\nAMD clang version 24.0.0git (https://github.com/ROCm/llvm-project.git d6f6cb691863e9258034ab48c1dfce21689d5606)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /opt/rocm/core-10.1/lib/llvm/bin\nConfiguration file: /opt/rocm/core-10.1/lib/llvm/bin/clang++.cfg",
+  "uname -srmo": "Linux 7.0.0-44-generic x86_64 GNU/Linux",
+  "dpkg-query -W libc6 libc6-dev gcc-13-x86-64-linux-gnu binutils libseccomp2": "binutils\t2.42-4ubuntu2.12\ngcc-13-x86-64-linux-gnu\t13.3.0-6ubuntu2~24.04.2\nlibc6:amd64\t2.39-0ubuntu8.13\nlibc6-dev:amd64\t2.39-0ubuntu8.13\nlibseccomp2:amd64\t2.5.5-1ubuntu3.1",
+  "host_upgrade_after_parity": [
+    "2026-12-17 06:04:19 upgrade libc6-dev:amd64 2.39-0ubuntu8.12 2.39-0ubuntu8.13",
+    "2026-12-17 06:04:20 upgrade libc6:amd64 2.39-0ubuntu8.12 2.39-0ubuntu8.13",
+    "2026-12-17 06:04:43 upgrade binutils:amd64 2.42-4ubuntu2.11 2.42-4ubuntu2.12",
+    "2026-12-17 06:04:52 upgrade gcc-13-x86-64-linux-gnu:amd64 13.3.0-6ubuntu2~24.04.1 13.3.0-6ubuntu2~24.04.2",
+    "2026-12-17 06:04:53 upgrade cpp-13-x86-64-linux-gnu:amd64 13.3.0-6ubuntu2~24.04.1 13.3.0-6ubuntu2~24.04.2",
+    "2026-12-17 06:04:54 upgrade libgcc-13-dev:amd64 13.3.0-6ubuntu2~24.04.1 13.3.0-6ubuntu2~24.04.2"
+  ],
+  "os": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"",
+  "cpu": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+  "device": {
+    "arch": "gfx1151",
+    "pci": "1002:1586",
+    "driver": "amdgpu",
+    "srcversion": "33F1433450E7B3F0972D7EC",
+    "allocated_vram_bytes": 103079215104,
+    "rocm": "10.1.0",
+    "hip": "7.16.26385-0000000"
+  },
+  "binary_sha256": {
+    "/home/<user>/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc": "b53b780f77f952062f8ca8a3b70aef2390b1e45ad91939be94afdc9543026853",
+    "/home/<user>/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/cargo": "a670e02cfa39ac2e53f77a2d911ca1fc9e2c479b0603ec956625be1daf24e3af",
+    "/home/<user>/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/rust-lld": "9b6f51f983a8184f5d47d224e336cdb35171ad5b138981bc62a22e6d65e7b214",
+    "<work>/gcc-old/usr/bin/x86_64-linux-gnu-gcc-13": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26",
+    "<work>/gcc-old/usr/libexec/gcc/x86_64-linux-gnu/13/cc1": "5d1679131184e2de4435b426eb264bf13472fe026db8e5c6bc97445814e8e2f4",
+    "<work>/gcc-old/usr/lib/gcc/x86_64-linux-gnu/13/crtbeginS.o": "667ff5f1edc931d44d1f2bb44d313907aa274bcc207c0beff71a398335f0d29f",
+    "<work>/gcc-old/usr/lib/gcc/x86_64-linux-gnu/13/crtendS.o": "9c8b2caad195193301ef072895dc89bea1d23371d4c19accd821debe27773063",
+    "/usr/bin/x86_64-linux-gnu-as": "63b1b31a8ea86adbbbe209d1de827379be1b2706f32b4b0c23b738b4a531f983",
+    "/usr/bin/git": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a",
+    "/usr/bin/python3.12": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a",
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+    "/opt/rocm/core-10.1/lib/llvm/bin/clang-24": "8286b28bcbb7a43d018cfd5b732b617d884da6ae9ddb1093151672a7df5cc737",
+    "/opt/rocm/core-10.1/lib/libamdhip64.so.7.16.26385-0000000": "5ad5a94ea0c3a4152b83925330c6c9a59739d4239b3c5e048aa89e1dad609a0a",
+    "/opt/rocm/core-10.1/lib/libhiprtc.so.7.16.26385-0000000": "8bfa778714565566ffdeafc9d5d2333c2311e40405d83f72dace97498b2fcd59",
+    "/opt/rocm/core-10.1/lib/libhsa-runtime64.so.1.21.0": "676299ffa5f6b00180b8147ff65643d37b30bb39936282850ed55d9d23b7985e",
+    "/opt/rocm/core-10.1/lib/libamd_comgr.so.3.5.0": "3ab7d43c44ab02950c1d67f42887f4b56067f8fef007ecabdfe990675b68f727"
+  },
+  "gcc_packages": {
+    "cpp-13-x86-64-linux-gnu": {
+      "Filename": "pool/main/g/gcc-13/cpp-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb",
+      "SHA256": "2ca48bf0c2d6465bc39322899715a85d934b4d7442dd5586a7bebbe3ce0f806b",
+      "Size": "10714542",
+      "Version": "13.3.0-6ubuntu2~24.04.1"
+    },
+    "gcc-13-x86-64-linux-gnu": {
+      "Filename": "pool/main/g/gcc-13/gcc-13-x86-64-linux-gnu_13.3.0-6ubuntu2~24.04.1_amd64.deb",
+      "SHA256": "a134b0319a82d14581b3a14820d2832af4ec9778ed8b9b4ddaeecfb0555ec325",
+      "Size": "21084546",
+      "Version": "13.3.0-6ubuntu2~24.04.1"
+    },
+    "libgcc-13-dev": {
+      "Filename": "pool/main/g/gcc-13/libgcc-13-dev_13.3.0-6ubuntu2~24.04.1_amd64.deb",
+      "SHA256": "cd689db2691edaa10f37329307292796bb599e722e0505c79e14caaa1fe9a93a",
+      "Size": "2680642",
+      "Version": "13.3.0-6ubuntu2~24.04.1"
+    }
+  },
+  "snapshot": "https://snapshot.ubuntu.com/ubuntu/20261115T000000Z/dists/noble-updates/",
+  "InRelease_sha256": "1d61be78c673b98f8c94d6a913645ee03f1f28315cc3fe7fc31357b9793266a3",
+  "Packages_xz_sha256": "dacadafcd277ddc605dd1763129bc4a3fb3ca44540fb3c2aa84031780d2f4c7b"
+}
