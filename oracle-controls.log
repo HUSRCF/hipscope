@@ -1,0 +1,164 @@
++ git rev-parse HEAD
+60e1291bbb4ad51e26b5d632f30029d2a2b2fcbd
++ git status --short
++ case "$mode" in
++ export ROCR_VISIBLE_DEVICES=GPU-REDACTED
++ ROCR_VISIBLE_DEVICES=GPU-REDACTED
++ export GPU_LOCK_TIMEOUT=25 GPU_POLL_INTERVAL=2
++ GPU_LOCK_TIMEOUT=25
++ GPU_POLL_INTERVAL=2
++ source scripts/gpu-lock.sh
+++ LOCKFILE=/tmp/hipfire-gpu.lock
+++ GPU_LOCK_DIR=
+++ GPU_ACTIVE_LOCKFILE=
+++ POLL_INTERVAL=2
+++ ((  POLL_INTERVAL < 1  ))
+++ GPU_LOCK_TIMEOUT=25
+++ GPU_LOCK_FD=
++ gpu_acquire pr1352-shared-wy16-preliminary GPU-REDACTED
++ local agent_name=pr1352-shared-wy16-preliminary
++ local card=GPU-REDACTED
++ local identity=
++ local requested_lockfile
++ '[' -z GPU-REDACTED ']'
++ '[' -n GPU-REDACTED ']'
+++ gpu_lock_identity GPU-REDACTED
+++ local card=GPU-REDACTED
+++ [[ GPU-REDACTED =~ ^[Gg][Pp][Uu]-([[:xdigit:]]{1,16})$ ]]
+++ local hex=dee503dba9717041
+++ [[ dee503dba9717041 == 0* ]]
+++ '[' -z dee503dba9717041 ']'
+++ '[' 16 -lt 16 ']'
+++ printf 'GPU-%s\n' dee503dba9717041
++ identity=GPU-REDACTED
++ '[' '' = x ']'
++ for GPU_LOCK_DIR in /run/lock/hipfire /tmp/hipfire-locks
++ '[' '!' -d /run/lock/hipfire ']'
++ '[' -w /run/lock/hipfire ']'
++ '[' -x /run/lock/hipfire ']'
++ break
++ '[' '!' -w /run/lock/hipfire ']'
++ '[' '!' -x /run/lock/hipfire ']'
++ echo '[gpu-lock] directory=/run/lock/hipfire'
+[gpu-lock] directory=/run/lock/hipfire
++ requested_lockfile=/run/lock/hipfire/gpu-GPU-REDACTED.lock
++ command -v flock
++ '[' -n '' ']'
++ GPU_ACTIVE_LOCKFILE=/run/lock/hipfire/gpu-GPU-REDACTED.lock
++ exec
++ chmod 666 /run/lock/hipfire/gpu-GPU-REDACTED.lock
++ local waited=0
++ flock -w 2 10
+++ hostname
+++ date -Is
++ printf '%s %s host=%s acquired=%s\n' 237296 pr1352-shared-wy16-preliminary Precision 2026-12-18T01:38:47+08:00
++ export HIPFIRE_GPU_LOCK_OWNER=237296
++ HIPFIRE_GPU_LOCK_OWNER=237296
++ export HIPFIRE_GPU_LOCK_PATH=/run/lock/hipfire/gpu-GPU-REDACTED.lock
++ HIPFIRE_GPU_LOCK_PATH=/run/lock/hipfire/gpu-GPU-REDACTED.lock
++ echo '[gpu-lock] acquired by pr1352-shared-wy16-preliminary'
+[gpu-lock] acquired by pr1352-shared-wy16-preliminary
++ return 0
++ trap gpu_release EXIT
++ amd-smi process --gpu 0
+GPU: 0
+    PROCESS_INFO: No running processes detected
+
++ oracle=/path/to/checkout/target/release/examples/fn_lane_oracle
++ sha256sum /path/to/checkout/target/release/examples/fn_lane_oracle
+e0364d0167c108c1a0b5d8f95718c3cf57a4cdba4c02eb37c4c53cfcf70f6ffc  /path/to/checkout/target/release/examples/fn_lane_oracle
++ export HIPFIRE_KV_MODE=q8 HIPFIRE_STATE_QUANT=q8 HIPFIRE_REPLAY_BACKEND=hip
++ HIPFIRE_KV_MODE=q8
++ HIPFIRE_STATE_QUANT=q8
++ HIPFIRE_REPLAY_BACKEND=hip
++ export HIPFIRE_QWEN4_GFX1100_AR_LANES=1 HIPFIRE_QWEN4_LANE_ROW_EXACT=greedy
++ HIPFIRE_QWEN4_GFX1100_AR_LANES=1
++ HIPFIRE_QWEN4_LANE_ROW_EXACT=greedy
++ [[ preliminary == preliminary ]]
++ contexts=(513 1025)
++ for n in "${contexts[@]}"
++ controls=()
++ unset HIPFIRE_PREFILL_CHUNK_ROWS
++ [[ 513 == 513 ]]
++ controls=(--wy16-seal-control)
++ [[ 513 == 1025 ]]
++ timeout 480 /path/to/checkout/target/release/examples/fn_lane_oracle /path/to/home/.hipfire/models/qwen4-35b-a3b.mq4-xts-rtn-sym benchmarks/prompts/qwen38_issue693_longcode_20676.txt /path/to/receipts/ctx513 --spec ar --max-seq 8192 --ks 1,2,4 --contexts 513 --steps 16 --policy bound --wy16-seal-control
+[hip-bridge] HSA_USERPTR_FOR_PAGED_MEM=0 GPU_PINNED_MIN_XFER_SIZE=100000 (Qwen4 model on gfx1100): host memory out of reclaim
+GPU dev 0: gfx1100 (48.3 GB VRAM, HIP 7.15)
+  pre-compiled kernels: /path/to/receipts/kernels/gfx1100
+fn_lane_oracle: ple rows: q8 from embedded model file
+  qwen4 host link: device 0 discrete, 28.6 GB/s H2D (not narrow) [measured; no calibration in /path/to/receipts/preliminary-home/config.toml]
+  qwen4 QSA selector: 80 MiB score/filter scratch reserved
+  qwen4 admission decision: prefill chunk rung search from planned=25016 MiB (total 46064 - own 20422 - ring 115 - unledgered 0 (measured, fdinfo) - reserve 512; instantaneous free 25470 MiB ignored)
+  qwen4 prefill chunk: 1536 rows (requested 1536)
+  qwen4 symmetric IU4 MoE: 40/40 layers verified symmetric
+  qwen4 35B verify plan: Unqualified (cell qualified: false)
+  qwen4 lanes: lab-only gfx1100 35B greedy AR qualification
+  qwen4 lanes: stage policy embed=lane,ple_rows=lane,hc_read=lane,hc_write=lane,ple_conv=lane,gdn_in=lane,gdn_core=lane,gdn_out=lane,qsa_in=lane,qsa_core=lane,qsa_out=lane,moe=lane,final_hyper=lane,head=lane,argmax=lane,ple_project=lane (proofs none; per-lane: embed=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage embed,ple_rows=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage ple_rows,hc_read=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage hc_read,hc_write=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage hc_write,ple_conv=stateful,gdn_in=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage gdn_in,gdn_core=stateful,gdn_out=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage gdn_out,qsa_in=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage qsa_in,qsa_core=stateful,qsa_out=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage qsa_out,moe=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage moe,final_hyper=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage final_hyper,head=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage head,argmax=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage argmax,ple_project=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage ple_project)
+gpu arch: gfx1100
+model: /path/to/home/.hipfire/models/qwen4-35b-a3b.mq4-xts-rtn-sym (42735173656 bytes)
+lanes: kv_backend=vmm qsa=q8 gdn=q8 ring_rows=0 max_lanes=4 row_budget=4 mapped_bytes=0 stage_policy=embed=lane,ple_rows=lane,hc_read=lane,hc_write=lane,ple_conv=lane,gdn_in=lane,gdn_core=lane,gdn_out=lane,qsa_in=lane,qsa_core=lane,qsa_out=lane,moe=lane,final_hyper=lane,head=lane,argmax=lane,ple_project=lane evidence=
+args: ks=[1, 2, 4] contexts=[513] steps=16 max_seq=8192 lane_capacity=4 policy=bound (embed=lane,ple_rows=lane,hc_read=lane,hc_write=lane,ple_conv=lane,gdn_in=lane,gdn_core=lane,gdn_out=lane,qsa_in=lane,qsa_core=lane,qsa_out=lane,moe=lane,final_hyper=lane,head=lane,argmax=lane,ple_project=lane) g0=false controls=false bench=0
+  qwen4 QSA context mapped for 3855 tokens: 80 MiB target + 0 MiB MTP committed, 0 MiB gather workspace
+reference req0: context 513, 16 steps, ids[0..4]=[4779, 421, 369, 2582] (0.6s)
+reference req1: context 513, 16 steps, ids[0..4]=[19, 11, 198, 309] (0.5s)
+reference req2: context 513, 16 steps, ids[0..4]=[11, 198, 493, 328] (0.4s)
+reference req3: context 513, 16 steps, ids[0..4]=[13257, 256, 41163, 13] (0.5s)
+run k=1 policy=bound: PASS (steps 16, lane-steps compared 16, state checkpoints 3)
+run k=2 policy=bound: PASS (steps 16, lane-steps compared 32, state checkpoints 6)
+run k=4 policy=bound: PASS (steps 16, lane-steps compared 64, state checkpoints 12)
+S1 prefill parity k=2: PASS
+control wy16_final_seal k=1: detected (1 seal decisions changed; req 0 prefill state gdn_recurrent[0]: first differing byte 0 (ref 0x05 got 0x0f), 404610/540672 bytes differ)
+fn_lane_oracle: PASS
++ jq -e '.pass and .gpu_arch == "gfx1100" and ([.runs[] | select(.pass) | .k] == [1,2,4])
+                   and any(.log[]; startswith("lanes: kv_backend=vmm qsa=q8 gdn=q8 ring_rows=0"))' /path/to/receipts/ctx513/summary.json
++ [[ 513 == 513 ]]
++ jq -e 'any(.controls[]; .control == "wy16_final_seal" and .detected and .changed_seal_decisions == 1)' /path/to/receipts/ctx513/summary.json
++ for n in "${contexts[@]}"
++ controls=()
++ unset HIPFIRE_PREFILL_CHUNK_ROWS
++ [[ 1025 == 513 ]]
++ [[ 1025 == 1025 ]]
++ export HIPFIRE_PREFILL_CHUNK_ROWS=768
++ HIPFIRE_PREFILL_CHUNK_ROWS=768
++ controls=(--wy16-early-seal-control)
++ timeout 480 /path/to/checkout/target/release/examples/fn_lane_oracle /path/to/home/.hipfire/models/qwen4-35b-a3b.mq4-xts-rtn-sym benchmarks/prompts/qwen38_issue693_longcode_20676.txt /path/to/receipts/ctx1025 --spec ar --max-seq 8192 --ks 1,2,4 --contexts 1025 --steps 16 --policy bound --wy16-early-seal-control
+[hip-bridge] HSA_USERPTR_FOR_PAGED_MEM=0 GPU_PINNED_MIN_XFER_SIZE=100000 (Qwen4 model on gfx1100): host memory out of reclaim
+GPU dev 0: gfx1100 (48.3 GB VRAM, HIP 7.15)
+  pre-compiled kernels: /path/to/receipts/kernels/gfx1100
+fn_lane_oracle: ple rows: q8 from embedded model file
+  qwen4 QSA selector: 80 MiB score/filter scratch reserved
+  qwen4 admission decision: prefill chunk rung search from planned=25016 MiB (total 46064 - own 20422 - ring 115 - unledgered 0 (measured, fdinfo) - reserve 512; instantaneous free 25472 MiB ignored)
+  qwen4 prefill chunk: 768 rows (requested 768)
+  qwen4 symmetric IU4 MoE: 40/40 layers verified symmetric
+  qwen4 35B verify plan: Unqualified (cell qualified: false)
+  qwen4 lanes: lab-only gfx1100 35B greedy AR qualification
+  qwen4 lanes: stage policy embed=lane,ple_rows=lane,hc_read=lane,hc_write=lane,ple_conv=lane,gdn_in=lane,gdn_core=lane,gdn_out=lane,qsa_in=lane,qsa_core=lane,qsa_out=lane,moe=lane,final_hyper=lane,head=lane,argmax=lane,ple_project=lane (proofs none; per-lane: embed=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage embed,ple_rows=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage ple_rows,hc_read=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage hc_read,hc_write=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage hc_write,ple_conv=stateful,gdn_in=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage gdn_in,gdn_core=stateful,gdn_out=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage gdn_out,qsa_in=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage qsa_in,qsa_core=stateful,qsa_out=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage qsa_out,moe=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage moe,final_hyper=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage final_hyper,head=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage head,argmax=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage argmax,ple_project=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage ple_project)
+gpu arch: gfx1100
+model: /path/to/home/.hipfire/models/qwen4-35b-a3b.mq4-xts-rtn-sym (42735173656 bytes)
+lanes: kv_backend=vmm qsa=q8 gdn=q8 ring_rows=0 max_lanes=4 row_budget=4 mapped_bytes=0 stage_policy=embed=lane,ple_rows=lane,hc_read=lane,hc_write=lane,ple_conv=lane,gdn_in=lane,gdn_core=lane,gdn_out=lane,qsa_in=lane,qsa_core=lane,qsa_out=lane,moe=lane,final_hyper=lane,head=lane,argmax=lane,ple_project=lane evidence=
+args: ks=[1, 2, 4] contexts=[1025] steps=16 max_seq=8192 lane_capacity=4 policy=bound (embed=lane,ple_rows=lane,hc_read=lane,hc_write=lane,ple_conv=lane,gdn_in=lane,gdn_core=lane,gdn_out=lane,qsa_in=lane,qsa_core=lane,qsa_out=lane,moe=lane,final_hyper=lane,head=lane,argmax=lane,ple_project=lane) g0=false controls=false bench=0
+WY16 early-seal control: first tile 768 rows
+  qwen4 QSA context mapped for 3855 tokens: 80 MiB target + 0 MiB MTP committed, 0 MiB gather workspace
+reference req0: context 1025, 16 steps, ids[0..4]=[745, 279, 198, 285] (0.7s)
+reference req1: context 1025, 16 steps, ids[0..4]=[333, 271, 262, 11175] (0.7s)
+reference req2: context 1025, 16 steps, ids[0..4]=[1510, 18164, 63, 318] (0.6s)
+reference req3: context 1025, 16 steps, ids[0..4]=[18211, 318, 79852, 6297] (0.7s)
+run k=1 policy=bound: PASS (steps 16, lane-steps compared 16, state checkpoints 3)
+run k=2 policy=bound: PASS (steps 16, lane-steps compared 32, state checkpoints 6)
+run k=4 policy=bound: PASS (steps 16, lane-steps compared 64, state checkpoints 12)
+S1 prefill parity k=2: PASS
+control wy16_early_seal k=1: detected (1 seal decisions changed; req 0 prefill logits: first differing byte 0 (ref 0x61 got 0xec), 778101/993280 bytes differ; f32[0] ref 8.281098e0 got 8.293438e0)
+fn_lane_oracle: PASS
++ jq -e '.pass and .gpu_arch == "gfx1100" and ([.runs[] | select(.pass) | .k] == [1,2,4])
+                   and any(.log[]; startswith("lanes: kv_backend=vmm qsa=q8 gdn=q8 ring_rows=0"))' /path/to/receipts/ctx1025/summary.json
++ [[ 1025 == 513 ]]
++ [[ 1025 == 1025 ]]
++ jq -e 'any(.controls[]; .control == "wy16_early_seal" and .detected and .changed_seal_decisions > 0)' /path/to/receipts/ctx1025/summary.json
++ gpu_release
++ '[' -z 237296 ']'
++ '[' 237296 '!=' 237296 ']'
++ '[' -n 10 ']'
++ flock -u 10
++ exec
+[gpu-lock] released

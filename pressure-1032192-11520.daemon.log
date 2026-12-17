@@ -1,0 +1,107 @@
+[gpu-lock] directory=/run/lock/hipfire
+[devices] inherited ROCR_VISIBLE_DEVICES=GPU-REDACTED HIP_VISIBLE_DEVICES=0
+[hip-bridge] HSA_USERPTR_FOR_PAGED_MEM=0 GPU_PINNED_MIN_XFER_SIZE=100000 (Qwen4 model on gfx1100): host memory out of reclaim
+[gpu-lock] reserved /run/lock/hipfire/gpu-GPU-REDACTED.lock
+[devices] logical 0: HIP gfx1100 0000:53:00.0 = index 0 GPU-REDACTED
+GPU dev 0: gfx1100 (48.3 GB VRAM, HIP 7.15)
+  pre-compiled kernels: /path/to/receipts/kernels/gfx1100
+[hipfire] idle eviction: 300s (serve.idle_timeout_seconds)
+[hipfire] native serve listening on http://127.0.0.1:48513
+  kernels: no closed route plan (UnsupportedRoute("qwen3.8-flash-next: header layout 231ea3e38cfb39618c2a9741cd37ba94c2fb6983107e3c3818f09b1201effc15 has no walked route on gfx1100 (Ar)")); predicted fallback + 410 predicted qwen3.8-flash-next modules [arch-inventory compile-only] (0 symbols in 0 modules bound, 410 compile-only, 0 omitted), compiling with up to 112 jobs during weight load
+  qwen4 ple rows: q8 from embedded model file (Q8_0, row order, 21.8 GB)
+  qwen4 direct load: on (16 lanes x 2 MiB, O_DIRECT)
+  qwen4 state: QSA q8 (Q8_0 blocks of 32) K/V (vmm context storage), GDN q8 recurrent
+  qwen4 lane store: 675 MiB reserved beside the census for 4 lanes (2048 rows charged per lane context, AR lanes, row budget 4096)
+  qwen4 slow-link prefill (S1): not selected (unsupported mode: routed-expert geometry with no sealed grouped route: the S1 window runs the sealed expert-slab or the sealed-geometry aggregate QT44/QT53 route only); incumbent placement unchanged
+  qwen4 expert placement: HIPFIRE_QWEN4_EXPERT_VRAM_LAYERS unset, fully resident (16728 MiB routed experts + 3935 MiB non-expert weights + 25099 MiB reserve (base 24587 MiB = census [QSA context 13880 MiB, state 173 MiB, forward 8669 MiB, F16 weight shadows 644 MiB, INT8 shared-expert shadows 0 MiB, Q8 decode copies 0 MiB, QSA selector 252 MiB, native MTP 0 MiB, QSA gather 0 MiB, HIP runtime 704 MiB, fp16_x 180 MiB, ksplit_det 45 MiB, int4_xq 12 MiB, moe_group 1 MiB, down_i4q 25 MiB, slab_tiles 0 MiB, slab_union 0 MiB, mq_fixed 0 MiB, gdn_dense_a 0 MiB, gdn_dense_ef 0 MiB, gdn_pair_counters 0 MiB] (historical floor retired: the census carries the measured HIP runtime overhead); plus 512 MiB safety margin + 0 MiB long-prefill stage buffers) fit in 46014 MiB free VRAM)
+  qwen4 QSA selector: 252 MiB score/filter scratch reserved
+  qwen4 admission decision: prefill chunk rung search from planned=24834 MiB (total 46064 - own 20577 - ring 140 - unledgered 1 (measured, fdinfo) - reserve 512; instantaneous free 25284 MiB ignored)
+  qwen4 prefill chunk: 11520 rows (requested 11520)
+  kernels: WARNING unplanned kernel qwen4_moe_sym_check_gfx1100 (module qwen4_moe_sym_check_gfx1100) bound lazily (module already compiled) during load on the qwen3.8-flash-next gfx1100 predicted fallback route plan [1 unplanned during load]
+  qwen4 symmetric IU4 MoE: 40/40 layers verified symmetric
+  qwen4 35B verify plan: Unqualified (cell qualified: false)
+  qwen4 session cache: 8192 MiB budget, 240 MiB per 11520-token snapshot; snapshots yield to context growth
+  qwen4 QSA context: vmm storage, 13860 MiB virtual for 1032192 tokens, 0 MiB target + 0 MiB MTP committed at load
+  qwen4 measured load: unavailable (requires single FN native MTP without lanes or CPU splice/split)
+  qwen4 measured resources: unavailable (single-rank settled identity or placement evidence unavailable)
+  weight-slab[2m]: 634 tensors (337.6 MiB) packed into 11 slabs (352.0 MiB, 14.4 MiB slack) on device 0
+  kernels: predicted fallback ready, open (never sealed): 410/410 predicted qwen3.8-flash-next modules [arch-inventory compile-only] compiled before ready (0 symbols in 0 modules bound, 410 compile-only); 1 unplanned kernel requests during load (counts requests, not compiles: includes binds of already compiled or embedded modules); off-plan loads after ready stay lazy, warn and are counted
+max_seq: 1032192 (bound=user; model_ctx=unknown, card_cap=unknown, kv=q8)
+  kernels: compiling kernels on first use (one-time, cached afterwards)… [left the planned route: qwen4 fn-lanes (daemon device)]
+  qwen4 lanes: lab-only gfx1100 35B greedy AR qualification
+  qwen4 lanes: stage policy embed=lane,ple_rows=lane,hc_read=lane,hc_write=lane,ple_conv=lane,gdn_in=lane,gdn_core=lane,gdn_out=lane,qsa_in=lane,qsa_core=lane,qsa_out=lane,moe=lane,final_hyper=lane,head=lane,argmax=lane,ple_project=lane (proofs none; per-lane: embed=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage embed,ple_rows=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage ple_rows,hc_read=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage hc_read,hc_write=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage hc_write,ple_conv=stateful,gdn_in=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage gdn_in,gdn_core=stateful,gdn_out=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage gdn_out,qsa_in=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage qsa_in,qsa_core=stateful,qsa_out=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage qsa_out,moe=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage moe,final_hyper=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage final_hyper,head=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage head,argmax=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage argmax,ple_project=arch "gfx1100" topology Single profile Moe35b has no row-twin proof for stage ple_project)
+[daemon] qwen4 fn-lanes staged: topology=single lanes=4 row_budget=4 spec=off (no MTP head loaded) sampled=false policy=embed=lane,ple_rows=lane,hc_read=lane,hc_write=lane,ple_conv=lane,gdn_in=lane,gdn_core=lane,gdn_out=lane,qsa_in=lane,qsa_core=lane,qsa_out=lane,moe=lane,final_hyper=lane,head=lane,argmax=lane,ple_project=lane
+hipfire load summary: qwen4-35b-a3b.mq4-xts-rtn-sym (qwen4) | spec: off (DFlash off: speculation.dflash=off; MTP off: speculation.mtp=off) | kv: q8 (vmm backend, automatic) | context: 1032192 (user-set; model/card limits unknown) | placement: experts: fully resident | prefill: chunk 11520 rows
+hipfire load phases: total=20370.2ms open_admission=2175.2ms/1 kernels=2606.3ms/0(sum){route_begin=2606.3ms/1,route_wait=0.0ms/1} qwen4_artifact_admission=2058.3ms/1 ple_setup=989.6ms/2 qwen4_symmetry_scan=0.0ms/1 qwen4_placement=1.5ms/1 weights=11682.7ms/1{device_alloc=389.6ms/1002/20.959GB/53.80GB/s,device_upload=8758.8ms/1002/20.959GB/2.39GB/s,direct_read=47916.9ms/565/20.908GB/0.44GB/s,h2d=924.1ms/1002/20.959GB/22.68GB/s,buffered_read=9953.0ms/981/0.052GB/0.01GB/s,storage_read=11682.7ms/1(phase-wall)} qwen4_assemble=200.1ms/1 qwen4_forward_state=161.6ms/1 qwen4_post_load=2.4ms/1 other=492.3ms storage_read=20.944GB major_faults=0 kernels=route_plan weights.major_faults=0
+hipfire.load_phases.v1 {"schema":"hipfire.load_phases.v1","total_ms":20370.167186,"phases":[{"name":"open_admission","ms":2175.236812,"calls":1},{"name":"kernels","ms":2606.282431,"calls":0,"derived":true,"children":[{"name":"route_begin","ms":2606.261711,"calls":1},{"name":"route_wait","ms":0.02072,"calls":1}]},{"name":"qwen4_artifact_admission","ms":2058.294118,"calls":1},{"name":"ple_setup","ms":989.646542,"calls":2},{"name":"qwen4_symmetry_scan","ms":0.044225,"calls":1},{"name":"qwen4_placement","ms":1.496113,"calls":1},{"name":"weights","ms":11682.683797,"calls":1,"children":[{"name":"device_alloc","ms":389.592231,"calls":1002,"bytes":20959268608,"gbps":53.79796346092949},{"name":"device_upload","ms":8758.834576,"calls":1002,"bytes":20959268608,"gbps":2.3929289252054486},{"name":"direct_read","ms":47916.926818,"calls":565,"bytes":20907532288,"gbps":0.4363287396834073},{"name":"h2d","ms":924.098345,"calls":1002,"bytes":20959268608,"gbps":22.68077712875895},{"name":"buffered_read","ms":9952.984711,"calls":981,"bytes":51736320,"gbps":0.0051980708804687725},{"name":"storage_read","ms":11682.683797,"calls":1,"rate_basis":"phase_wall"}]},{"name":"qwen4_assemble","ms":200.121817,"calls":1},{"name":"qwen4_forward_state","ms":161.583597,"calls":1},{"name":"qwen4_post_load","ms":2.447659,"calls":1}],"other_ms":492.330075,"storage":{"read_bytes":20943814656,"major_faults":0},"notes":{"kernels":"route_plan","weights.major_faults":"0"}}
+[hipfire] pre-warmed /path/to/home/.hipfire/models/qwen4-35b-a3b.mq4-xts-rtn-sym
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 567 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 40 VMM owners
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 578 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 80 VMM owners
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 548 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 120 VMM owners
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 556 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 160 VMM owners
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 554 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 556 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 556 tokens (decode budget 512)
+  qwen4 QSA context mapped ahead for 548 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 548 tokens (decode budget 512)
+  qwen4 QSA context mapped ahead for 578 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 578 tokens (decode budget 512)
+  qwen4 QSA context mapped ahead for 567 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 567 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 556 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 556 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 548 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 548 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 554 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 554 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 556 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 556 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 567 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 567 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 554 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 554 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 567 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 567 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 554 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 554 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 578 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 578 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 567 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 567 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 548 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 548 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 556 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 556 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 578 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 578 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 578 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 578 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 548 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 548 tokens (decode budget 512)
+[WARN: INVALID CONFIG] max_think_tokens/budget dropped: thinking disabled
+  qwen4 QSA context mapped ahead for 554 tokens (decode budget 512); gather workspace 0 KiB reserved / 0 KiB mapped, 200 VMM owners
+  qwen4 QSA context mapped ahead for 554 tokens (decode budget 512)

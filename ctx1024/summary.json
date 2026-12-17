@@ -1,0 +1,152 @@
+{
+  "pass": true,
+  "gpu_arch": "gfx1100",
+  "model": "/path/to/home/.hipfire/models/qwen4-35b-a3b.mq4-xts-rtn-sym",
+  "model_bytes": 42735173656,
+  "args": {
+    "ks": [
+      1,
+      2,
+      4
+    ],
+    "contexts": [
+      1024
+    ],
+    "steps": 16,
+    "max_seq": 8192,
+    "lane_capacity": 4,
+    "policy": "bound",
+    "policy_described": "embed=lane,ple_rows=lane,hc_read=lane,hc_write=lane,ple_conv=lane,gdn_in=lane,gdn_core=lane,gdn_out=lane,qsa_in=lane,qsa_core=lane,qsa_out=lane,moe=lane,final_hyper=lane,head=lane,argmax=lane,ple_project=lane",
+    "g0": false,
+    "controls": false,
+    "bench": 0,
+    "spec": "ar",
+    "wave_prefill": false,
+    "decode_rows": 0,
+    "promote": null,
+    "k": null
+  },
+  "policy_evidence": "",
+  "loaded_policy_evidence": "",
+  "requests": [
+    {
+      "context": 1024,
+      "dir": "/path/to/receipts/ctx1024/ref/req0"
+    },
+    {
+      "context": 1024,
+      "dir": "/path/to/receipts/ctx1024/ref/req1"
+    },
+    {
+      "context": 1024,
+      "dir": "/path/to/receipts/ctx1024/ref/req2"
+    },
+    {
+      "context": 1024,
+      "dir": "/path/to/receipts/ctx1024/ref/req3"
+    }
+  ],
+  "s1_prefill_parity_k2": true,
+  "runs": [
+    {
+      "k": 1,
+      "policy": "bound",
+      "promote": null,
+      "control": "none",
+      "pass": true,
+      "steps": 16,
+      "lane_steps_compared": 16,
+      "state_checkpoints_compared": 3,
+      "items_compared": 465,
+      "bytes_compared": 118994244,
+      "differences": 0,
+      "first_divergence": null,
+      "first_divergences": [],
+      "executor_error": null,
+      "provision_refusal": null,
+      "control_note": null,
+      "release_errors": [],
+      "prefill_pass": true,
+      "prefill_lanes_checked": 1,
+      "prefill_items_differing": 0,
+      "wave_prefill": false,
+      "waves": 0,
+      "wave_lanes": 0,
+      "wave_rows": 0,
+      "wall_s": 0.59486762
+    },
+    {
+      "k": 2,
+      "policy": "bound",
+      "promote": null,
+      "control": "none",
+      "pass": true,
+      "steps": 16,
+      "lane_steps_compared": 32,
+      "state_checkpoints_compared": 6,
+      "items_compared": 930,
+      "bytes_compared": 237988488,
+      "differences": 0,
+      "first_divergence": null,
+      "first_divergences": [],
+      "executor_error": null,
+      "provision_refusal": null,
+      "control_note": null,
+      "release_errors": [],
+      "prefill_pass": true,
+      "prefill_lanes_checked": 2,
+      "prefill_items_differing": 0,
+      "wave_prefill": false,
+      "waves": 0,
+      "wave_lanes": 0,
+      "wave_rows": 0,
+      "wall_s": 1.186178323
+    },
+    {
+      "k": 4,
+      "policy": "bound",
+      "promote": null,
+      "control": "none",
+      "pass": true,
+      "steps": 16,
+      "lane_steps_compared": 64,
+      "state_checkpoints_compared": 12,
+      "items_compared": 1860,
+      "bytes_compared": 475976976,
+      "differences": 0,
+      "first_divergence": null,
+      "first_divergences": [],
+      "executor_error": null,
+      "provision_refusal": null,
+      "control_note": null,
+      "release_errors": [],
+      "prefill_pass": true,
+      "prefill_lanes_checked": 4,
+      "prefill_items_differing": 0,
+      "wave_prefill": false,
+      "waves": 0,
+      "wave_lanes": 0,
+      "wave_rows": 0,
+      "wall_s": 2.366348891
+    }
+  ],
+  "promote_runs": [],
+  "g0": null,
+  "controls": [],
+  "bench": [],
+  "log": [
+    "gpu arch: gfx1100",
+    "model: /path/to/home/.hipfire/models/qwen4-35b-a3b.mq4-xts-rtn-sym (42735173656 bytes)",
+    "lanes: kv_backend=vmm qsa=q8 gdn=q8 ring_rows=0 max_lanes=4 row_budget=4 mapped_bytes=0 stage_policy=embed=lane,ple_rows=lane,hc_read=lane,hc_write=lane,ple_conv=lane,gdn_in=lane,gdn_core=lane,gdn_out=lane,qsa_in=lane,qsa_core=lane,qsa_out=lane,moe=lane,final_hyper=lane,head=lane,argmax=lane,ple_project=lane evidence=",
+    "args: ks=[1, 2, 4] contexts=[1024] steps=16 max_seq=8192 lane_capacity=4 policy=bound (embed=lane,ple_rows=lane,hc_read=lane,hc_write=lane,ple_conv=lane,gdn_in=lane,gdn_core=lane,gdn_out=lane,qsa_in=lane,qsa_core=lane,qsa_out=lane,moe=lane,final_hyper=lane,head=lane,argmax=lane,ple_project=lane) g0=false controls=false bench=0",
+    "reference req0: context 1024, 16 steps, ids[0..4]=[279, 1727, 23014, 11] (0.7s)",
+    "reference req1: context 1024, 16 steps, ids[0..4]=[262, 333, 271, 262] (0.6s)",
+    "reference req2: context 1024, 16 steps, ids[0..4]=[321, 1510, 18164, 63] (0.6s)",
+    "reference req3: context 1024, 16 steps, ids[0..4]=[1787, 18211, 318, 79852] (0.6s)",
+    "run k=1 policy=bound: PASS (steps 16, lane-steps compared 16, state checkpoints 3)",
+    "run k=2 policy=bound: PASS (steps 16, lane-steps compared 32, state checkpoints 6)",
+    "run k=4 policy=bound: PASS (steps 16, lane-steps compared 64, state checkpoints 12)",
+    "S1 prefill parity k=2: PASS",
+    "fn_lane_oracle: PASS"
+  ]
+}
