@@ -1,0 +1,3 @@
+warning: `hipfire-quantize` (bin "hipfire-quantize") generated 16 warnings
+warning: `hipfire-cli` (bin "hipfire") generated 37 warnings (run `cargo fix --bin "hipfire" -p hipfire-cli` to apply 24 suggestions)
+    Finished `release` profile [optimized] target(s) in 2m 14s

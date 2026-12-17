@@ -1,0 +1,37 @@
+FF.                                                                   [100%]
+=================================== FAILURES ===================================
+_ Qwen4KvModeTests.test_packed_state_mismatch_cannot_hide_behind_null_float_diagnostics _
+tests/test_redline_daemon_harness.py:118: in test_packed_state_mismatch_cannot_hide_behind_null_float_diagnostics
+    self.assertEqual(harness.qwen4_shadow_failures(shadow), [])
+E   AssertionError: Lists differ: ['shadow plan covers the whole window (Non[53 chars]ice'] != []
+E   
+E   First list contains 1 additional elements.
+E   First extra element 0:
+E   'shadow plan covers the whole window (None body of None launches): the LM head would replay twice'
+E   
+E   + []
+E   - ['shadow plan covers the whole window (None body of None launches): the LM '
+E   -  'head would replay twice']
+_ Qwen4KvModeTests.test_recovery_error_rejects_report_without_losing_original_cause_or_windows _
+tests/test_redline_daemon_harness.py:130: in test_recovery_error_rejects_report_without_losing_original_cause_or_windows
+    self.assertEqual(harness.qwen4_shadow_failures(shadow), [])
+E   AssertionError: Lists differ: ['shadow plan covers the whole window (Non[53 chars]ice'] != []
+E   
+E   First list contains 1 additional elements.
+E   First extra element 0:
+E   'shadow plan covers the whole window (None body of None launches): the LM head would replay twice'
+E   
+E   + []
+E   - ['shadow plan covers the whole window (None body of None launches): the LM '
+E   -  'head would replay twice']
+___ CatalogIntegrity.test_census_rows_remain_byte_identical (target='gfx12') ___
+scripts/test-pm-rdna-xml.py:38: in test_census_rows_remain_byte_identical
+    self.assertEqual(hashlib.sha256(rows).hexdigest(), census_hash)
+E   AssertionError: '176d48ec382f87d0007982fc9066bbc4fca869ebf1b9d65122f287f7713e0073' != '05c5d1a0828d78501298109a902afa61092ec3a7bfa0d8a5c623af73920f2484'
+E   - 176d48ec382f87d0007982fc9066bbc4fca869ebf1b9d65122f287f7713e0073
+E   + 05c5d1a0828d78501298109a902afa61092ec3a7bfa0d8a5c623af73920f2484
+=========================== short test summary info ============================
+FAILED tests/test_redline_daemon_harness.py::Qwen4KvModeTests::test_packed_state_mismatch_cannot_hide_behind_null_float_diagnostics
+FAILED tests/test_redline_daemon_harness.py::Qwen4KvModeTests::test_recovery_error_rejects_report_without_losing_original_cause_or_windows
+SUBFAILED(target='gfx12') scripts/test-pm-rdna-xml.py::CatalogIntegrity::test_census_rows_remain_byte_identical
+3 failed, 1 passed, 2 subtests passed in 0.06s

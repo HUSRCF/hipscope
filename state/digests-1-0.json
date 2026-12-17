@@ -1,0 +1,986 @@
+{
+  "batched_fill": false,
+  "max_seq": 16384,
+  "warm_prefix": 8192,
+  "rows": [
+    {
+      "length": 2,
+      "seed": 220,
+      "final_logits": {
+        "digest": "4fd6e189eb7c401b",
+        "numel": 248320
+      },
+      "pending_hidden": {
+        "digest": "7b29d6b96afb01a9",
+        "numel": 8192
+      },
+      "families_after_fill": {
+        "target": {
+          "gdn_conv": {
+            "digest": "fae779da8fe8b0f6",
+            "numel": 737280
+          },
+          "gdn_recurrent": {
+            "digest": "82518c30b8c4990f",
+            "numel": 15728640
+          },
+          "hyper_feedback": {
+            "digest": "8f6955bf94ec2325",
+            "numel": 8192
+          },
+          "metadata": {
+            "digest": "06c24e541d2b21e7",
+            "numel": 62
+          },
+          "ple_conv": {
+            "digest": "5b21a5b7b7bfd1f5",
+            "numel": 73728
+          },
+          "qsa_full_keys": {
+            "digest": "07d6a125898ae93b",
+            "numel": 41953280
+          },
+          "qsa_full_values": {
+            "digest": "a214830a9f50a326",
+            "numel": 41953280
+          },
+          "qsa_partial_keys": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_partial_values": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_pooled_keys": {
+            "digest": "ed3ccbb6445189aa",
+            "numel": 2621440
+          },
+          "qsa_raw_index_keys": {
+            "digest": "e6457c2d138326b5",
+            "numel": 10488320
+          },
+          "qsa_selected_indices": {
+            "digest": "05e6763ad6593645",
+            "numel": 20500
+          }
+        },
+        "mtp": {
+          "full_keys": {
+            "digest": "1876834348b3d156",
+            "numel": 4195328
+          },
+          "full_values": {
+            "digest": "f15197963e5e6c74",
+            "numel": 4195328
+          },
+          "metadata": {
+            "digest": "558651a09053ae4d",
+            "numel": 6
+          },
+          "pooled_keys": {
+            "digest": "157c54c7e1856d26",
+            "numel": 262144
+          },
+          "raw_index_keys": {
+            "digest": "df65fd644c6f34ed",
+            "numel": 1048832
+          },
+          "selected_indices": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "selected_len_out": {
+            "digest": "af63bd4c8601b7df",
+            "numel": 1
+          },
+          "wide_hidden": {
+            "digest": "8f6955bf94ec2325",
+            "numel": 8192
+          }
+        },
+        "draft_request_state": {
+          "full_steps": 64,
+          "margin_bits": 2139095040
+        }
+      },
+      "window_committed": [
+        17
+      ],
+      "families_after_window": {
+        "target": {
+          "gdn_conv": {
+            "digest": "12dce2ddfa020bd6",
+            "numel": 737280
+          },
+          "gdn_recurrent": {
+            "digest": "ed6789a305ba1403",
+            "numel": 15728640
+          },
+          "hyper_feedback": {
+            "digest": "8f6955bf94ec2325",
+            "numel": 8192
+          },
+          "metadata": {
+            "digest": "866087bcb34062e6",
+            "numel": 62
+          },
+          "ple_conv": {
+            "digest": "d3ef1e8b4b07a98e",
+            "numel": 73728
+          },
+          "qsa_full_keys": {
+            "digest": "92f33cbc7cec7611",
+            "numel": 41958400
+          },
+          "qsa_full_values": {
+            "digest": "35e2e783bc264a30",
+            "numel": 41958400
+          },
+          "qsa_partial_keys": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_partial_values": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_pooled_keys": {
+            "digest": "ed3ccbb6445189aa",
+            "numel": 2621440
+          },
+          "qsa_raw_index_keys": {
+            "digest": "219fa94a87746b7b",
+            "numel": 10489600
+          },
+          "qsa_selected_indices": {
+            "digest": "d3d92f197a995671",
+            "numel": 20510
+          }
+        },
+        "mtp": {
+          "full_keys": {
+            "digest": "641b722fb5bd9c2d",
+            "numel": 4195840
+          },
+          "full_values": {
+            "digest": "387b599e85b68358",
+            "numel": 4195840
+          },
+          "metadata": {
+            "digest": "1ca307778bf5bb56",
+            "numel": 6
+          },
+          "pooled_keys": {
+            "digest": "157c54c7e1856d26",
+            "numel": 262144
+          },
+          "raw_index_keys": {
+            "digest": "0f2e1c6757009a62",
+            "numel": 1048960
+          },
+          "selected_indices": {
+            "digest": "73c49a6f9d7e088f",
+            "numel": 2051
+          },
+          "selected_len_out": {
+            "digest": "af63be4c8601b992",
+            "numel": 1
+          },
+          "wide_hidden": {
+            "digest": "ace09aba2c20a16d",
+            "numel": 8192
+          }
+        },
+        "draft_request_state": {
+          "full_steps": 61,
+          "margin_bits": 1068745800
+        }
+      }
+    },
+    {
+      "length": 3,
+      "seed": 220,
+      "final_logits": {
+        "digest": "12a3644a9436cb3a",
+        "numel": 248320
+      },
+      "pending_hidden": {
+        "digest": "1eaf4267775240a3",
+        "numel": 8192
+      },
+      "families_after_fill": {
+        "target": {
+          "gdn_conv": {
+            "digest": "ce5c5ae392edb2f5",
+            "numel": 737280
+          },
+          "gdn_recurrent": {
+            "digest": "a7589bcca82a1058",
+            "numel": 15728640
+          },
+          "hyper_feedback": {
+            "digest": "8f6955bf94ec2325",
+            "numel": 8192
+          },
+          "metadata": {
+            "digest": "866087bcb34062e6",
+            "numel": 62
+          },
+          "ple_conv": {
+            "digest": "3bce1d7a110624aa",
+            "numel": 73728
+          },
+          "qsa_full_keys": {
+            "digest": "18621f3e819ee7b5",
+            "numel": 41958400
+          },
+          "qsa_full_values": {
+            "digest": "1f93def611e55410",
+            "numel": 41958400
+          },
+          "qsa_partial_keys": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_partial_values": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_pooled_keys": {
+            "digest": "ed3ccbb6445189aa",
+            "numel": 2621440
+          },
+          "qsa_raw_index_keys": {
+            "digest": "a8376fd7d28fb3d5",
+            "numel": 10489600
+          },
+          "qsa_selected_indices": {
+            "digest": "fdba49ddf758c431",
+            "numel": 20510
+          }
+        },
+        "mtp": {
+          "full_keys": {
+            "digest": "87c179c70bbb1539",
+            "numel": 4195840
+          },
+          "full_values": {
+            "digest": "d5ba0f40172f1142",
+            "numel": 4195840
+          },
+          "metadata": {
+            "digest": "a4d727b76d58eb4d",
+            "numel": 6
+          },
+          "pooled_keys": {
+            "digest": "157c54c7e1856d26",
+            "numel": 262144
+          },
+          "raw_index_keys": {
+            "digest": "34d9c302c4a4a801",
+            "numel": 1048960
+          },
+          "selected_indices": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "selected_len_out": {
+            "digest": "af63bd4c8601b7df",
+            "numel": 1
+          },
+          "wide_hidden": {
+            "digest": "8f6955bf94ec2325",
+            "numel": 8192
+          }
+        },
+        "draft_request_state": {
+          "full_steps": 64,
+          "margin_bits": 2139095040
+        }
+      },
+      "window_committed": [
+        16,
+        15,
+        15
+      ],
+      "families_after_window": {
+        "target": {
+          "gdn_conv": {
+            "digest": "038f74e4d9e9ac50",
+            "numel": 737280
+          },
+          "gdn_recurrent": {
+            "digest": "ebf7daf2364c893b",
+            "numel": 15728640
+          },
+          "hyper_feedback": {
+            "digest": "8f6955bf94ec2325",
+            "numel": 8192
+          },
+          "metadata": {
+            "digest": "7e0a372a13fe8343",
+            "numel": 62
+          },
+          "ple_conv": {
+            "digest": "7537208fd43625e5",
+            "numel": 73728
+          },
+          "qsa_full_keys": {
+            "digest": "fa761df71a9b92d0",
+            "numel": 41973760
+          },
+          "qsa_full_values": {
+            "digest": "a450bbb26799c924",
+            "numel": 41973760
+          },
+          "qsa_partial_keys": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_partial_values": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_pooled_keys": {
+            "digest": "80cc5905c9604911",
+            "numel": 2622720
+          },
+          "qsa_raw_index_keys": {
+            "digest": "5dbe9beaa0abcd2f",
+            "numel": 10493440
+          },
+          "qsa_selected_indices": {
+            "digest": "d800e7c71cc90409",
+            "numel": 20500
+          }
+        },
+        "mtp": {
+          "full_keys": {
+            "digest": "f91345f98c8397b1",
+            "numel": 4197376
+          },
+          "full_values": {
+            "digest": "a9ff108a3007140b",
+            "numel": 4197376
+          },
+          "metadata": {
+            "digest": "54c4f1221a1c4e0c",
+            "numel": 6
+          },
+          "pooled_keys": {
+            "digest": "917ff690ab386cbb",
+            "numel": 262272
+          },
+          "raw_index_keys": {
+            "digest": "e08472281c205019",
+            "numel": 1049344
+          },
+          "selected_indices": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "selected_len_out": {
+            "digest": "af63bf4c8601bb45",
+            "numel": 1
+          },
+          "wide_hidden": {
+            "digest": "32b9236e4b8210b5",
+            "numel": 8192
+          }
+        },
+        "draft_request_state": {
+          "full_steps": 61,
+          "margin_bits": 1069188832
+        }
+      }
+    },
+    {
+      "length": 65,
+      "seed": 220,
+      "final_logits": {
+        "digest": "4992c6694b7a8dec",
+        "numel": 248320
+      },
+      "pending_hidden": {
+        "digest": "9c98b45853c6edb5",
+        "numel": 8192
+      },
+      "families_after_fill": {
+        "target": {
+          "gdn_conv": {
+            "digest": "c8482ad11ecd6529",
+            "numel": 737280
+          },
+          "gdn_recurrent": {
+            "digest": "a3e32c65bfb4b0ea",
+            "numel": 15728640
+          },
+          "hyper_feedback": {
+            "digest": "8f6955bf94ec2325",
+            "numel": 8192
+          },
+          "metadata": {
+            "digest": "d502e44c6ee90504",
+            "numel": 62
+          },
+          "ple_conv": {
+            "digest": "05f140e06184ad5a",
+            "numel": 73728
+          },
+          "qsa_full_keys": {
+            "digest": "910efb5a4f7b4007",
+            "numel": 42275840
+          },
+          "qsa_full_values": {
+            "digest": "d2095ded2bf82bb9",
+            "numel": 42275840
+          },
+          "qsa_partial_keys": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_partial_values": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_pooled_keys": {
+            "digest": "7ab605c34fa762eb",
+            "numel": 2641920
+          },
+          "qsa_raw_index_keys": {
+            "digest": "1b9186633d9c5862",
+            "numel": 10568960
+          },
+          "qsa_selected_indices": {
+            "digest": "2f330c4bd9fe4df5",
+            "numel": 20490
+          }
+        },
+        "mtp": {
+          "full_keys": {
+            "digest": "f1001e0dc6462231",
+            "numel": 4227584
+          },
+          "full_values": {
+            "digest": "0fe95d255c85ccd1",
+            "numel": 4227584
+          },
+          "metadata": {
+            "digest": "1af12ed3d9dd6c1d",
+            "numel": 6
+          },
+          "pooled_keys": {
+            "digest": "dbb226900ce9c130",
+            "numel": 264192
+          },
+          "raw_index_keys": {
+            "digest": "b65072bdaa3eeb4f",
+            "numel": 1056896
+          },
+          "selected_indices": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "selected_len_out": {
+            "digest": "af63bd4c8601b7df",
+            "numel": 1
+          },
+          "wide_hidden": {
+            "digest": "8f6955bf94ec2325",
+            "numel": 8192
+          }
+        },
+        "draft_request_state": {
+          "full_steps": 64,
+          "margin_bits": 2139095040
+        }
+      },
+      "window_committed": [
+        220
+      ],
+      "families_after_window": {
+        "target": {
+          "gdn_conv": {
+            "digest": "d8ee1b7a9d7b84bd",
+            "numel": 737280
+          },
+          "gdn_recurrent": {
+            "digest": "1893890eb2a50c66",
+            "numel": 15728640
+          },
+          "hyper_feedback": {
+            "digest": "8f6955bf94ec2325",
+            "numel": 8192
+          },
+          "metadata": {
+            "digest": "618e0dd2030c0fc7",
+            "numel": 62
+          },
+          "ple_conv": {
+            "digest": "aea21f1c56bcbbc2",
+            "numel": 73728
+          },
+          "qsa_full_keys": {
+            "digest": "8fff111cfcbf7044",
+            "numel": 42280960
+          },
+          "qsa_full_values": {
+            "digest": "578f97a105870e87",
+            "numel": 42280960
+          },
+          "qsa_partial_keys": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_partial_values": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_pooled_keys": {
+            "digest": "7ab605c34fa762eb",
+            "numel": 2641920
+          },
+          "qsa_raw_index_keys": {
+            "digest": "f4d5b7b985ee0b47",
+            "numel": 10570240
+          },
+          "qsa_selected_indices": {
+            "digest": "aa4f1a54d1bda6e5",
+            "numel": 20500
+          }
+        },
+        "mtp": {
+          "full_keys": {
+            "digest": "3698d8656911df7a",
+            "numel": 4228096
+          },
+          "full_values": {
+            "digest": "aa652fa4e6a139b6",
+            "numel": 4228096
+          },
+          "metadata": {
+            "digest": "588d6225ab1295a6",
+            "numel": 6
+          },
+          "pooled_keys": {
+            "digest": "dbb226900ce9c130",
+            "numel": 264192
+          },
+          "raw_index_keys": {
+            "digest": "3dd6e63e156f958e",
+            "numel": 1057024
+          },
+          "selected_indices": {
+            "digest": "64f6e06e786e563d",
+            "numel": 2051
+          },
+          "selected_len_out": {
+            "digest": "af63be4c8601b992",
+            "numel": 1
+          },
+          "wide_hidden": {
+            "digest": "88fbf496bb9d6638",
+            "numel": 8192
+          }
+        },
+        "draft_request_state": {
+          "full_steps": 61,
+          "margin_bits": 1069460480
+        }
+      }
+    },
+    {
+      "length": 66,
+      "seed": 220,
+      "final_logits": {
+        "digest": "662e656e0bdfd26c",
+        "numel": 248320
+      },
+      "pending_hidden": {
+        "digest": "b3a9dd8c7856663a",
+        "numel": 8192
+      },
+      "families_after_fill": {
+        "target": {
+          "gdn_conv": {
+            "digest": "34e956b8f2b216ca",
+            "numel": 737280
+          },
+          "gdn_recurrent": {
+            "digest": "f9b3af9e9059bb5b",
+            "numel": 15728640
+          },
+          "hyper_feedback": {
+            "digest": "8f6955bf94ec2325",
+            "numel": 8192
+          },
+          "metadata": {
+            "digest": "618e0dd2030c0fc7",
+            "numel": 62
+          },
+          "ple_conv": {
+            "digest": "dae43b07acf2d7e2",
+            "numel": 73728
+          },
+          "qsa_full_keys": {
+            "digest": "4cb1ef82e703f31c",
+            "numel": 42280960
+          },
+          "qsa_full_values": {
+            "digest": "53fdac1f6d07ab09",
+            "numel": 42280960
+          },
+          "qsa_partial_keys": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_partial_values": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_pooled_keys": {
+            "digest": "096350f22eb696a6",
+            "numel": 2641920
+          },
+          "qsa_raw_index_keys": {
+            "digest": "c38d430b35edc7c1",
+            "numel": 10570240
+          },
+          "qsa_selected_indices": {
+            "digest": "4bef22ee17124201",
+            "numel": 20500
+          }
+        },
+        "mtp": {
+          "full_keys": {
+            "digest": "94ad865dd1edbdd4",
+            "numel": 4228096
+          },
+          "full_values": {
+            "digest": "f332569030d4efd6",
+            "numel": 4228096
+          },
+          "metadata": {
+            "digest": "8faaa9ba74c906dd",
+            "numel": 6
+          },
+          "pooled_keys": {
+            "digest": "b50efd53d594e890",
+            "numel": 264192
+          },
+          "raw_index_keys": {
+            "digest": "36f1b49c028a3472",
+            "numel": 1057024
+          },
+          "selected_indices": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "selected_len_out": {
+            "digest": "af63bd4c8601b7df",
+            "numel": 1
+          },
+          "wide_hidden": {
+            "digest": "8f6955bf94ec2325",
+            "numel": 8192
+          }
+        },
+        "draft_request_state": {
+          "full_steps": 64,
+          "margin_bits": 2139095040
+        }
+      },
+      "window_committed": [
+        220
+      ],
+      "families_after_window": {
+        "target": {
+          "gdn_conv": {
+            "digest": "c7502ec2c36fc8c3",
+            "numel": 737280
+          },
+          "gdn_recurrent": {
+            "digest": "c0090b84c104379d",
+            "numel": 15728640
+          },
+          "hyper_feedback": {
+            "digest": "8f6955bf94ec2325",
+            "numel": 8192
+          },
+          "metadata": {
+            "digest": "25d94c42cb100706",
+            "numel": 62
+          },
+          "ple_conv": {
+            "digest": "2e73e1c0f6104893",
+            "numel": 73728
+          },
+          "qsa_full_keys": {
+            "digest": "3ff182137336fb69",
+            "numel": 42286080
+          },
+          "qsa_full_values": {
+            "digest": "f164bfff59c0be41",
+            "numel": 42286080
+          },
+          "qsa_partial_keys": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_partial_values": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_pooled_keys": {
+            "digest": "096350f22eb696a6",
+            "numel": 2641920
+          },
+          "qsa_raw_index_keys": {
+            "digest": "7bd1cc8cc19edc2d",
+            "numel": 10571520
+          },
+          "qsa_selected_indices": {
+            "digest": "7976373c3b0f7f01",
+            "numel": 20510
+          }
+        },
+        "mtp": {
+          "full_keys": {
+            "digest": "58cfa97b4a9e62ed",
+            "numel": 4228608
+          },
+          "full_values": {
+            "digest": "78b9c55ea94ab2b1",
+            "numel": 4228608
+          },
+          "metadata": {
+            "digest": "0b766d2b96323de6",
+            "numel": 6
+          },
+          "pooled_keys": {
+            "digest": "b50efd53d594e890",
+            "numel": 264192
+          },
+          "raw_index_keys": {
+            "digest": "684acdbf947824d6",
+            "numel": 1057152
+          },
+          "selected_indices": {
+            "digest": "b36b09c908f214de",
+            "numel": 2051
+          },
+          "selected_len_out": {
+            "digest": "af63be4c8601b992",
+            "numel": 1
+          },
+          "wide_hidden": {
+            "digest": "f14bfa1a121e7195",
+            "numel": 8192
+          }
+        },
+        "draft_request_state": {
+          "full_steps": 61,
+          "margin_bits": 1069661520
+        }
+      }
+    },
+    {
+      "length": 129,
+      "seed": 220,
+      "final_logits": {
+        "digest": "b8183a0ba9f3786e",
+        "numel": 248320
+      },
+      "pending_hidden": {
+        "digest": "bdc725f5d17a9f5f",
+        "numel": 8192
+      },
+      "families_after_fill": {
+        "target": {
+          "gdn_conv": {
+            "digest": "ceeeab6bbce26ed8",
+            "numel": 737280
+          },
+          "gdn_recurrent": {
+            "digest": "434114fd3d9090db",
+            "numel": 15728640
+          },
+          "hyper_feedback": {
+            "digest": "8f6955bf94ec2325",
+            "numel": 8192
+          },
+          "metadata": {
+            "digest": "40ecdb973a7d9184",
+            "numel": 62
+          },
+          "ple_conv": {
+            "digest": "4f5e9ca8770b8ade",
+            "numel": 73728
+          },
+          "qsa_full_keys": {
+            "digest": "dba4db3493d10452",
+            "numel": 42603520
+          },
+          "qsa_full_values": {
+            "digest": "c5d98e5a98bad305",
+            "numel": 42603520
+          },
+          "qsa_partial_keys": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_partial_values": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_pooled_keys": {
+            "digest": "66f71af0f73bd1bf",
+            "numel": 2662400
+          },
+          "qsa_raw_index_keys": {
+            "digest": "03d65b67d5e7c8cd",
+            "numel": 10650880
+          },
+          "qsa_selected_indices": {
+            "digest": "2e095650dca935fd",
+            "numel": 20490
+          }
+        },
+        "mtp": {
+          "full_keys": {
+            "digest": "166af8254d3abd0f",
+            "numel": 4260352
+          },
+          "full_values": {
+            "digest": "bd0e2045de4807a4",
+            "numel": 4260352
+          },
+          "metadata": {
+            "digest": "e5201d7414369d6d",
+            "numel": 6
+          },
+          "pooled_keys": {
+            "digest": "2d2b579b4c1096ef",
+            "numel": 266240
+          },
+          "raw_index_keys": {
+            "digest": "6d71756ed1b77ff0",
+            "numel": 1065088
+          },
+          "selected_indices": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "selected_len_out": {
+            "digest": "af63bd4c8601b7df",
+            "numel": 1
+          },
+          "wide_hidden": {
+            "digest": "8f6955bf94ec2325",
+            "numel": 8192
+          }
+        },
+        "draft_request_state": {
+          "full_steps": 64,
+          "margin_bits": 2139095040
+        }
+      },
+      "window_committed": [
+        16,
+        15,
+        15
+      ],
+      "families_after_window": {
+        "target": {
+          "gdn_conv": {
+            "digest": "96d12f296e98eb7a",
+            "numel": 737280
+          },
+          "gdn_recurrent": {
+            "digest": "71993a145c297a87",
+            "numel": 15728640
+          },
+          "hyper_feedback": {
+            "digest": "8f6955bf94ec2325",
+            "numel": 8192
+          },
+          "metadata": {
+            "digest": "99d4821325434f01",
+            "numel": 62
+          },
+          "ple_conv": {
+            "digest": "a8e1f6dcdfae6230",
+            "numel": 73728
+          },
+          "qsa_full_keys": {
+            "digest": "4f6e5c7037c494cb",
+            "numel": 42618880
+          },
+          "qsa_full_values": {
+            "digest": "300fb0f6cd8a4f64",
+            "numel": 42618880
+          },
+          "qsa_partial_keys": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_partial_values": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "qsa_pooled_keys": {
+            "digest": "33f6970ab943e587",
+            "numel": 2663680
+          },
+          "qsa_raw_index_keys": {
+            "digest": "13079458a3f9093d",
+            "numel": 10654720
+          },
+          "qsa_selected_indices": {
+            "digest": "304430d8b6a09a49",
+            "numel": 20480
+          }
+        },
+        "mtp": {
+          "full_keys": {
+            "digest": "73c97bade371c698",
+            "numel": 4261888
+          },
+          "full_values": {
+            "digest": "59a00772e48ccb85",
+            "numel": 4261888
+          },
+          "metadata": {
+            "digest": "009e06461b991d6c",
+            "numel": 6
+          },
+          "pooled_keys": {
+            "digest": "8962cb094dd4de04",
+            "numel": 266368
+          },
+          "raw_index_keys": {
+            "digest": "485a915115f7a419",
+            "numel": 1065472
+          },
+          "selected_indices": {
+            "digest": "cbf29ce484222325",
+            "numel": 0
+          },
+          "selected_len_out": {
+            "digest": "af63be4c8601b992",
+            "numel": 1
+          },
+          "wide_hidden": {
+            "digest": "0e8444bfe5a7796c",
+            "numel": 8192
+          }
+        },
+        "draft_request_state": {
+          "full_steps": 61,
+          "margin_bits": 1068982464
+        }
+      }
+    }
+  ]
+}

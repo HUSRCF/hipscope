@@ -1,0 +1,44 @@
+[hip-bridge] GPU_PINNED_MIN_XFER_SIZE=100000: pageable weight copies staged out of reclaim
+GPU dev 0: gfx1151 (103.1 GB VRAM, HIP 7.16)
+  pre-compiled kernels: <home>/.hipfire_kernels/gfx1151
+  qwen4 QSA gather workspace: 32 MiB reserved for 16384 context tokens, 0 MiB committed
+  qwen4 QSA selector: 80 MiB score/filter scratch reserved
+npu-trunk: off (model.language_model.layers.0.linear_attn.in_proj_qkv.weight requires stock MQ6G256V2 [8192,2048])
+  qwen4 admission decision: prefill chunk rung search from capacity=77644 MiB (free figure: UMA/emu)
+  qwen4 prefill chunk: 8192 rows (requested 8192)
+  qwen4 symmetric IU4 MoE: 40/40 layers verified symmetric
+[qwen4-verify-tape] armed rows=[2, 3, 4, 5, 6, 7, 8] routes=true cal_gap=1
+  qwen4 35B verify plan: GroupedExact { max_rows: 8 } (cell qualified: true)
+  qwen4 mtp head: 13 Q8G256 decode copies (26183808 bytes)
+  qwen4 MTP head D2: off (trunk D2 split is not armed on this load (the head follows it))
+  hip-bridge: VMM TLB flush poke, device 0 (gfx1151, in-tree amdgpu): in-tree APU fresh-map guard (CPU page tables without GEM VA TLB flush), every map (HIPFIRE_VMM_TLB_POKE=0 disables, =1 forces every map)
+[retained-keys] key rows=3 identity=0x765c54800000 capture=WideHidden { recipe: Grouped } state=1 keys=1
+[qwen4-verify-tape] window rows=3 position=8194 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=3 identity=0x765c54800000 position=8194 computed=1045 recorded=1045 body=1038 unique_kernels=33 sequence_hash=4ad5ad545c51b65a htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+mtp-fill digest: length 2 start 8192 seed 220
+[retained-keys] key rows=3 identity=0x765c54a00000 capture=WideHidden { recipe: Grouped } state=1 keys=2
+[qwen4-verify-tape] window rows=3 position=8195 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=3 identity=0x765c54a00000 position=8195 computed=1045 recorded=1045 body=1038 unique_kernels=33 sequence_hash=4ad5ad545c51b65a htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+mtp-fill digest: length 3 start 8192 seed 220
+[qwen4-verify-tape] window rows=3 position=8257 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=3 identity=0x765c54800000 position=8257 computed=1045 recorded=1045 body=1038 unique_kernels=33 sequence_hash=4ad5ad545c51b65a htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[retained-keys] rows=3 identity=0x765c54800000 position comparator 8194->8257: Ok(0)
+[redline] retained PM4 kernargs: pool=vram
+[redline] Radiowave code-object contracts: certified_artifacts=13/14 vmem_symbols=24 vmem_launches=770
+[redline] Radiowave argument effects: certified_launches=1024 fallback_launches=20 unknown_launches=1
+[redline] PM4 wait audit policy=Resource boundaries=1037 covered=1037 allowlist_independent=0 resource_independent=206 allowlist_only={} resource_only={("bf16_scaled_add_batched_f32", "hyper_norm_f32"): 2, ("gemv_bf16_xf32_x4_rows_r3", "gemv_bf16_xf32_x4_rows_r3"): 1, ("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_q8g_rows_g2_o2_r3"): 40, ("gemv_q8_0_rows", "gemv_q8_0_rows"): 120, ("gemv_q8_0_rows", "hyper_norm_f32"): 2, ("hyper_write_f32", "gemv_bf16_xf32_x4_rows_r3"): 1, ("shared_expert_activation_bf16_f32", "moe_route_scatter_k8_wave64_exact_bf16rt"): 40} suballocation_candidates={("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt"): 80}
+[redline] PM4 tape binding layouts: arch=gfx1151 launches=1038 typed=1044 untyped=1 (no_effects=0 slot_failed=0) resources=1171 revision=0 backlog=[]
+[retained-keys] prepared rows=3 identity=0x765c54800000 dispatches=1038 allocations=1166 close_ms=28.3
+mtp-fill digest: length 65 start 8192 seed 220
+[qwen4-verify-tape] window rows=3 position=8258 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=3 identity=0x765c54a00000 position=8258 computed=1045 recorded=1045 body=1038 unique_kernels=33 sequence_hash=4ad5ad545c51b65a htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[retained-keys] rows=3 identity=0x765c54a00000 position comparator 8195->8258: Ok(0)
+[redline] Radiowave code-object contracts: certified_artifacts=13/14 vmem_symbols=24 vmem_launches=770
+[redline] Radiowave argument effects: certified_launches=1024 fallback_launches=20 unknown_launches=1
+[redline] PM4 wait audit policy=Resource boundaries=1037 covered=1037 allowlist_independent=0 resource_independent=206 allowlist_only={} resource_only={("bf16_scaled_add_batched_f32", "hyper_norm_f32"): 2, ("gemv_bf16_xf32_x4_rows_r3", "gemv_bf16_xf32_x4_rows_r3"): 1, ("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_q8g_rows_g2_o2_r3"): 40, ("gemv_q8_0_rows", "gemv_q8_0_rows"): 120, ("gemv_q8_0_rows", "hyper_norm_f32"): 2, ("hyper_write_f32", "gemv_bf16_xf32_x4_rows_r3"): 1, ("shared_expert_activation_bf16_f32", "moe_route_scatter_k8_wave64_exact_bf16rt"): 40} suballocation_candidates={("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt"): 80}
+[redline] PM4 tape binding layouts: arch=gfx1151 launches=1038 typed=1044 untyped=1 (no_effects=0 slot_failed=0) resources=1171 revision=0 backlog=[]
+[retained-keys] prepared rows=3 identity=0x765c54a00000 dispatches=1038 allocations=1166 close_ms=21.3
+mtp-fill digest: length 66 start 8192 seed 220
+[qwen4-verify-tape] window rows=3 position=8321 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=3 position=8321 hip_launches=0
+mtp-fill digest: length 129 start 8192 seed 220

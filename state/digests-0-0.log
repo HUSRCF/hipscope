@@ -1,0 +1,53 @@
+[hip-bridge] GPU_PINNED_MIN_XFER_SIZE=100000: pageable weight copies staged out of reclaim
+GPU dev 0: gfx1151 (103.1 GB VRAM, HIP 7.16)
+  pre-compiled kernels: <home>/.hipfire_kernels/gfx1151
+  qwen4 QSA gather workspace: 32 MiB reserved for 16384 context tokens, 0 MiB committed
+  qwen4 QSA selector: 80 MiB score/filter scratch reserved
+npu-trunk: off (model.language_model.layers.0.linear_attn.in_proj_qkv.weight requires stock MQ6G256V2 [8192,2048])
+  qwen4 admission decision: prefill chunk rung search from capacity=77644 MiB (free figure: UMA/emu)
+  qwen4 prefill chunk: 8192 rows (requested 8192)
+  qwen4 symmetric IU4 MoE: 40/40 layers verified symmetric
+[qwen4-verify-tape] armed rows=[2, 3, 4, 5, 6, 7, 8] routes=true cal_gap=1
+  qwen4 35B verify plan: GroupedExact { max_rows: 8 } (cell qualified: true)
+  qwen4 mtp head: 13 Q8G256 decode copies (26183808 bytes)
+  qwen4 MTP head D2: off (trunk D2 split is not armed on this load (the head follows it))
+  hip-bridge: VMM TLB flush poke, device 0 (gfx1151, in-tree amdgpu): in-tree APU fresh-map guard (CPU page tables without GEM VA TLB flush), every map (HIPFIRE_VMM_TLB_POKE=0 disables, =1 forces every map)
+[retained-keys] key rows=3 identity=0x7e4954e00000 capture=WideHidden { recipe: Grouped } state=1 keys=1
+[qwen4-verify-tape] window rows=3 position=2 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=3 identity=0x7e4954e00000 position=2 computed=1045 recorded=1045 body=1038 unique_kernels=33 sequence_hash=4ad5ad545c51b65a htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+mtp-fill digest: length 2 start 0 seed 198
+[retained-keys] key rows=2 identity=0x7e4955000000 capture=WideHidden { recipe: Grouped } state=1 keys=2
+[qwen4-verify-tape] window rows=2 position=3 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=2 identity=0x7e4955000000 position=3 computed=1005 recorded=1005 body=998 unique_kernels=33 sequence_hash=71a7b19297e19b91 htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+mtp-fill digest: length 3 start 0 seed 382
+[qwen4-verify-tape] window rows=3 position=4 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=3 identity=0x7e4954e00000 position=4 computed=1045 recorded=1045 body=1038 unique_kernels=33 sequence_hash=4ad5ad545c51b65a htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+mtp-fill digest: length 4 start 0 seed 513
+[retained-keys] key rows=4 identity=0x7e4955000000 capture=WideHidden { recipe: Grouped } state=1 keys=3
+[qwen4-verify-tape] window rows=4 position=63 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=4 identity=0x7e4955000000 position=63 computed=1085 recorded=1085 body=1078 unique_kernels=33 sequence_hash=3d97ea626a44e567 htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+mtp-fill digest: length 63 start 0 seed 271
+[qwen4-verify-tape] window rows=3 position=64 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=3 identity=0x7e4954e00000 position=64 computed=1045 recorded=1045 body=1038 unique_kernels=33 sequence_hash=4ad5ad545c51b65a htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+mtp-fill digest: length 64 start 0 seed 198
+[qwen4-verify-tape] window rows=2 position=65 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=2 identity=0x7e4955000000 position=65 computed=1005 recorded=1005 body=998 unique_kernels=33 sequence_hash=71a7b19297e19b91 htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+mtp-fill digest: length 65 start 0 seed 220
+[qwen4-verify-tape] window rows=3 position=66 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=3 identity=0x7e4954e00000 position=66 computed=1045 recorded=1045 body=1038 unique_kernels=33 sequence_hash=4ad5ad545c51b65a htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+mtp-fill digest: length 66 start 0 seed 220
+[qwen4-verify-tape] window rows=2 position=129 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=2 identity=0x7e4955000000 position=129 computed=1005 recorded=1005 body=998 unique_kernels=33 sequence_hash=71a7b19297e19b91 htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+mtp-fill digest: length 129 start 0 seed 220
+[retained-keys] key rows=2 identity=0x7e4954e00000 capture=WideHidden { recipe: Grouped } state=1 keys=4
+[qwen4-verify-tape] window rows=2 position=130 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=2 identity=0x7e4954e00000 position=130 computed=1005 recorded=1005 body=998 unique_kernels=33 sequence_hash=71a7b19297e19b91 htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+mtp-fill digest: length 130 start 0 seed 220
+[retained-keys] key rows=3 identity=0x7e4955000000 capture=WideHidden { recipe: Grouped } state=1 keys=5
+[qwen4-verify-tape] window rows=3 position=1025 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=3 identity=0x7e4955000000 position=1025 computed=1045 recorded=1045 body=1038 unique_kernels=33 sequence_hash=4ad5ad545c51b65a htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+mtp-fill digest: length 1025 start 0 seed 220
+[retained-keys] key rows=3 identity=0x7e4954e00000 capture=WideHidden { recipe: Grouped } state=1 keys=6
+[qwen4-verify-tape] window rows=3 position=4097 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=3 identity=0x7e4954e00000 position=4097 computed=1045 recorded=1045 body=1038 unique_kernels=33 sequence_hash=4ad5ad545c51b65a htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+mtp-fill digest: length 4097 start 0 seed 72

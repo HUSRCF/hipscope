@@ -1,0 +1,333 @@
+[gpu-lock] directory=/run/lock/hipfire
+[hip-bridge] GPU_PINNED_MIN_XFER_SIZE=100000: pageable weight copies staged out of reclaim
+[gpu-lock] reserved /run/lock/hipfire/gpu-pci-0000:c6:00.0.lock
+[devices] logical 0: HIP gfx1151 0000:c6:00.0 = index 0 pci-0000:c6:00.0
+GPU dev 0: gfx1151 (103.1 GB VRAM, HIP 7.16)
+  pre-compiled kernels: <home>/.hipfire_kernels/gfx1151
+  warning: KHO scratch reserves 2.8 GiB unusable by the GPU; boot with kho=off to reclaim it
+  kernels: no closed route plan (UnsupportedRoute("model arch 16 on gfx1151 has no closed route")); predicted fallback + 409 predicted qwen3.8-flash-next modules [arch-inventory compile-only] (0 symbols in 0 modules bound, 409 compile-only, 0 omitted), compiling with up to 12 jobs during weight load
+  qwen4 ple rows: q8 from embedded model file (Q8_0, row order, 21.8 GB)
+  qwen4 ple rows: q4 PLE sidecar not found (searched <home>/.hipfire/models/qwen4-35b-a3b.mq4-xts-rtn-sym.ple-q4); using the embedded q8 rows. Create the q4 rows with `hipfire ple derive --format q4 <home>/.hipfire/models/qwen4-35b-a3b.mq4-xts-rtn-sym`
+  qwen4 direct load: off
+  qwen4 state: QSA q8 (Q8_0 blocks of 32) K/V (vmm context storage), GDN f32 recurrent
+  qwen4 slow-link prefill (S1): not selected (unified memory has no link to stream over); incumbent placement unchanged
+  qwen4 expert placement: HIPFIRE_QWEN4_EXPERT_VRAM_LAYERS unset, fully resident (16728 MiB routed experts + 3260 MiB non-expert weights + 11006 MiB reserve (11006 MiB = max(11006 MiB historical floor, 8993 MiB census [QSA context 260 MiB, state 262 MiB, forward 6195 MiB, F16 weight shadows 644 MiB, INT8 shared-expert shadows 0 MiB, Q8 decode copies 513 MiB, QSA selector 80 MiB, native MTP 817 MiB, QSA gather 32 MiB, HIP runtime 0 MiB, fp16_x 128 MiB, ksplit_det 32 MiB, int4_xq 9 MiB, moe_group 0 MiB, down_i4q 18 MiB, slab_tiles 0 MiB, slab_union 0 MiB, mq_fixed 0 MiB, gdn_dense_a 0 MiB, gdn_dense_ef 0 MiB, gdn_pair_counters 0 MiB]): historical floor wins) fit in 98148 MiB free device memory)
+  qwen4 QSA gather workspace: 32 MiB reserved for 16384 context tokens, 0 MiB committed
+  qwen4 QSA selector: 80 MiB score/filter scratch reserved
+npu-trunk: off (model.language_model.layers.0.linear_attn.in_proj_qkv.weight requires stock MQ6G256V2 [8192,2048])
+  qwen4 admission decision: prefill chunk rung search from capacity=77504 MiB (free figure: UMA/emu)
+  qwen4 prefill chunk: 8192 rows (requested 8192)
+  kernels: WARNING unplanned kernel qwen4_moe_sym_check_gfx1151 (module qwen4_moe_iu4_sym_gfx1151) bound lazily (module already compiled) during load on the qwen3.8-flash-next gfx1151 predicted fallback route plan [1 unplanned during load]
+  qwen4 symmetric IU4 MoE: 40/40 layers verified symmetric
+  kernels: WARNING unplanned kernel quantize_bf16_q8g256 (module qwen4_gemv_q8g) bound lazily (module already compiled) during load on the qwen3.8-flash-next gfx1151 predicted fallback route plan [2 unplanned during load]
+[qwen4-verify-tape] armed rows=[2, 3, 4, 5, 6, 7, 8] routes=true cal_gap=1
+  qwen4 35B verify plan: GroupedExact { max_rows: 8 } (cell qualified: true)
+  kernels: WARNING unplanned kernel requant_mqg256v2_to_f32 (module requant_g256) bound lazily (module already compiled) during load on the qwen3.8-flash-next gfx1151 predicted fallback route plan [3 unplanned during load]
+  kernels: WARNING unplanned kernel requant_pack_mqg256v2 (module requant_g256) bound lazily (module already compiled) during load on the qwen3.8-flash-next gfx1151 predicted fallback route plan [4 unplanned during load]
+  qwen4 mtp head: 13 Q8G256 decode copies (26183808 bytes)
+  qwen4 MTP head D2: off (trunk D2 split is not armed on this load (the head follows it))
+  qwen4 memory admission: 70206 MiB free after load; a 16384-token context commits 931 MiB more (294 MiB QSA context incl. any F16 arena + 32 MiB gather workspace + 605 MiB MTP request) + 0 MiB resident PLE + 2048 MiB headroom; card_cap 16384 tokens (with the current free host memory the context fits up to 16384 tokens; this limit moves with free host memory)
+  qwen4 QSA context: vmm storage, 294 MiB virtual for 16384 tokens, 0 MiB target + 0 MiB MTP committed at load
+  qwen4 measured load: unavailable (requires single FN native MTP without lanes or CPU splice/split)
+  qwen4 measured resources: unavailable (single-rank settled identity or placement evidence unavailable)
+  qwen4 native MTP speculator enabled (K=7)
+  qwen4 native MTP sampled: on for the 35B-A3B profile (row-exact verify, up to 8 rows per window; greedy windows verify exact too and match AR)
+  qwen4 native MTP n-gram: on (n_match=5 n_min=1 n_max=63)
+  qwen4 native MTP n-gram copy lane: on (take_cap=7)
+  weight-slab[2m]: 634 tensors (337.6 MiB) packed into 11 slabs (352.0 MiB, 14.4 MiB slack) on device 0
+  kernels: predicted fallback ready, open (never sealed): 409/409 predicted qwen3.8-flash-next modules [arch-inventory compile-only] compiled before ready (0 symbols in 0 modules bound, 409 compile-only); 4 unplanned kernel requests during load (counts requests, not compiles: includes binds of already compiled or embedded modules); off-plan loads after ready stay lazy, warn and are counted
+max_seq: 16384 (bound=user; model_ctx=1048576, card_cap=16384, kv=q8)
+[redline] enabling fail-closed retained default on gfx1151 (model_arch=qwen4, drafter=mtp, transport=pm4)
+hipfire load summary: qwen4-35b-a3b.mq4-xts-rtn-sym (qwen4) | spec: qwen4 native mtp K=7, n-gram copy lane on | kv: q8 (vmm backend, explicit) | context: 16384 (user-set; model 1048576, card 16384) | placement: experts: fully resident | prefill: chunk 8192 rows
+hipfire load phases: total=15716.5ms open_admission=1341.3ms/1 kernels=1844.9ms/0(sum){route_begin=1844.9ms/1,route_wait=0.0ms/1} qwen4_artifact_admission=1300.8ms/1 ple_setup=403.3ms/2 qwen4_symmetry_scan=0.1ms/1 qwen4_placement=0.7ms/1 weights=9943.3ms/1{range_read=6860.1ms/1002/20.959GB/3.06GB/s,h2d=1696.9ms/1002/20.959GB/12.35GB/s,storage_read=9943.3ms/1/20.688GB/2.08GB/s(phase-wall)} qwen4_assemble=127.4ms/1 qwen4_forward_state=123.5ms/1 qwen4_mtp_attach=169.7ms/1 qwen4_post_load=0.4ms/1 other=461.1ms storage_read=20.688GB major_faults=0 kernels=route_plan weights.major_faults=0
+hipfire.load_phases.v1 {"schema":"hipfire.load_phases.v1","total_ms":15716.509232,"phases":[{"name":"open_admission","ms":1341.334575,"calls":1},{"name":"kernels","ms":1844.92317,"calls":0,"derived":true,"children":[{"name":"route_begin","ms":1844.91614,"calls":1},{"name":"route_wait","ms":0.00703,"calls":1}]},{"name":"qwen4_artifact_admission","ms":1300.827054,"calls":1},{"name":"ple_setup","ms":403.29943,"calls":2},{"name":"qwen4_symmetry_scan","ms":0.057368,"calls":1},{"name":"qwen4_placement","ms":0.672651,"calls":1},{"name":"weights","ms":9943.302617,"calls":1,"children":[{"name":"range_read","ms":6860.064446,"calls":1002,"bytes":20959268608,"gbps":3.0552582665926753},{"name":"h2d","ms":1696.865276,"calls":1002,"bytes":20959268608,"gbps":12.351757622978196},{"name":"storage_read","ms":9943.302617,"calls":1,"bytes":20687818752,"gbps":2.080578209158612,"rate_basis":"phase_wall"}]},{"name":"qwen4_assemble","ms":127.425581,"calls":1},{"name":"qwen4_forward_state","ms":123.498534,"calls":1},{"name":"qwen4_mtp_attach","ms":169.686928,"calls":1},{"name":"qwen4_post_load","ms":0.384819,"calls":1}],"other_ms":461.096505,"storage":{"read_bytes":20687818752,"major_faults":0},"notes":{"kernels":"route_plan","weights.major_faults":"0"}}
+hipfire bench
+  model:  <home>/.hipfire/models/qwen4-35b-a3b.mq4-xts-rtn-sym
+  arch:   qwen4
+  gpu:    gfx1151
+  runs:   3
+  max_tokens: 32
+  prompt_md5: 243e2c64fa7db53686dc0a1d58099654
+  prompt_chars: 16153
+  max_seq: 16384 (flag)
+  power:  card1 PCI 0000:c6:00.0 gfx1151 (unfiltered: first ROCr agent of the daemon's arch)
+  hip-bridge: VMM TLB flush poke, device 0 (gfx1151, in-tree amdgpu): in-tree APU fresh-map guard (CPU page tables without GEM VA TLB flush), every map (HIPFIRE_VMM_TLB_POKE=0 disables, =1 forces every map)
+  qwen4 QSA context mapped for 7710 tokens: 120 MiB target + 0 MiB MTP committed, 10 MiB gather workspace
+  kernels: WARNING unplanned kernel embedding_q8_batched (module embedding_q8_batched) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [1 unplanned after ready]
+  kernels: WARNING unplanned kernel hc_streams_init_from_embed_batched_bf16 (module qwen4_hc_streams_init_from_embed_batched) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [2 unplanned after ready]
+  kernels: WARNING unplanned kernel hyper_norm_gate_outputs (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [3 unplanned after ready]
+  kernels: WARNING unplanned kernel convert_bf16_to_f16 (module gemm_bf16_xf32_multirow) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [4 unplanned after ready]
+  kernels: WARNING unplanned kernel qwen4_hc_down_fused_m256_gfx1151 (module qwen4_hc_down_fused_gfx1151_m256) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [5 unplanned after ready]
+  kernels: WARNING unplanned kernel hyper_read_up_wmma_bf16_gfx1151_v2_k256 (module hyper_read_up_wmma_gfx1151_v2_k256) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [6 unplanned after ready]
+  kernels: WARNING unplanned kernel gemm_q8_0_wmma (module gemm_q8_0_wmma) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [7 unplanned after ready]
+  kernels: WARNING unplanned kernel convert_f32_to_f16 (module convert_f32_to_f16) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [8 unplanned after ready]
+  kernels: WARNING unplanned kernel gated_delta_conv_bf16_f32_batched_k4 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [9 unplanned after ready]
+  kernels: WARNING unplanned kernel gated_delta_qk_norm_bf16_batched (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [10 unplanned after ready]
+  kernels: WARNING unplanned kernel gated_delta_chunk_gate_wmma_pm_gfx1151 (module gated_delta_chunk_pm_gfx1151) native image loaded lazily (embedded; no compile) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [11 unplanned after ready]
+  kernels: WARNING unplanned kernel copy_regions_u32 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [12 unplanned after ready]
+  kernels: WARNING unplanned kernel hyper_write_bf16x2 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [13 unplanned after ready]
+  kernels: WARNING unplanned kernel zero_f32 (module zero_f32) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [14 unplanned after ready]
+  kernels: WARNING unplanned kernel mq_rotate_x (module mq_rotate_x) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [15 unplanned after ready]
+  kernels: WARNING unplanned kernel gemm_wmma_lds_64_64_32_64_k64_p (module gemm_wmma_lds256) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [16 unplanned after ready]
+  kernels: WARNING unplanned kernel gemm_wmma_lds_128_128_32_64_k64_p (module gemm_wmma_lds256) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [17 unplanned after ready]
+  kernels: WARNING unplanned kernel shared_expert_activation_bf16_f32 (module qwen4_silu_mul) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [18 unplanned after ready]
+  kernels: WARNING unplanned kernel bf16_round_trip_f32 (module bf16_round_trip) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [19 unplanned after ready]
+  kernels: WARNING unplanned kernel softmax_f32 (module softmax) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [20 unplanned after ready]
+  kernels: WARNING unplanned kernel moe_topk_renorm_k8_batched (module moe_topk_renorm_k8_batched) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [21 unplanned after ready]
+  kernels: WARNING unplanned kernel moe_scatter_fused_k8 (module moe_scatter_fused_k8) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [22 unplanned after ready]
+  kernels: WARNING unplanned kernel gemm_mq4g256v2_moe_grouped_wmma_k2_silu_bf16out_x4 (module gemm_mq4g256v2_moe_grouped_wmma_k2_silu_bf16out_x4) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [23 unplanned after ready]
+  kernels: WARNING unplanned kernel moe_unscatter_rotate128_f16 (module moe_gate_up_unscatter_silu_top10) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [24 unplanned after ready]
+  kernels: WARNING unplanned kernel gemm_mq4g128v2_moe_grouped_wmma_gfx1151_x8_bf16out (module gemm_mq4g128v2_moe_grouped_wmma_gfx1151) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [25 unplanned after ready]
+  kernels: WARNING unplanned kernel moe_down_combine_grouped_bf16in_v2_pm_gfx1151 (module moe_down_combine_grouped_bf16in_v2_pm_gfx1151) native image loaded lazily (embedded; no compile) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [26 unplanned after ready]
+  kernels: WARNING unplanned kernel gemm_wmma_lds_256_256_64_64_k64_p (module gemm_wmma_lds256) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [27 unplanned after ready]
+  kernels: WARNING unplanned kernel bf16_scaled_add_batched_f32 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [28 unplanned after ready]
+  kernels: WARNING unplanned kernel grouped_gather_convert_bf16_f16 (module grouped_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [29 unplanned after ready]
+  kernels: WARNING unplanned kernel ple_gate_rows_bf16s (module grouped_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [30 unplanned after ready]
+  kernels: WARNING unplanned kernel ple_norm_inv (module grouped_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [31 unplanned after ready]
+  kernels: WARNING unplanned kernel ple_conv_add_bf16s (module grouped_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [32 unplanned after ready]
+  kernels: WARNING unplanned kernel ple_conv_add_bf16s_k4d3 (module grouped_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [33 unplanned after ready]
+  kernels: WARNING unplanned kernel indexed_attention_norm_rope_f32_batched (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [34 unplanned after ready]
+  kernels: WARNING unplanned kernel indexed_attention_index_key_append_bf16_batched (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [35 unplanned after ready]
+  kernels: WARNING unplanned kernel indexed_attention_cache_append_q8_batched (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [36 unplanned after ready]
+  kernels: WARNING unplanned kernel indexed_attention_pool_rope_bf16 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [37 unplanned after ready]
+  kernels: WARNING unplanned kernel indexed_attention_select_scores_rows16_bf16_pm_gfx1151 (module qsa_select_bf16_pm_gfx1151) native image loaded lazily (embedded; no compile) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [38 unplanned after ready]
+  kernels: WARNING unplanned kernel indexed_attention_select_from_scores_pm_gfx1151 (module qsa_select_pm_gfx1151) native image loaded lazily (embedded; no compile) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [39 unplanned after ready]
+  kernels: WARNING unplanned kernel indexed_attention_kv_f16vb_q8 (module indexed_attention_gathered_wmma) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [40 unplanned after ready]
+  kernels: WARNING unplanned kernel indexed_attention_gathered_wmma_f16_pm_gfx1151 (module qsa_gather_pm_gfx1151) native image loaded lazily (embedded; no compile) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [41 unplanned after ready]
+  kernels: WARNING unplanned kernel hc_state_bf16_to_f32 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [42 unplanned after ready]
+  kernels: WARNING unplanned kernel hyper_norm_f32 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [43 unplanned after ready]
+  kernels: WARNING unplanned kernel mq_rotate_x_f16 (module qwen4_gemv_mq4g256) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [44 unplanned after ready]
+  kernels: WARNING unplanned kernel qwen4_mq6_x4_pm_gfx1151_w8 (module qwen4_mq6_x4_pm_gfx1151) native image loaded lazily (embedded; no compile) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [45 unplanned after ready]
+  kernels: WARNING unplanned kernel argmax_f32 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [46 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_rows_g8_o1_r1 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [47 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_rows_g8_o1_r4 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [48 unplanned after ready]
+  kernels: WARNING unplanned kernel add_f32 (module add) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [49 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_k4_rows_o1_r1 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [50 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_rows_g1_o2_r1 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [51 unplanned after ready]
+  kernels: WARNING unplanned kernel hyper_read_projected_f32 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [52 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8_0 (module gemv_q8_0) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [53 unplanned after ready]
+  kernels: WARNING unplanned kernel indexed_attention_decode_prologue_f32 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [54 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_rows_g8_o1_r8 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [55 unplanned after ready]
+  kernels: WARNING unplanned kernel broadcast_add_rows_f32 (module add) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [56 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_k4_rows_o1_r8 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [57 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_rows_g1_o1_r8 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [58 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8_0_rows (module qwen4_gemv_q8_0) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [59 unplanned after ready]
+  kernels: WARNING unplanned kernel indexed_attention_pool_rope_f32 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [60 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_rows_g8_o1_r3 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [61 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_k4_rows_o1_r3 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [62 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_rows_g1_o2_r3 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [63 unplanned after ready]
+  qwen4 QSA context mapped ahead for 4459 tokens (decode budget 32); gather workspace 32768 KiB reserved / 10240 KiB mapped, 45 VMM owners
+  kernels: WARNING unplanned kernel hyper_norm_gate_k4_outputs_h2048_f32 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [64 unplanned after ready]
+  kernels: WARNING unplanned kernel indexed_attention_select_scores_rows16_f32_pm_gfx1151 (module qsa_select_pm_gfx1151) native image loaded lazily (embedded; no compile) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [65 unplanned after ready]
+  kernels: WARNING unplanned kernel indexed_attention_attention_f32_batched (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [66 unplanned after ready]
+  kernels: WARNING unplanned kernel hyper_write_f32 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [67 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_multi_g8_o1_r1 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [68 unplanned after ready]
+  kernels: WARNING unplanned kernel moe_router_softmax_topk_k8_wave64_exact_bf16rt (module moe_router_softmax_topk_k8_wave64_exact_bf16rt) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [69 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_mq4g256v2_moe_gate_up_k8_indexed_bf16rt (module gemv_mq4g256v2_moe_gate_up_k8_indexed_bf16rt) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [70 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt (module gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [71 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_sadd_g2_o2 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [72 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_mq2g256v2 (module gemv_mq2g256v2) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [73 unplanned after ready]
+  kernels: WARNING unplanned kernel topk8_partial_f32 (module qwen4_gemv_q8_0) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [74 unplanned after ready]
+  kernels: WARNING unplanned kernel topk8_rescore_mq6g256v2_k2048 (module topk8_rescore_mq6g256v2_k2048) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [75 unplanned after ready]
+  kernels: WARNING unplanned kernel indexed_attention_reuse_selection (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [76 unplanned after ready]
+  kernels: WARNING unplanned kernel indexed_attention_attention_f32 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [77 unplanned after ready]
+[retained-keys] key rows=4 identity=0x7d149de00000 capture=WideHidden { recipe: Grouped } state=1 keys=1
+[qwen4-verify-tape] window rows=4 position=4420 capture=wide_hidden admitted=true
+  kernels: WARNING unplanned kernel hc_streams_init_from_embed_batched (module hc_streams_init_from_embed_batched) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [78 unplanned after ready]
+  kernels: WARNING unplanned kernel grouped_gather_convert_bf16 (module grouped_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [79 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_k4_rows_o1_r4 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [80 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_rows_g1_o1_r4 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [81 unplanned after ready]
+  kernels: WARNING unplanned kernel gated_delta_step_halves_state128_persistent256_capture_f32 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [82 unplanned after ready]
+  kernels: WARNING unplanned kernel gated_delta_gate_bf16_f32_batched (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [83 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_bf16_xf32_k4_rows_r4 (module qwen4_gemv_bf16_xf32) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [84 unplanned after ready]
+  kernels: WARNING unplanned kernel hyper_write_norm_h2048_f32 (module qwen4_hyper_write_norm_h2048) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [85 unplanned after ready]
+  kernels: WARNING unplanned kernel hyper_read_projected_rotate_f32 (module qwen4_gemv_mq4g256) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [86 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_multi_g8_o1_r4 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [87 unplanned after ready]
+  kernels: WARNING unplanned kernel moe_route_scatter_k8_wave64_exact_bf16rt (module moe_route_scatter_k8_wave64_exact_bf16rt) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [88 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_mq4g256v2_moe_gate_up_k8_split_rows_bf16rt (module gemv_mq4g256v2_moe_gate_up_k8_split_rows_bf16rt) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [89 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_rows_g2_o2_r4 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [90 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_bf16_xf32_x4_rows_r4 (module qwen4_gemv_bf16_xf32) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [91 unplanned after ready]
+  kernels: WARNING unplanned kernel copy_f32_buffer (module copy_f32_buffer) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [92 unplanned after ready]
+  kernels: WARNING unplanned kernel grouped_gate_bf16 (module grouped_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [93 unplanned after ready]
+  kernels: WARNING unplanned kernel grouped_norm_bf16 (module grouped_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [94 unplanned after ready]
+  kernels: WARNING unplanned kernel grouped_depthwise_conv_silu_add_bf16 (module grouped_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [95 unplanned after ready]
+  kernels: WARNING unplanned kernel indexed_attention_decode_prologue_q8 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [96 unplanned after ready]
+  kernels: WARNING unplanned kernel qsa_decode_splitk_partial_q8_g8 (module qsa_decode_splitk_q8_g8) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [97 unplanned after ready]
+  kernels: WARNING unplanned kernel qsa_decode_splitk_combine_lds_f32 (module qsa_decode_splitk) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [98 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_mq6g256v2_xbatch_pm (module qwen4_lane_rows_pm) native image loaded lazily (embedded; no compile) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [99 unplanned after ready]
+[retained-keys] recorded rows=4 identity=0x7d149de00000 position=4420 computed=1095 recorded=1095 body=1088 unique_kernels=34 sequence_hash=0a13516f86af14ff htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[retained-keys] key rows=4 identity=0x7d149e000000 capture=WideHidden { recipe: Grouped } state=1 keys=2
+[qwen4-verify-tape] window rows=4 position=4424 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=4 identity=0x7d149e000000 position=4424 computed=1095 recorded=1095 body=1088 unique_kernels=34 sequence_hash=0a13516f86af14ff htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+  kernels: WARNING unplanned kernel gated_delta_rollback_layers_f32 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [100 unplanned after ready]
+  kernels: WARNING unplanned kernel copy_regions_bf16_f32 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [101 unplanned after ready]
+[retained-keys] key rows=3 identity=0x7d149de00000 capture=WideHidden { recipe: Grouped } state=1 keys=3
+[qwen4-verify-tape] window rows=3 position=4426 capture=wide_hidden admitted=true
+  kernels: WARNING unplanned kernel gemv_bf16_xf32_k4_rows_r3 (module qwen4_gemv_bf16_xf32) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [102 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_multi_g8_o1_r3 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [103 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_rows_g2_o2_r3 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [104 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_bf16_xf32_x4_rows_r3 (module qwen4_gemv_bf16_xf32) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [105 unplanned after ready]
+[retained-keys] recorded rows=3 identity=0x7d149de00000 position=4426 computed=1055 recorded=1055 body=1048 unique_kernels=34 sequence_hash=a7a0d7abdc60e486 htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[retained-keys] key rows=3 identity=0x7d149e000000 capture=WideHidden { recipe: Grouped } state=1 keys=4
+[qwen4-verify-tape] window rows=3 position=4429 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=3 identity=0x7d149e000000 position=4429 computed=1055 recorded=1055 body=1048 unique_kernels=34 sequence_hash=a7a0d7abdc60e486 htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[retained-keys] key rows=5 identity=0x7d149de00000 capture=WideHidden { recipe: Grouped } state=1 keys=5
+[qwen4-verify-tape] window rows=5 position=4432 capture=wide_hidden admitted=true
+  kernels: WARNING unplanned kernel gemv_q8g_k4_rows_o1_r5 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [106 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_rows_g1_o1_r5 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [107 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_bf16_xf32_k4_rows_r5 (module qwen4_gemv_bf16_xf32) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [108 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_multi_g8_o1_r5 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [109 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_rows_g2_o2_r5 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [110 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_bf16_xf32_x4_rows_r5 (module qwen4_gemv_bf16_xf32) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [111 unplanned after ready]
+[retained-keys] recorded rows=5 identity=0x7d149de00000 position=4432 computed=1135 recorded=1135 body=1128 unique_kernels=34 sequence_hash=227a090125d01a18 htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[qwen4-verify-tape] window rows=4 position=4437 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=4 identity=0x7d149e000000 position=4437 computed=1095 recorded=1095 body=1088 unique_kernels=34 sequence_hash=0a13516f86af14ff htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[retained-keys] rows=4 identity=0x7d149e000000 position comparator 4424->4437: Ok(0)
+[redline] retained PM4 kernargs: pool=vram
+[redline] Radiowave code-object contracts: certified_artifacts=15/17 vmem_symbols=25 vmem_launches=780
+[redline] Radiowave argument effects: certified_launches=1074 fallback_launches=20 unknown_launches=1
+[redline] PM4 wait audit policy=Resource boundaries=1087 covered=1087 allowlist_independent=0 resource_independent=206 allowlist_only={} resource_only={("bf16_scaled_add_batched_f32", "hyper_norm_f32"): 2, ("gemv_bf16_xf32_x4_rows_r4", "gemv_bf16_xf32_x4_rows_r4"): 1, ("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_q8g_rows_g2_o2_r4"): 40, ("gemv_q8_0_rows", "gemv_q8_0_rows"): 120, ("gemv_q8_0_rows", "hyper_norm_f32"): 2, ("hyper_write_f32", "gemv_bf16_xf32_x4_rows_r4"): 1, ("shared_expert_activation_bf16_f32", "moe_route_scatter_k8_wave64_exact_bf16rt"): 40} suballocation_candidates={("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt"): 120}
+[redline] PM4 tape binding layouts: arch=gfx1151 launches=1088 typed=1094 untyped=1 (no_effects=0 slot_failed=0) resources=767 revision=0 backlog=[]
+[retained-keys] prepared rows=4 identity=0x7d149e000000 dispatches=1088 allocations=763 close_ms=27.8
+[retained-keys] key rows=6 identity=0x7d149de00000 capture=WideHidden { recipe: Grouped } state=1 keys=6
+[qwen4-verify-tape] window rows=6 position=4441 capture=wide_hidden admitted=true
+  kernels: WARNING unplanned kernel gemv_q8g_k4_rows_o1_r6 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [112 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_rows_g1_o1_r6 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [113 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_bf16_xf32_k4_rows_r6 (module qwen4_gemv_bf16_xf32) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [114 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_multi_g8_o1_r6 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [115 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_q8g_rows_g2_o2_r6 (module qwen4_gemv_q8g) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [116 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_bf16_xf32_x4_rows_r6 (module qwen4_gemv_bf16_xf32) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [117 unplanned after ready]
+[retained-keys] recorded rows=6 identity=0x7d149de00000 position=4441 computed=1175 recorded=1175 body=1168 unique_kernels=34 sequence_hash=c6a9d7eaca5f5b6d htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[retained-keys] key rows=6 identity=0x7d149e000000 capture=WideHidden { recipe: Grouped } state=1 keys=7
+[qwen4-verify-tape] window rows=6 position=4442 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=6 identity=0x7d149e000000 position=4442 computed=1175 recorded=1175 body=1168 unique_kernels=34 sequence_hash=c6a9d7eaca5f5b6d htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[qwen4-verify-tape] window rows=4 position=4443 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=4 identity=0x7d149de00000 position=4443 computed=1095 recorded=1095 body=1088 unique_kernels=34 sequence_hash=0a13516f86af14ff htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[retained-keys] rows=4 identity=0x7d149de00000 position comparator 4420->4443: Ok(0)
+[redline] Radiowave code-object contracts: certified_artifacts=15/17 vmem_symbols=25 vmem_launches=780
+[redline] Radiowave argument effects: certified_launches=1074 fallback_launches=20 unknown_launches=1
+[redline] PM4 wait audit policy=Resource boundaries=1087 covered=1087 allowlist_independent=0 resource_independent=206 allowlist_only={} resource_only={("bf16_scaled_add_batched_f32", "hyper_norm_f32"): 2, ("gemv_bf16_xf32_x4_rows_r4", "gemv_bf16_xf32_x4_rows_r4"): 1, ("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_q8g_rows_g2_o2_r4"): 40, ("gemv_q8_0_rows", "gemv_q8_0_rows"): 120, ("gemv_q8_0_rows", "hyper_norm_f32"): 2, ("hyper_write_f32", "gemv_bf16_xf32_x4_rows_r4"): 1, ("shared_expert_activation_bf16_f32", "moe_route_scatter_k8_wave64_exact_bf16rt"): 40} suballocation_candidates={("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt"): 120}
+[redline] PM4 tape binding layouts: arch=gfx1151 launches=1088 typed=1094 untyped=1 (no_effects=0 slot_failed=0) resources=767 revision=0 backlog=[]
+[retained-keys] prepared rows=4 identity=0x7d149de00000 dispatches=1088 allocations=763 close_ms=22.0
+[qwen4-verify-tape] window rows=4 position=4445 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4445 hip_launches=0
+[qwen4-verify-tape] window rows=3 position=4448 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=3 identity=0x7d149de00000 position=4448 computed=1055 recorded=1055 body=1048 unique_kernels=34 sequence_hash=a7a0d7abdc60e486 htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[retained-keys] rows=3 identity=0x7d149de00000 position comparator 4426->4448: Ok(0)
+[redline] Radiowave code-object contracts: certified_artifacts=15/17 vmem_symbols=25 vmem_launches=780
+[redline] Radiowave argument effects: certified_launches=1034 fallback_launches=20 unknown_launches=1
+[redline] PM4 wait audit policy=Resource boundaries=1047 covered=1047 allowlist_independent=0 resource_independent=206 allowlist_only={} resource_only={("bf16_scaled_add_batched_f32", "hyper_norm_f32"): 2, ("gemv_bf16_xf32_x4_rows_r3", "gemv_bf16_xf32_x4_rows_r3"): 1, ("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_q8g_rows_g2_o2_r3"): 40, ("gemv_q8_0_rows", "gemv_q8_0_rows"): 120, ("gemv_q8_0_rows", "hyper_norm_f32"): 2, ("hyper_write_f32", "gemv_bf16_xf32_x4_rows_r3"): 1, ("shared_expert_activation_bf16_f32", "moe_route_scatter_k8_wave64_exact_bf16rt"): 40} suballocation_candidates={("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt"): 80}
+[redline] PM4 tape binding layouts: arch=gfx1151 launches=1048 typed=1054 untyped=1 (no_effects=0 slot_failed=0) resources=767 revision=0 backlog=[]
+[retained-keys] prepared rows=3 identity=0x7d149de00000 dispatches=1048 allocations=763 close_ms=19.7
+  kernels: WARNING unplanned kernel gated_delta_conv_params_bf16_f32 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [118 unplanned after ready]
+  kernels: WARNING unplanned kernel gated_delta_step_gate_norm128_gfx1151 (module tensor_ops) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [119 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_bf16_xf32_k4 (module qwen4_gemv_bf16_xf32) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [120 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_bf16_xf32 (module gemv_bf16_xf32) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [121 unplanned after ready]
+  kernels: WARNING unplanned kernel gemv_mq6g256v2 (module gemv_mq6g256v2_mq6v2) bound lazily (module already compiled) after ready on the qwen3.8-flash-next gfx1151 predicted fallback route plan [122 unplanned after ready]
+[redline] qwen4 capture census: computed=904 recorded=904 unique_kernels=32 sequence_hash=77b9db3cfaeae46e
+[redline] qwen4 capture census: effects inside window — htod=0 dtod=0 dtoh=0 memset=0
+[redline] Radiowave code-object contracts: certified_artifacts=15/17 vmem_symbols=21 vmem_launches=639
+[redline] Radiowave argument effects: certified_launches=884 fallback_launches=20 unknown_launches=0
+[redline] PM4 wait audit policy=Resource boundaries=896 covered=896 allowlist_independent=0 resource_independent=166 allowlist_only={} resource_only={("gemv_bf16_xf32", "gemv_bf16_xf32"): 1, ("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "shared_expert_activation_bf16_f32"): 40, ("gemv_q8_0", "gemv_q8_0"): 120, ("gemv_q8_0", "hyper_norm_f32"): 2, ("gemv_q8g_sadd_g2_o2", "hyper_norm_f32"): 2, ("hyper_write_f32", "gemv_bf16_xf32"): 1} suballocation_candidates={}
+[redline] PM4 tape binding layouts: arch=gfx1151 launches=897 typed=904 untyped=0 (no_effects=0 slot_failed=0) resources=695 revision=0 backlog=[]
+[redline] qwen4 retained body prepared: transport=pm4 dispatches=897
+[req chatcmpl-208280-1] drafter=mtp tau=1.82 tok/s=59.2 decode (32 tok, 11 windows)
+  qwen4 QSA context mapped ahead for 4459 tokens (decode budget 32); gather workspace 32768 KiB reserved / 10240 KiB mapped, 45 VMM owners
+[qwen4-verify-tape] window rows=4 position=4420 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4420 hip_launches=0
+[qwen4-verify-tape] window rows=4 position=4424 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4424 hip_launches=0
+[qwen4-verify-tape] window rows=3 position=4426 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=3 identity=0x7d149e000000 position=4426 computed=1055 recorded=1055 body=1048 unique_kernels=34 sequence_hash=a7a0d7abdc60e486 htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[qwen4-verify-tape] window rows=3 position=4429 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=3 position=4429 hip_launches=0
+[retained-keys] key rows=5 identity=0x7d149e000000 capture=WideHidden { recipe: Grouped } state=1 keys=8
+[qwen4-verify-tape] window rows=5 position=4432 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=5 identity=0x7d149e000000 position=4432 computed=1135 recorded=1135 body=1128 unique_kernels=34 sequence_hash=227a090125d01a18 htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[qwen4-verify-tape] window rows=4 position=4437 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4437 hip_launches=0
+[qwen4-verify-tape] window rows=6 position=4441 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=6 identity=0x7d149e000000 position=4441 computed=1175 recorded=1175 body=1168 unique_kernels=34 sequence_hash=c6a9d7eaca5f5b6d htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[qwen4-verify-tape] window rows=6 position=4442 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=6 identity=0x7d149de00000 position=4442 computed=1175 recorded=1175 body=1168 unique_kernels=34 sequence_hash=c6a9d7eaca5f5b6d htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[retained-keys] rows=6 identity=0x7d149de00000 position comparator 4441->4442: Ok(0)
+[redline] Radiowave code-object contracts: certified_artifacts=15/17 vmem_symbols=25 vmem_launches=780
+[redline] Radiowave argument effects: certified_launches=1154 fallback_launches=20 unknown_launches=1
+[redline] PM4 wait audit policy=Resource boundaries=1167 covered=1167 allowlist_independent=0 resource_independent=206 allowlist_only={} resource_only={("bf16_scaled_add_batched_f32", "hyper_norm_f32"): 2, ("gemv_bf16_xf32_x4_rows_r6", "gemv_bf16_xf32_x4_rows_r6"): 1, ("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_q8g_rows_g2_o2_r6"): 40, ("gemv_q8_0_rows", "gemv_q8_0_rows"): 120, ("gemv_q8_0_rows", "hyper_norm_f32"): 2, ("hyper_write_f32", "gemv_bf16_xf32_x4_rows_r6"): 1, ("shared_expert_activation_bf16_f32", "moe_route_scatter_k8_wave64_exact_bf16rt"): 40} suballocation_candidates={("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt"): 200}
+[redline] PM4 tape binding layouts: arch=gfx1151 launches=1168 typed=1174 untyped=1 (no_effects=0 slot_failed=0) resources=767 revision=0 backlog=[]
+[retained-keys] prepared rows=6 identity=0x7d149de00000 dispatches=1168 allocations=763 close_ms=26.4
+[qwen4-verify-tape] window rows=4 position=4443 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4443 hip_launches=0
+[qwen4-verify-tape] window rows=4 position=4445 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4445 hip_launches=0
+[qwen4-verify-tape] window rows=3 position=4448 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=3 identity=0x7d149e000000 position=4448 computed=1055 recorded=1055 body=1048 unique_kernels=34 sequence_hash=a7a0d7abdc60e486 htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[retained-keys] rows=3 identity=0x7d149e000000 position comparator 4426->4448: Ok(0)
+[redline] Radiowave code-object contracts: certified_artifacts=15/17 vmem_symbols=25 vmem_launches=780
+[redline] Radiowave argument effects: certified_launches=1034 fallback_launches=20 unknown_launches=1
+[redline] PM4 wait audit policy=Resource boundaries=1047 covered=1047 allowlist_independent=0 resource_independent=206 allowlist_only={} resource_only={("bf16_scaled_add_batched_f32", "hyper_norm_f32"): 2, ("gemv_bf16_xf32_x4_rows_r3", "gemv_bf16_xf32_x4_rows_r3"): 1, ("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_q8g_rows_g2_o2_r3"): 40, ("gemv_q8_0_rows", "gemv_q8_0_rows"): 120, ("gemv_q8_0_rows", "hyper_norm_f32"): 2, ("hyper_write_f32", "gemv_bf16_xf32_x4_rows_r3"): 1, ("shared_expert_activation_bf16_f32", "moe_route_scatter_k8_wave64_exact_bf16rt"): 40} suballocation_candidates={("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt"): 80}
+[redline] PM4 tape binding layouts: arch=gfx1151 launches=1048 typed=1054 untyped=1 (no_effects=0 slot_failed=0) resources=767 revision=0 backlog=[]
+[retained-keys] prepared rows=3 identity=0x7d149e000000 dispatches=1048 allocations=763 close_ms=19.0
+[redline] qwen4 capture census: computed=904 recorded=904 unique_kernels=32 sequence_hash=77b9db3cfaeae46e
+[redline] qwen4 capture census: effects inside window — htod=0 dtod=0 dtoh=0 memset=0
+[redline] Radiowave code-object contracts: certified_artifacts=15/17 vmem_symbols=21 vmem_launches=639
+[redline] Radiowave argument effects: certified_launches=884 fallback_launches=20 unknown_launches=0
+[redline] PM4 wait audit policy=Resource boundaries=896 covered=896 allowlist_independent=0 resource_independent=166 allowlist_only={} resource_only={("gemv_bf16_xf32", "gemv_bf16_xf32"): 1, ("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "shared_expert_activation_bf16_f32"): 40, ("gemv_q8_0", "gemv_q8_0"): 120, ("gemv_q8_0", "hyper_norm_f32"): 2, ("gemv_q8g_sadd_g2_o2", "hyper_norm_f32"): 2, ("hyper_write_f32", "gemv_bf16_xf32"): 1} suballocation_candidates={}
+[redline] PM4 tape binding layouts: arch=gfx1151 launches=897 typed=904 untyped=0 (no_effects=0 slot_failed=0) resources=695 revision=0 backlog=[]
+[redline] qwen4 retained body prepared: transport=pm4 dispatches=897
+[req chatcmpl-208280-2] drafter=mtp tau=1.82 tok/s=65.6 decode (32 tok, 11 windows)
+.  qwen4 QSA context mapped ahead for 4459 tokens (decode budget 32); gather workspace 32768 KiB reserved / 10240 KiB mapped, 45 VMM owners
+[qwen4-verify-tape] window rows=4 position=4420 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4420 hip_launches=0
+[qwen4-verify-tape] window rows=4 position=4424 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4424 hip_launches=0
+[qwen4-verify-tape] window rows=3 position=4426 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=3 position=4426 hip_launches=0
+[qwen4-verify-tape] window rows=3 position=4429 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=3 position=4429 hip_launches=0
+[qwen4-verify-tape] window rows=5 position=4432 capture=wide_hidden admitted=false
+[qwen4-verify-tape] window rows=4 position=4437 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4437 hip_launches=0
+[qwen4-verify-tape] window rows=6 position=4441 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=6 position=4441 hip_launches=0
+[qwen4-verify-tape] window rows=6 position=4442 capture=wide_hidden admitted=true
+[retained-keys] recorded rows=6 identity=0x7d149e000000 position=4442 computed=1175 recorded=1175 body=1168 unique_kernels=34 sequence_hash=c6a9d7eaca5f5b6d htod=0 dtod=0 dtoh=0 memset=0 untyped=0
+[retained-keys] rows=6 identity=0x7d149e000000 position comparator 4441->4442: Ok(0)
+[redline] Radiowave code-object contracts: certified_artifacts=15/17 vmem_symbols=25 vmem_launches=780
+[redline] Radiowave argument effects: certified_launches=1154 fallback_launches=20 unknown_launches=1
+[redline] PM4 wait audit policy=Resource boundaries=1167 covered=1167 allowlist_independent=0 resource_independent=206 allowlist_only={} resource_only={("bf16_scaled_add_batched_f32", "hyper_norm_f32"): 2, ("gemv_bf16_xf32_x4_rows_r6", "gemv_bf16_xf32_x4_rows_r6"): 1, ("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_q8g_rows_g2_o2_r6"): 40, ("gemv_q8_0_rows", "gemv_q8_0_rows"): 120, ("gemv_q8_0_rows", "hyper_norm_f32"): 2, ("hyper_write_f32", "gemv_bf16_xf32_x4_rows_r6"): 1, ("shared_expert_activation_bf16_f32", "moe_route_scatter_k8_wave64_exact_bf16rt"): 40} suballocation_candidates={("gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt", "gemv_mq4g128v2_moe_ninepath_d4_pf_bf16rt"): 200}
+[redline] PM4 tape binding layouts: arch=gfx1151 launches=1168 typed=1174 untyped=1 (no_effects=0 slot_failed=0) resources=767 revision=0 backlog=[]
+[retained-keys] prepared rows=6 identity=0x7d149e000000 dispatches=1168 allocations=763 close_ms=26.8
+[qwen4-verify-tape] window rows=4 position=4443 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4443 hip_launches=0
+[qwen4-verify-tape] window rows=4 position=4445 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4445 hip_launches=0
+[qwen4-verify-tape] window rows=3 position=4448 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=3 position=4448 hip_launches=0
+[req chatcmpl-208280-3] drafter=mtp tau=1.82 tok/s=68.8 decode (32 tok, 11 windows)
+.  qwen4 QSA context mapped ahead for 4459 tokens (decode budget 32); gather workspace 32768 KiB reserved / 10240 KiB mapped, 45 VMM owners
+[qwen4-verify-tape] window rows=4 position=4420 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4420 hip_launches=0
+[qwen4-verify-tape] window rows=4 position=4424 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4424 hip_launches=0
+[qwen4-verify-tape] window rows=3 position=4426 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=3 position=4426 hip_launches=0
+[qwen4-verify-tape] window rows=3 position=4429 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=3 position=4429 hip_launches=0
+[qwen4-verify-tape] window rows=5 position=4432 capture=wide_hidden admitted=false
+[qwen4-verify-tape] window rows=4 position=4437 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4437 hip_launches=0
+[qwen4-verify-tape] window rows=6 position=4441 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=6 position=4441 hip_launches=0
+[qwen4-verify-tape] window rows=6 position=4442 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=6 position=4442 hip_launches=0
+[qwen4-verify-tape] window rows=4 position=4443 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4443 hip_launches=0
+[qwen4-verify-tape] window rows=4 position=4445 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=4 position=4445 hip_launches=0
+[qwen4-verify-tape] window rows=3 position=4448 capture=wide_hidden admitted=true
+[qwen4-verify-tape] replay rows=3 position=4448 hip_launches=0
+[req chatcmpl-208280-4] drafter=mtp tau=1.82 tok/s=70.4 decode (32 tok, 11 windows)
+.
+  prompt_tokens: 4420
+  warning: GPU throttled for more than 10% of 3/3 measured runs (worst: fast_ppt 67%, slow_ppt 99%); these numbers are power/thermal-limited — compare only against runs with matching power fields

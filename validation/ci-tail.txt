@@ -1,0 +1,4 @@
+warning: `hipfire-arch-qwen4` (lib test) generated 833 warnings (667 duplicates) (run `cargo clippy --fix --lib -p hipfire-arch-qwen4 --tests -- ` to apply 100 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 11s
+
+pre-commit-ci: all checks passed.

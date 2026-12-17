@@ -1,0 +1,716 @@
+{
+  "arm": "fill",
+  "commit": "9e29fb9f8bd9a5b277cedb79325c94c647f2ef33",
+  "cmd": [
+    "cargo",
+    "test",
+    "--lib",
+    "--workspace",
+    "--locked",
+    "--no-fail-fast"
+  ],
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "start": 1797516231.3810182,
+  "dirty": "",
+  "settings": {
+    "CARGO_BUILD_JOBS": "7",
+    "RUST_TEST_THREADS": "6",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "ROCR_VISIBLE_DEVICES": "-1",
+    "HIP_VISIBLE_DEVICES": "-1",
+    "CARGO_NET_OFFLINE": "true"
+  },
+  "elapsed": 947.03,
+  "exit_code": 0,
+  "totals": {
+    "passed": 14059,
+    "failed": 0,
+    "ignored": 167,
+    "measured": 0,
+    "filtered_out": 0
+  },
+  "targets": [
+    {
+      "binary": "hip_bridge-6ec17f3b2ef2cb19",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 132,
+      "failed": 0,
+      "ignored": 3,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_cohere2moe-dcbaa9a5da9414a6",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 12,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_deepseek4-4b70f95d4a6f3688",
+      "source": "src/lib.rs",
+      "elapsed": "0.20s",
+      "passed": 100,
+      "failed": 0,
+      "ignored": 5,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_diffusion-41a47476cb3fc3a3",
+      "source": "src/lib.rs",
+      "elapsed": "5.71s",
+      "passed": 123,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_dots_ocr-2be938438e9be2ba",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 29,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_embeddinggemma2-6658ce5db2b142f3",
+      "source": "src/lib.rs",
+      "elapsed": "0.88s",
+      "passed": 71,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_gemma4-65d1444b79f1cb83",
+      "source": "src/lib.rs",
+      "elapsed": "0.01s",
+      "passed": 50,
+      "failed": 0,
+      "ignored": 2,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_inkling2-4e57ae3fc522204e",
+      "source": "src/lib.rs",
+      "elapsed": "54.72s",
+      "passed": 312,
+      "failed": 0,
+      "ignored": 23,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_lfm2_vl-23350715b3191d68",
+      "source": "src/lib.rs",
+      "elapsed": "0.15s",
+      "passed": 28,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_lfm2moe-03a8fbb5b56c0fdc",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 13,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_lfm3-f561ad113423f242",
+      "source": "src/lib.rs",
+      "elapsed": "0.01s",
+      "passed": 7,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_lfm3_audio-fe16576e680790b4",
+      "source": "src/lib.rs",
+      "elapsed": "10.74s",
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_lfm3_omni-530abe7256f51066",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_lfm3_vl-47262505a657277c",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_llama-d0329f3901b8c825",
+      "source": "src/lib.rs",
+      "elapsed": "2.04s",
+      "passed": 37,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_maple-484f56b57edcf402",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 34,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_minimax-f43b58a7d25d0e1e",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_muse_glimmer-6a47c0a46376a9fb",
+      "source": "src/lib.rs",
+      "elapsed": "0.01s",
+      "passed": 25,
+      "failed": 0,
+      "ignored": 1,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_qwen2-dc715eb18ecb3a12",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 10,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_qwen35-27ed6abe88200c28",
+      "source": "src/lib.rs",
+      "elapsed": "8.18s",
+      "passed": 555,
+      "failed": 0,
+      "ignored": 26,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_qwen35_embed-8996bfc7dd02f59b",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 24,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_qwen35_vl-ab7ea63a0aa4d8ab",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 38,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_qwen4-f46dde5198804e4b",
+      "source": "src/lib.rs",
+      "elapsed": "21.31s",
+      "passed": 2605,
+      "failed": 0,
+      "ignored": 10,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_raon-699015b19e7d6ac0",
+      "source": "src/lib.rs",
+      "elapsed": "0.63s",
+      "passed": 171,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_arch_toy-9086799f900432ea",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_archcaps-eff63c68a786584a",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_atlas-13c3aebd84231f06",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 11,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_client-b55edb82624e7372",
+      "source": "src/lib.rs",
+      "elapsed": "2.20s",
+      "passed": 79,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_config-a0894362819a6804",
+      "source": "src/lib.rs",
+      "elapsed": "0.06s",
+      "passed": 408,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_conformance-a73f744bf8111aba",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 14,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_cpu-bf2962a1a74f5d5d",
+      "source": "src/lib.rs",
+      "elapsed": "2.07s",
+      "passed": 89,
+      "failed": 0,
+      "ignored": 2,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_detect-eb2077ce9a146aa5",
+      "source": "src/lib.rs",
+      "elapsed": "0.01s",
+      "passed": 51,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_dispatch-bf76f1070bd89560",
+      "source": "src/lib.rs",
+      "elapsed": "194.14s",
+      "passed": 813,
+      "failed": 0,
+      "ignored": 3,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_dispatch_tests-4e9a46bc4df7839d",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 73,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_ds4_parent-68e20c9d41e5df54",
+      "source": "src/lib.rs",
+      "elapsed": "0.81s",
+      "passed": 178,
+      "failed": 0,
+      "ignored": 2,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_engine-0f36f6db957ccb3c",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 61,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_generate-203fdfed08eb941f",
+      "source": "src/lib.rs",
+      "elapsed": "0.23s",
+      "passed": 358,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_kernel_abi-885314b8752fd235",
+      "source": "src/lib.rs",
+      "elapsed": "0.01s",
+      "passed": 151,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_loader-c09a9621c1d70ec0",
+      "source": "src/lib.rs",
+      "elapsed": "1.89s",
+      "passed": 345,
+      "failed": 0,
+      "ignored": 2,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_quantize-c5af1656d51c2d93",
+      "source": "src/lib.rs",
+      "elapsed": "115.66s",
+      "passed": 107,
+      "failed": 0,
+      "ignored": 1,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_reap-73c8699aafb4d10f",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 22,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_registry-daa259350e98b8ed",
+      "source": "src/lib.rs",
+      "elapsed": "0.04s",
+      "passed": 115,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_runtime-cf5284735f04ffb0",
+      "source": "src/lib.rs",
+      "elapsed": "233.97s",
+      "passed": 2208,
+      "failed": 0,
+      "ignored": 20,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hipfire_xdna-397788c7456b6ed6",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 6,
+      "failed": 0,
+      "ignored": 1,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "hsa_bridge-49f4f8eff5876b76",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "npu_tools-1c86b8397c37ff13",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "peacemaker_author-761895312c2d78d5",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "peacemaker_cdna-558fc6216e691223",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "peacemaker_ir-5b4d7ac5d649ac7a",
+      "source": "src/lib.rs",
+      "elapsed": "5.05s",
+      "passed": 604,
+      "failed": 0,
+      "ignored": 13,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "peacemaker_isa-c68a032eb9dd3eb6",
+      "source": "src/lib.rs",
+      "elapsed": "85.49s",
+      "passed": 333,
+      "failed": 0,
+      "ignored": 2,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "peacemaker_lift-0b1b1cc49f780843",
+      "source": "src/lib.rs",
+      "elapsed": "0.12s",
+      "passed": 93,
+      "failed": 0,
+      "ignored": 1,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "peacemaker_npu-481f54545701fba7",
+      "source": "src/lib.rs",
+      "elapsed": "31.44s",
+      "passed": 137,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "peacemaker_rip-d54a41895a0b4bcf",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 22,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "peacemaker_x86-61d9f0d0f3fa4818",
+      "source": "src/lib.rs",
+      "elapsed": "0.01s",
+      "passed": 180,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "pm_census-d69f02d97737069d",
+      "source": "src/lib.rs",
+      "elapsed": "0.89s",
+      "passed": 203,
+      "failed": 0,
+      "ignored": 2,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "radiowave-550e90e13ada7fa4",
+      "source": "src/lib.rs",
+      "elapsed": "0.05s",
+      "passed": 104,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "railgun-120e9ad22bc44cd6",
+      "source": "src/lib.rs",
+      "elapsed": "2.63s",
+      "passed": 422,
+      "failed": 0,
+      "ignored": 3,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "railgun_cert-85c8e8971b77922b",
+      "source": "src/lib.rs",
+      "elapsed": "1.56s",
+      "passed": 17,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "railgun_corpus-5fd3d03860a39aa6",
+      "source": "src/lib.rs",
+      "elapsed": "0.41s",
+      "passed": 24,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "railgun_jitcorpus-e3fb067821e72b97",
+      "source": "src/lib.rs",
+      "elapsed": "0.19s",
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "rdna_compute-5d6acbd4feedf5ec",
+      "source": "src/lib.rs",
+      "elapsed": "17.03s",
+      "passed": 1814,
+      "failed": 0,
+      "ignored": 42,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "redline-e2fdbc866d4bdff7",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "redline_dispatch-9874b35df4b01b0a",
+      "source": "src/lib.rs",
+      "elapsed": "0.06s",
+      "passed": 110,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "redline_rocr-2da3c6c069771b80",
+      "source": "src/lib.rs",
+      "elapsed": "0.30s",
+      "passed": 101,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "saddle_core-56797e3e236903eb",
+      "source": "src/lib.rs",
+      "elapsed": "0.28s",
+      "passed": 252,
+      "failed": 0,
+      "ignored": 3,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "saddle_lab-86a3f728b67b5779",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "saddle_quant-981feea4c6ba79d2",
+      "source": "src/lib.rs",
+      "elapsed": "0.03s",
+      "passed": 130,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    {
+      "binary": "va_bridge-cce734a861d81289",
+      "source": "src/lib.rs",
+      "elapsed": "0.00s",
+      "passed": 11,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    }
+  ]
+}

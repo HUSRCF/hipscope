@@ -1,0 +1,39 @@
+==================== serve_harness pre-flight (CONFIRM before run) ====================
+  model         : <home>/.hipfire/models/qwen4-35b-a3b.mq4-xts-rtn-sym
+  registry tag  : (none — sampling cannot be registry-resolved)
+  kv_mode       : q8 [explicit(--kv)]   kv_backend: automatic [automatic]   mtp_mode: off   mode: battery
+  max_seq       : 16384 [explicit(--max-seq)]
+  dflash        : off   draft: (none / filename auto-match)
+  ngram         : off   ngram_k: (loader default 12)
+  mtp_ngram     : off   (off / default gate 24/48/64 when enabled)
+  speculation   : mtp   <-- OVERRIDES dflash/mtp
+  ds4 experts/tok: (checkpoint default)
+  ds4 placement : single
+  devices       : (runtime default)
+  expert parallel: tp=1
+  seed          : None   prompt_source: benchmarks/prompts/hw-gate/serve-battery.json
+  thinking_cap  : thinking DISABLED (sentinel cap 1) [named-budget(off)]
+  reasoning_effort: auto  (parent prompt semantics; independent of cap)
+  max_tokens     : 1024 [explicit(--max-tokens)]  (no think block emitted)
+  stop          : (none)
+  sampling (what IS set):
+      temperature       = 0.0      [explicit(greedy)]
+  sampling (NOT set, serve/daemon default applies): top_p, top_k, min_p, presence_penalty, repeat_penalty, reasoning_effort
+=======================================================================================
+  [serve warm; MTP head loaded lines=0]
+  [kv_backend effective: (no marker yet); requested automatic]
+  kv_mode_resolved=UNOBSERVED (requested q8 [explicit(--kv)]; no loaded ACK or KV-cache log line seen, e.g. --no-spawn)
+### RUN qwen4-35b-a3b.mq4-xts-rtn-sym|off|battery  kv=q8 sampling={'temperature': 0.0} seed=None ###
+  [code]t1  finish=stop   ctx=45     cached=0      gen=125  (think 0/ans 59w) prefill=166.2ms/270.8tok/s decode=106.1tok/s tau=3.46 ngram=0/0@0.00 win=28/0 retired=0 recall=1/1 | '```python\ndef longest_unique_substring(s):\n    char_index = {}\n    start = 0\n    max_len ='
+  [prose]t2  finish=stop   ctx=41     cached=0      gen=98   (think 0/ans 79w) prefill=107.7ms/380.8tok/s decode=77.9tok/s tau=1.18 ngram=0/0@0.00 win=45/0 retired=0 recall=1/1 | 'The sky appears blue during the day because air molecules scatter shorter wavelengths of s'
+  [factual]t3  finish=stop   ctx=42     cached=0      gen=16   (think 0/ans 13w) prefill=104.0ms/403.9tok/s decode=126.3tok/s tau=4.0 ngram=0/0@0.00 win=3/0 retired=0 recall=2/2 | 'The capital of France is Paris, and the Seine River runs through it.'
+  [format]t4  finish=stop   ctx=58     cached=0      gen=27   (think 0/ans 8w) prefill=119.4ms/485.6tok/s decode=105.3tok/s tau=2.86 ngram=0/0@0.00 win=7/0 retired=0 recall=6/6 | '```json\n{"name": "Alice", "age": 34, "city": "Lisbon"}\n```'
+  [reason]t5  finish=stop   ctx=58     cached=0      gen=6    (think 0/ans 2w) prefill=121.3ms/478.3tok/s decode=70.0tok/s tau=2.0 ngram=0/0@0.00 win=2/0 retired=0 recall=1/1 | 'Answer: 43'
+[qwen4-35b-a3b.mq4-xts-rtn-sym|off|battery DONE] turns=5 runaway=0 empty=0 attractor=0 retrieval_miss=0 avg_prefill=403.9tok/s avg_decode=97.1tok/s ngram=0/0@0.00
+  prompt_md5=caf1acdae66df8381a3ce1b0727886ca request_md5=5061f0ed859c01fdfe62215577e5f4c3 step=
+  prompt_md5=1579a134be91ab67653a176a5cb3007d request_md5=a8623ab4537312cd1879b564e4048d65 step=
+  prompt_md5=8caca580290fb75cea2524f52dd6d094 request_md5=db9ea48d1a34963236e718496afce37c step=
+  prompt_md5=92bba2040a26fc8018f8e00769bccec9 request_md5=6bebe08b4a2d8eefa601bcd67ddc3c9c step=
+  prompt_md5=eb63dba2cde2d0c46144775dbf19d7c8 request_md5=50f23fada170f3791db5311f5823e339 step=
+  daemon_binary_md5=36bcbf8890963e4a63ccfc0ed2a1e48e path=<study>/daemon-ref
+  kv_mode_resolved=UNOBSERVED (requested q8 [explicit(--kv)]; no loaded ACK or KV-cache log line seen, e.g. --no-spawn)

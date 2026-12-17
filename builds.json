@@ -1,0 +1,16 @@
+{
+  "base": "00406f08207280a85f4c6de6eb4080470545dd07",
+  "published": "e595d65ff705c4ece9539033b4ed84ec3cfb790a",
+  "tested": "9e29fb9f8bd9a5b277cedb79325c94c647f2ef33",
+  "tree": "7beb5162bf386339833edfde57d37dc5e7832b79",
+  "prompt_md5": "243e2c64fa7db53686dc0a1d58099654",
+  "model": "qwen4-35b-a3b.mq4-xts-rtn-sym",
+  "model_md5": "0cb0e20294871733b6ff33d482aad72f",
+  "model_sha256": "cbae21ee96e340e5736ea59ccc65ce9c17eea33247942a0d693c22b345cb7d3c",
+  "bench_binary_md5": {
+    "hipfire-ref": "0e34baced64f89ecede1c5310b26bd34",
+    "daemon-ref": "36bcbf8890963e4a63ccfc0ed2a1e48e",
+    "hipfire-fill": "b9d76dc873f49b3c4141ac83e6a3a82b",
+    "daemon-fill": "0541cdabb694e5b590e3ebe2a6f6e485"
+  }
+}

@@ -1,0 +1,5 @@
+=========================== short test summary info ============================
+FAILED tests/test_redline_daemon_harness.py::Qwen4KvModeTests::test_packed_state_mismatch_cannot_hide_behind_null_float_diagnostics
+FAILED tests/test_redline_daemon_harness.py::Qwen4KvModeTests::test_recovery_error_rejects_report_without_losing_original_cause_or_windows
+SUBFAILED(target='gfx12') scripts/test-pm-rdna-xml.py::CatalogIntegrity::test_census_rows_remain_byte_identical
+============ 3 failed, 1050 passed, 2 warnings in 125.64s (0:02:05) ============
