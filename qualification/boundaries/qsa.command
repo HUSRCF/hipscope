@@ -1,0 +1,1 @@
+timeout --signal=TERM --kill-after=20s 20m /home/husrcf/Code/ProtBind/hipfire-w6800-qwen4-pr-a4a3c354-abba/target/release/build/rdna-compute/adaa88eb0eff1838/out/qsa_gfx1030_prefill_oracle-adaa88eb0eff1838 --ignored --test-threads=1 --nocapture 

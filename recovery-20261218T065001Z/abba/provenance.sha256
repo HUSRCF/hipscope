@@ -1,0 +1,4 @@
+1d061cdc1822a0ae16f1585b3a9c3ed2b1de8c0af228102df678f220884d400c  /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/next/bin/daemon
+81bc38e7f650b0245adfdd61d82a190c7d4c809bb3dc3199b2fb2864450ead10  /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/benchmarks/prompts/deepseek4_mq2r_prose_ctx8192.txt
+1c685ca1990ac11a4372164242406d16f0d897a34541a7ead3562aae55b42ad1  /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/manual-scripts/profile-prefill.py
+1c04a740311952ffa277f32c58a5f20c1951f4d8e2f558dfaceec926ae7fceae  /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/manual-scripts/gfx1030-qwen4-combined-abba.sh

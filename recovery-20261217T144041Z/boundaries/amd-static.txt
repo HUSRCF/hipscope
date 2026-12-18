@@ -1,0 +1,39 @@
+GPU: 0
+    ASIC:
+        MARKET_NAME: AMD Radeon Pro W6800
+        VENDOR_ID: 0x1002
+        VENDOR_NAME: Advanced Micro Devices Inc. [AMD/ATI]
+        SUBVENDOR_ID: 0x1002
+        DEVICE_ID: 0x73a3
+        SUBSYSTEM_ID: 0x0e1e
+        REV_ID: 0x00
+        CHIP_REV_ID: 0x01
+        EXTERNAL_REV_ID: 0x29
+        ASIC_SERIAL: 0xE601A08BD3698B3D
+        OAM_ID: N/A
+        PHYSICAL_ACC_ID: N/A
+        NUM_COMPUTE_UNITS: 60
+        TARGET_GRAPHICS_VERSION: gfx1030
+        FLAGS: 16
+    BUS:
+        BDF: 0000:44:00.0
+        MAX_PCIE_WIDTH: 16
+        MAX_PCIE_SPEED: 16 GT/s
+        PCIE_LEVELS:
+            0: (8.0 GT/s, 16)
+            1: (8.0 GT/s, 16)
+        PCIE_INTERFACE_VERSION: Gen 4
+        SLOT_TYPE: CEM
+    IFWI:
+        NAME: NAVI21 D43001 GLXL
+        BUILD_DATE: 2021/04/22 09:34
+        PART_NUMBER: 113-D4300100-100
+        VERSION: 562079
+        BOOT_FIRMWARE: 020.001.000.060.016898
+    VRAM:
+        TYPE: GDDR6
+        VENDOR: SAMSUNG
+        SIZE: 32752 MB
+        BIT_WIDTH: 256
+        MAX_BANDWIDTH: N/A 
+

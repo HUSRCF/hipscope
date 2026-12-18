@@ -1,0 +1,29 @@
+warning: `package.homepage` is redundant with `package.repository`
+  --> crates/radiowave/Cargo.toml:22:12
+   |
+21 | repository = "https://github.com/Kaden-Schutt/redline"
+   |              -----------------------------------------
+22 | homepage = "https://github.com/Kaden-Schutt/redline"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `radiowave` (manifest) generated 1 warning
+   Compiling peacemaker-ir v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/peacemaker-ir)
+   Compiling peacemaker-cdna v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/peacemaker-cdna)
+   Compiling peacemaker-author v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/peacemaker-author)
+   Compiling hipfire-config v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/hipfire-config)
+   Compiling radiowave v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/radiowave)
+   Compiling railgun-corpus v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/railgun-corpus)
+   Compiling hipfire-kernel-abi v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/hipfire-kernel-abi)
+   Compiling peacemaker-npu v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/peacemaker-npu)
+   Compiling railgun v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/railgun)
+   Compiling redline-rocr v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/redline-rocr)
+   Compiling hip-bridge v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/hip-bridge)
+   Compiling redline-dispatch v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/redline-dispatch)
+   Compiling rdna-compute v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/rdna-compute)
+   Compiling peacemaker-lift v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/peacemaker-lift)
+   Compiling peacemaker-isa v0.4.1 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/peacemaker-isa)
+   Compiling railgun-cert v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/railgun-cert)
+   Compiling peacemaker-rip v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/witness-src/crates/peacemaker-rip)
+    Finished `release` profile [optimized] target(s) in 2m 34s

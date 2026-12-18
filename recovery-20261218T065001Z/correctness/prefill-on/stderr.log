@@ -1,0 +1,13 @@
+GPU dev 0: gfx1030 (34.3 GB VRAM, HIP 7.16)
+  pre-compiled kernels: /home/husrcf/.hipfire_kernels/gfx1030
+  qwen4 slow-link prefill (S1): not selected (unsupported mode: routed-expert geometry with no sealed grouped route: the S1 window runs the sealed expert-slab or the sealed-geometry aggregate QT44/QT53 route only); incumbent placement unchanged
+qwen4_greedy_ids: ple rows: q8 from embedded model file
+qwen4_greedy_ids: routed experts: product automatic placement keeps every expert resident
+  qwen4 admission decision: prefill chunk rung search from planned=11544 MiB (total 32752 - own 20574 - ring 122 - unledgered 0 (measured, fdinfo) - reserve 512; instantaneous free 12004 MiB ignored)
+  qwen4 prefill chunk: 1536 rows (requested 1536)
+  qwen4 35B verify plan: Unqualified (cell qualified: false)
+qwen4_greedy_ids: loaded /home/husrcf/.hipfire/models/qwen4-35b-a3b.mq4-xts-rtn-sym on gfx1030 (vocab 248320, max_seq 8192)
+gfx1030-prefill-witness {"ordinal":0,"prompt_tokens":343,"logits":248320,"symbols":{"gemm_q8_0_batched_lds_gfx1030":200,"indexed_attention_attention_f32_batched":10,"indexed_attention_cache_append_f32_batched":10,"indexed_attention_norm_rope_f32_batched":30,"indexed_attention_pool_rope_f32":10,"indexed_attention_select_f32_batched":10}}
+qwen4_greedy_ids: 1/2 id "prose-short": prompt 343 tokens, generated 1  2s  prefill 1.665s
+gfx1030-prefill-witness {"ordinal":1,"prompt_tokens":1691,"logits":248320,"symbols":{"gemm_q8_0_batched_lds_gfx1030":400,"indexed_attention_attention_f32_batched":20,"indexed_attention_cache_append_f32_batched":20,"indexed_attention_norm_rope_f32_batched":60,"indexed_attention_pool_rope_f32":20,"indexed_attention_select_f32_batched":20}}
+qwen4_greedy_ids: 2/2 id "prose-multichunk": prompt 1691 tokens, generated 1  12s  prefill 9.861s

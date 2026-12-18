@@ -1,0 +1,3441 @@
+warning: `package.homepage` is redundant with `package.repository`
+  --> crates/radiowave/Cargo.toml:22:12
+   |
+21 | repository = "https://github.com/Kaden-Schutt/redline"
+   |              -----------------------------------------
+22 | homepage = "https://github.com/Kaden-Schutt/redline"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `radiowave` (manifest) generated 1 warning
+   Compiling railgun v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/railgun)
+warning: method `replay_and_wait_inner` is never used
+   --> crates/redline-dispatch/src/aql/replay.rs:784:15
+    |
+198 | impl SingleQueuePm4Ib {
+    | --------------------- method in this implementation
+...
+784 |     unsafe fn replay_and_wait_inner(&mut self) -> Result<(), ReplayError> {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+    --> crates/hip-bridge/src/ffi.rs:2338:18
+     |
+2338 |                 .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+     |                  ^^^^^^^^^^^^
+     |
+     = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+     |
+2338 -                 .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+2338 +                 .try_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+     |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+    --> crates/hip-bridge/src/ffi.rs:2856:18
+     |
+2856 |                 .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+     |                  ^^^^^^^^^^^^
+     |
+help: replace the use of the deprecated method
+     |
+2856 -                 .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+2856 +                 .try_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+     |
+
+warning: `redline-dispatch` (lib) generated 1 warning
+warning: `hip-bridge` (lib) generated 2 warnings (run `cargo fix --lib -p hip-bridge` to apply 2 suggestions)
+warning: function `mq4g256_row_dot_scalar` is never used
+   --> crates/hipfire-cpu/src/gemv.rs:791:15
+    |
+791 | pub(crate) fn mq4g256_row_dot_scalar(row: &[u8], k: usize, x: &[f32]) -> f32 {
+    |               ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `hipfire-cpu` (lib) generated 1 warning
+   Compiling hipfire-registry v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-registry)
+   Compiling va-bridge v0.1.0 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/va-bridge)
+   Compiling hipfire-arch-qwen35 v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-qwen35)
+warning: fields `schema_version` and `ledger_source` are never read
+   --> crates/hipfire-registry/src/receipts.rs:153:5
+    |
+152 | struct ReceiptFile {
+    |        ----------- fields in this struct
+153 |     schema_version: u32,
+    |     ^^^^^^^^^^^^^^
+...
+156 |     ledger_source: String,
+    |     ^^^^^^^^^^^^^
+    |
+    = note: `ReceiptFile` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `full_dependent_trace` is never used
+    --> crates/railgun/src/g4.rs:2398:4
+     |
+2398 | fn full_dependent_trace(
+     |    ^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `hipfire-registry` (lib) generated 1 warning
+   Compiling rdna-compute v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/rdna-compute)
+warning: `railgun` (lib) generated 1 warning
+warning: unused variable: `func`
+     --> crates/rdna-compute/src/attention.rs:16533:13
+      |
+16533 |         let func = &self.functions["kv_cache_write"];
+      |             ^^^^ help: if this is intentional, prefix it with an underscore: `_func`
+      |
+      = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unnecessary `unsafe` block
+    --> crates/rdna-compute/src/dispatch.rs:9315:9
+     |
+9315 |         unsafe { self.hip.memcpy_htod(&tensor.buf, bytes)? }
+     |         ^^^^^^ unnecessary `unsafe` block
+     |
+     = note: `#[warn(unused_unsafe)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> crates/rdna-compute/src/dispatch.rs:9312:13
+     |
+9312 |         let mut tensor = self.alloc_host_mapped_tensor(byte_size, shape, DType::F32)?;
+     |             ----^^^^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> crates/rdna-compute/src/dispatch.rs:9838:13
+     |
+9838 |         let mut tensor = self.alloc_host_mapped_tensor(data.len(), shape, DType::Raw)?;
+     |             ----^^^^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: unused variable: `func`
+     --> crates/rdna-compute/src/gemm.rs:34255:13
+      |
+34255 |         let func = &self.functions["gemv_q8_0_moe_gate_up_k8_indexed"];
+      |             ^^^^ help: if this is intentional, prefix it with an underscore: `_func`
+
+warning: variable does not need to be mutable
+     --> crates/rdna-compute/src/gemm.rs:37604:13
+      |
+37604 |         let mut yg_tmp = self.alloc_tensor(&[n_padded, gate_m], DType::F32)?;
+      |             ----^^^^^^
+      |             |
+      |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+     --> crates/rdna-compute/src/gemm.rs:37605:13
+      |
+37605 |         let mut yu_tmp = self.alloc_tensor(&[n_padded, up_m], DType::F32)?;
+      |             ----^^^^^^
+      |             |
+      |             help: remove this `mut`
+
+warning: unused variable: `func_name`
+     --> crates/rdna-compute/src/gemm.rs:41591:13
+      |
+41591 |         let func_name = "fused_qkvza_mq4g256v2_lloyd";
+      |             ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_func_name`
+
+warning: unused variable: `force_baseline`
+   --> crates/rdna-compute/src/kernels.rs:390:5
+    |
+390 |     force_baseline: bool,
+    |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_force_baseline`
+
+warning: unused variable: `force_baseline`
+   --> crates/rdna-compute/src/kernels.rs:407:5
+    |
+407 |     force_baseline: bool,
+    |     ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_force_baseline`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:472:9
+    |
+472 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:497:9
+    |
+497 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:522:9
+    |
+522 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:541:9
+    |
+541 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:846:9
+    |
+846 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:873:9
+    |
+873 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:900:9
+    |
+900 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `arch`
+   --> crates/rdna-compute/src/kernels.rs:920:9
+    |
+920 |     let arch = caps.arch();
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_arch`
+
+warning: unused variable: `func`
+    --> crates/rdna-compute/src/norm.rs:1543:13
+     |
+1543 |         let func = &self.functions["rope_f32"];
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_func`
+
+warning: unused variable: `func`
+    --> crates/rdna-compute/src/norm.rs:8223:13
+     |
+8223 |         let func = &self.functions["bias_add_f32"];
+     |             ^^^^ help: if this is intentional, prefix it with an underscore: `_func`
+
+warning: variable does not need to be mutable
+    --> crates/rdna-compute/src/replay.rs:7350:13
+     |
+7350 |         let mut dynamic_gdn_frames = Vec::new();
+     |             ----^^^^^^^^^^^^^^^^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/rdna-compute/src/slab_moe.rs:4747:13
+     |
+4747 |         let mut run = |gpu: &mut crate::dispatch::Gpu,
+     |             ----^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: constant `N_TILE` is never used
+    --> crates/rdna-compute/src/attention.rs:6721:15
+     |
+6721 |         const N_TILE: usize = 16;
+     |               ^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `QWEN4_G942_HC_GATES_TILED` is never used
+   --> crates/rdna-compute/src/cdna/gfx942.rs:923:18
+    |
+923 | pub(crate) const QWEN4_G942_HC_GATES_TILED: [&str; 7] = [
+    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `inkling2_mix_one_row_z` is never used
+   --> crates/rdna-compute/src/inkling2_mix_pm.rs:830:19
+    |
+590 | impl Gpu {
+    | -------- associated function in this implementation
+...
+830 |     pub(crate) fn inkling2_mix_one_row_z(a: &Inkling2FzMixNormRot<'_>) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `any_rot` is never used
+   --> crates/rdna-compute/src/inkling2_mix_pm.rs:242:16
+    |
+217 |     impl Shape {
+    |     ---------- method in this implementation
+...
+242 |         pub fn any_rot(&self) -> bool {
+    |                ^^^^^^^
+
+warning: function `mq6_x4_rowtile_admits` is never used
+   --> crates/rdna-compute/src/lane_rows_pm.rs:175:15
+    |
+175 | pub(crate) fn mq6_x4_rowtile_admits(ms: [usize; 4], k: usize, rows: usize) -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `q8_k320_rowtile_admits` is never used
+   --> crates/rdna-compute/src/lane_rows_pm.rs:197:15
+    |
+197 | pub(crate) fn q8_k320_rowtile_admits(m: usize, k: usize, rows: usize) -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `q8_small_rowtile_admits` is never used
+   --> crates/rdna-compute/src/lane_rows_pm.rs:208:15
+    |
+208 | pub(crate) fn q8_small_rowtile_admits(m: usize, k: usize, rows: usize) -> bool {
+    |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: variant `Hipcc` is never constructed
+  --> crates/rdna-compute/src/npu_trunk.rs:23:5
+   |
+19 | enum PackRoute {
+   |      --------- variant in this enum
+...
+23 |     Hipcc,
+   |     ^^^^^
+   |
+   = note: `PackRoute` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: method `refcount` is never used
+   --> crates/rdna-compute/src/page_pool.rs:621:19
+    |
+358 | impl PagePool {
+    | ------------- method in this implementation
+...
+621 |     pub(crate) fn refcount(&self, phys: u32) -> u32 {
+    |                   ^^^^^^^^
+
+warning: field `pgm_rsrc2` is never read
+   --> crates/rdna-compute/src/profiler.rs:443:5
+    |
+441 | struct RawKernelMeta {
+    |        ------------- field in this struct
+442 |     pgm_rsrc1: u32,
+443 |     pgm_rsrc2: u32,
+    |     ^^^^^^^^^
+
+warning: methods `replay_and_wait_profiled` and `replay_and_wait_profiled_checked` are never used
+    --> crates/rdna-compute/src/replay.rs:5926:15
+     |
+5922 | impl PreparedPm4Graph {
+     | --------------------- methods in this implementation
+...
+5926 |     unsafe fn replay_and_wait_profiled(&mut self) -> Result<GpuMultiQueueTiming, String> {
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^
+...
+5936 |     unsafe fn replay_and_wait_profiled_checked(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `normalized` is never read
+   --> crates/rdna-compute/src/replay/railgun_lower.rs:419:5
+    |
+405 | pub(crate) struct OwnedWindowLowering {
+    |                   ------------------- field in this struct
+...
+419 |     normalized: Vec<u32>,
+    |     ^^^^^^^^^^
+
+warning: function `use_blob_path` is never used
+    --> crates/rdna-compute/src/scratch.rs:1397:15
+     |
+1397 | pub(crate) fn use_blob_path(is_recording: bool, capture_mode: bool, force_blob_path: bool) -> bool {
+     |               ^^^^^^^^^^^^^
+
+warning: function `qsa_decode_attention_policy_with` is never used
+     --> crates/rdna-compute/src/tensor_ops.rs:11658:4
+      |
+11658 | fn qsa_decode_attention_policy_with(
+      |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused `Result` that must be used
+     --> crates/rdna-compute/src/gemv.rs:18074:9
+      |
+18074 |         crate::profile::end_timer(&self.hip, timer);
+      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      |
+      = note: this `Result` may be an `Err` variant, which should be handled
+      = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+      |
+18074 |         let _ = crate::profile::end_timer(&self.hip, timer);
+      |         +++++++
+
+   Compiling saddle-core v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/saddle-core)
+   Compiling hipfire-dispatch v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-dispatch)
+warning: unused import: `project_prepared_rows`
+  --> crates/hipfire-dispatch/src/pipeline/mla/rows.rs:17:40
+   |
+17 | use super::project::{project_prepared, project_prepared_rows};
+   |                                        ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `super::RowsProjection`
+  --> crates/hipfire-dispatch/src/pipeline/mla/rows.rs:18:5
+   |
+18 | use super::RowsProjection;
+   |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: enum `JsonType` is never used
+    --> crates/saddle-core/src/grammar.rs:3061:14
+     |
+3061 |         enum JsonType {
+     |              ^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variants `Object` and `Array` are never constructed
+    --> crates/saddle-core/src/grammar.rs:3520:13
+     |
+3517 |         enum Frame {
+     |              ----- variants in this enum
+...
+3520 |             Object {
+     |             ^^^^^^
+...
+3526 |             Array {
+     |             ^^^^^
+     |
+     = note: `Frame` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: methods `prefix_k_bytes` and `prefix_v_bytes` are never used
+   --> crates/saddle-core/src/kv.rs:619:8
+    |
+615 | impl VmmKvLayout {
+    | ---------------- methods in this implementation
+...
+619 |     fn prefix_k_bytes(self, n_positions: usize) -> HipResult<usize> {
+    |        ^^^^^^^^^^^^^^
+...
+625 |     fn prefix_v_bytes(self, n_positions: usize) -> HipResult<usize> {
+    |        ^^^^^^^^^^^^^^
+
+warning: associated functions `q8_vmm_layout` and `fwht3_vmm_layout` are never used
+   --> crates/saddle-core/src/kv.rs:951:8
+    |
+630 | impl KvCache {
+    | ------------ associated functions in this implementation
+...
+951 |     fn q8_vmm_layout(
+    |        ^^^^^^^^^^^^^
+...
+966 |     fn fwht3_vmm_layout(
+    |        ^^^^^^^^^^^^^^^^
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> crates/hipfire-dispatch/src/families/moe_residency.rs:219:14
+    |
+219 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+    |              ^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+    |
+219 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+219 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+    |
+
+warning: `saddle-core` (lib) generated 4 warnings
+warning: unused variable: `is_mq4v2`
+   --> crates/hipfire-dispatch/src/families/fused_qkv.rs:170:9
+    |
+170 |     let is_mq4v2 = is_fused_mq4v2_key(key);
+    |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_is_mq4v2`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-dispatch/src/pipeline/slowlink_prefill.rs:3026:17
+     |
+3026 |             let mut put =
+     |                 ----^^^
+     |                 |
+     |                 help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `x_rot`
+   --> crates/hipfire-dispatch/src/pipeline/batched.rs:941:5
+    |
+941 |     x_rot: &GpuTensor,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_x_rot`
+
+warning: unused variable: `kv_dim`
+    --> crates/hipfire-dispatch/src/pipeline/batched_attention.rs:2904:9
+     |
+2904 |     let kv_dim = config.n_kv_heads * config.head_dim;
+     |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_kv_dim`
+
+warning: unused variable: `x_rot`
+   --> crates/hipfire-dispatch/src/pipeline/batched_deltanet.rs:194:5
+    |
+194 |     x_rot: &GpuTensor,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_x_rot`
+
+warning: unused variable: `y_beta`
+    --> crates/hipfire-dispatch/src/pipeline/layer_ops.rs:1018:48
+     |
+1018 | ...                   Some((f, [y_z, y_beta, y_alpha])) if j == f.z => y_z,
+     |                                      ^^^^^^ help: if this is intentional, prefix it with an underscore: `_y_beta`
+
+warning: unused variable: `y_alpha`
+    --> crates/hipfire-dispatch/src/pipeline/layer_ops.rs:1018:56
+     |
+1018 | ...                   Some((f, [y_z, y_beta, y_alpha])) if j == f.z => y_z,
+     |                                              ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_y_alpha`
+
+warning: unused variable: `y_z`
+    --> crates/hipfire-dispatch/src/pipeline/layer_ops.rs:1019:43
+     |
+1019 | ...                   Some((f, [y_z, y_beta, y_alpha])) if j == f.beta => y_beta,
+     |                                 ^^^ help: if this is intentional, prefix it with an underscore: `_y_z`
+
+warning: unused variable: `y_alpha`
+    --> crates/hipfire-dispatch/src/pipeline/layer_ops.rs:1019:56
+     |
+1019 | ...                   Some((f, [y_z, y_beta, y_alpha])) if j == f.beta => y_beta,
+     |                                              ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_y_alpha`
+
+warning: unused variable: `y_z`
+    --> crates/hipfire-dispatch/src/pipeline/layer_ops.rs:1020:43
+     |
+1020 | ...                   Some((f, [y_z, y_beta, y_alpha])) if j == f.alpha => y_alpha,
+     |                                 ^^^ help: if this is intentional, prefix it with an underscore: `_y_z`
+
+warning: unused variable: `y_beta`
+    --> crates/hipfire-dispatch/src/pipeline/layer_ops.rs:1020:48
+     |
+1020 | ...                   Some((f, [y_z, y_beta, y_alpha])) if j == f.alpha => y_alpha,
+     |                                      ^^^^^^ help: if this is intentional, prefix it with an underscore: `_y_beta`
+
+warning: unused variable: `ctx`
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:3777:5
+     |
+3777 |     ctx: &DispatchCtx,
+     |     ^^^ help: if this is intentional, prefix it with an underscore: `_ctx`
+
+warning: type `AfterClear` is more private than the item `execute_sealed_after_clear`
+    --> crates/hipfire-dispatch/src/pipeline/sealed_moe.rs:3304:1
+     |
+3304 | / pub(crate) fn execute_sealed_after_clear(
+3305 | |     gpu: &mut Gpu,
+3306 | |     call: &SealedMoeCall<'_>,
+3307 | |     clear: &super::layer_ops::ClearOp<'_>,
+...    |
+3312 | |     )>,
+3313 | | ) -> Result<moe_program::AfterClear, DispatchError> {
+     | |___________________________________________________^ function `execute_sealed_after_clear` is reachable at visibility `pub(crate)`
+     |
+note: but type `AfterClear` is only usable at visibility `pub(in crate::pipeline)`
+    --> crates/hipfire-dispatch/src/pipeline/moe_program.rs:3962:1
+     |
+3962 | pub(super) struct AfterClear {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = note: `#[warn(private_interfaces)]` on by default
+
+warning: function `is_contiguous_prefill_prefix` is never used
+   --> crates/hipfire-dispatch/src/families/attention.rs:101:4
+    |
+101 | fn is_contiguous_prefill_prefix(pos: usize, batch_size: usize, max_ctx_len: usize) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `native_asym4_wmma_eligible` is never used
+   --> crates/hipfire-dispatch/src/families/attention.rs:252:4
+    |
+252 | fn native_asym4_wmma_eligible(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `DISPATCHED_KV_WRITE_KEYS` is never used
+    --> crates/hipfire-dispatch/src/families/attention.rs:2613:18
+     |
+2613 | pub(crate) const DISPATCHED_KV_WRITE_KEYS: &[KernelKey] = &[
+     |                  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `DISPATCHED_ATTEND_KEYS` is never used
+    --> crates/hipfire-dispatch/src/families/attention.rs:2637:18
+     |
+2637 | pub(crate) const DISPATCHED_ATTEND_KEYS: &[KernelKey] = &[
+     |                  ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `DISPATCHED_FULL_ATTENTION_KEYS` is never used
+    --> crates/hipfire-dispatch/src/families/attention.rs:2672:7
+     |
+2672 | const DISPATCHED_FULL_ATTENTION_KEYS: &[KernelKey] = &[
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `mixed_expert_dtype_tag` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2263:15
+     |
+2263 | pub(crate) fn mixed_expert_dtype_tag(gate: DType, down: DType) -> Option<u8> {
+     |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `prefill_path1_gate_up_kind_tag_aware` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2371:15
+     |
+2371 | pub(crate) fn prefill_path1_gate_up_kind_tag_aware(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `prefill_path1_down_kind_tag_aware` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2388:15
+     |
+2388 | pub(crate) fn prefill_path1_down_kind_tag_aware(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `ninepath_d4_family` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2401:15
+     |
+2401 | pub(crate) fn ninepath_d4_family(gate: DType, down: DType) -> Option<&'static str> {
+     |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `decode_expanded_down_kind` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2413:15
+     |
+2413 | pub(crate) fn decode_expanded_down_kind(down: DType) -> Option<&'static str> {
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `prefill_path1_gate_up_kind` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2431:15
+     |
+2431 | pub(crate) fn prefill_path1_gate_up_kind(gate_up: DType) -> Option<&'static str> {
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `prefill_path1_down_kind` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2444:15
+     |
+2444 | pub(crate) fn prefill_path1_down_kind(down: DType) -> Option<&'static str> {
+     |               ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `grouped_gemm_kind` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2458:15
+     |
+2458 | pub(crate) fn grouped_gemm_kind(dtype: DType) -> Option<&'static str> {
+     |               ^^^^^^^^^^^^^^^^^
+
+warning: function `grouped_gemm_down_kind` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2474:15
+     |
+2474 | pub(crate) fn grouped_gemm_down_kind(dtype: DType) -> Option<&'static str> {
+     |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `shared_dense_down_kind` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2508:15
+     |
+2508 | pub(crate) fn shared_dense_down_kind(dtype: DType) -> Option<&'static str> {
+     |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `build_contiguous_permutation` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2705:4
+     |
+2705 | fn build_contiguous_permutation(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `dtype_name` is never used
+    --> crates/hipfire-dispatch/src/pipeline/mod.rs:2724:4
+     |
+2724 | fn dtype_name(d: DType) -> &'static str {
+     |    ^^^^^^^^^^
+
+warning: function `validate_split_prefill` is never used
+    --> crates/hipfire-dispatch/src/pipeline/moe_program.rs:4799:15
+     |
+4799 | pub(super) fn validate_split_prefill(
+     |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `monolithic` is never used
+    --> crates/hipfire-dispatch/src/pipeline/slowlink_prefill.rs:2897:8
+     |
+2897 |     fn monolithic(
+     |        ^^^^^^^^^^
+
+warning: function `canonical_combine_exact_body` is never used
+    --> crates/hipfire-dispatch/src/pipeline/slowlink_prefill.rs:3772:8
+     |
+3772 |     fn canonical_combine_exact_body(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `within_expert_panel_canary_body` is never used
+    --> crates/hipfire-dispatch/src/pipeline/slowlink_prefill.rs:3816:8
+     |
+3816 |     fn within_expert_panel_canary_body(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `decode_tail_cohort_body` is never used
+    --> crates/hipfire-dispatch/src/pipeline/slowlink_prefill.rs:4247:8
+     |
+4247 |     fn decode_tail_cohort_body(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `zero_row_panel_body` is never used
+    --> crates/hipfire-dispatch/src/pipeline/slowlink_prefill.rs:4482:8
+     |
+4482 |     fn zero_row_panel_body(
+     |        ^^^^^^^^^^^^^^^^^^^
+
+warning: call to `.clone()` on a reference in this situation does nothing
+   --> crates/hipfire-dispatch/src/retained_bodies.rs:474:33
+    |
+474 |         gpu.replay.poison(reason.clone());
+    |                                 ^^^^^^^^ help: remove this redundant call
+    |
+    = note: the type `str` does not implement `Clone`, so calling `clone` on `&str` copies the reference, which does not do anything and can be removed
+    = note: `#[warn(noop_method_call)]` on by default
+
+   Compiling hipfire-runtime v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-runtime)
+warning: unused import: `std::fmt`
+ --> crates/hipfire-runtime/src/kv_backend.rs:7:5
+  |
+7 | use std::fmt;
+  |     ^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `DEFAULT_KV_CHUNK_TOKENS`, `DEFAULT_VMM_PHYSICAL_CHUNK_BYTES`, and `KvChunkPlan`
+  --> crates/hipfire-runtime/src/llama.rs:11:16
+   |
+11 |     KvBackend, KvChunkPlan, DEFAULT_KV_CHUNK_TOKENS, DEFAULT_VMM_PHYSICAL_CHUNK_BYTES,
+   |                ^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `ExpertResidency` and `WeightResidency`
+  --> crates/hipfire-runtime/src/model_load.rs:12:22
+   |
+12 | use crate::offload::{ExpertResidency, LayerResidency, Placement, WeightResidency};
+   |                      ^^^^^^^^^^^^^^^                             ^^^^^^^^^^^^^^^
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> crates/hipfire-runtime/src/mesh_family.rs:456:14
+    |
+456 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |id| id.checked_add(1))
+    |              ^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+    |
+456 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |id| id.checked_add(1))
+456 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |id| id.checked_add(1))
+    |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+    --> crates/hipfire-runtime/src/multi_gpu/executor.rs:2365:14
+     |
+2365 |             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+     |              ^^^^^^^^^^^^
+     |
+help: replace the use of the deprecated method
+     |
+2365 -             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+2365 +             .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+     |
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> crates/hipfire-runtime/src/multi_gpu/transport.rs:207:10
+    |
+207 |         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+    |          ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+207 -         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+207 +         .try_update(Ordering::Relaxed, Ordering::Relaxed, |v| {
+    |
+
+warning: unused import: `ModelSource`
+  --> crates/hipfire-runtime/src/hfq.rs:13:5
+   |
+13 |     ModelSource, SourceError, SourceFileIdentity, SourceFormat, SourceIdentity,
+   |     ^^^^^^^^^^^
+
+warning: unused import: `std::str::FromStr`
+ --> crates/hipfire-runtime/src/kv_backend.rs:8:5
+  |
+8 | use std::str::FromStr;
+  |     ^^^^^^^^^^^^^^^^^
+
+warning: `hipfire-dispatch` (lib) generated 40 warnings (run `cargo fix --lib -p hipfire-dispatch` to apply 16 suggestions)
+warning: variable does not need to be mutable
+    --> crates/hipfire-runtime/src/dspark_core.rs:2023:14
+     |
+2023 |         let (mut drafts, draft_confidence): (Vec<u32>, Vec<f32>) = if block == 0 {
+     |              ----^^^^^^
+     |              |
+     |              help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `index_start`
+    --> crates/hipfire-runtime/src/hfq.rs:1179:13
+     |
+1179 |         let index_start = metadata_offset;
+     |             ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_index_start`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `name`
+    --> crates/hipfire-runtime/src/hfq.rs:2219:27
+     |
+2219 |     fn tensor_data(&self, name: &str) -> Option<(&crate::model_source::TensorInfo, &[u8])> {
+     |                           ^^^^ help: if this is intentional, prefix it with an underscore: `_name`
+
+warning: unused variable: `name`
+    --> crates/hipfire-runtime/src/hfq.rs:2228:27
+     |
+2228 |     fn tensor_info(&self, name: &str) -> Option<&crate::model_source::TensorInfo> {
+     |                           ^^^^ help: if this is intentional, prefix it with an underscore: `_name`
+
+warning: unused variable: `i`
+    --> crates/hipfire-runtime/src/llama.rs:1763:13
+     |
+1763 |         for i in 0..batch {
+     |             ^
+     |
+help: you might have meant to pattern match on the similarly named constant `K`
+     |
+1763 -         for i in 0..batch {
+1763 +         for dflash_online::K in 0..batch {
+     |
+help: if this is intentional, prefix it with an underscore
+     |
+1763 |         for _i in 0..batch {
+     |             +
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-runtime/src/llama.rs:5395:9
+     |
+5395 |     let mut x = gpu.alloc_tensor(&[dim], DType::F32)?;
+     |         ----^
+     |         |
+     |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-runtime/src/llama.rs:5599:9
+     |
+5599 |     let mut x = gpu.alloc_tensor(&[dim], DType::F32)?;
+     |         ----^
+     |         |
+     |         help: remove this `mut`
+
+warning: value assigned to `used` is never read
+   --> crates/hipfire-runtime/src/scheduler.rs:392:25
+    |
+392 |                         used += take;
+    |                         ^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `avail`
+   --> crates/hipfire-runtime/src/serve_fairness.rs:464:17
+    |
+464 |             let avail = match remaining_rows.checked_sub(used) {
+    |                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_avail`
+
+warning: value assigned to `starved_oldest` is never read
+   --> crates/hipfire-runtime/src/serve_fairness.rs:644:34
+    |
+644 |         let mut starved_oldest = false;
+    |                                  ^^^^^ this value is reassigned later and never used
+...
+680 |         starved_oldest = best_starved.is_some();
+    |         --------------------------------------- `starved_oldest` is overwritten here before the previous value is read
+
+warning: variable does not need to be mutable
+   --> crates/hipfire-runtime/src/swap/snapshot.rs:217:13
+    |
+217 |         let mut u64_at = |o: &mut usize| {
+    |             ----^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/hipfire-runtime/src/swap/snapshot.rs:225:13
+    |
+225 |         let mut u32_at = |o: &mut usize| {
+    |             ----^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/hipfire-runtime/src/eos_filter.rs:426:13
+    |
+426 |         let mut end = utf8_safe_end(slice) + lo;
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-runtime/src/tokenizer.rs:1987:13
+     |
+1987 |         let mut syms: Vec<u32> = chunk_bytes
+     |             ----^^^^
+     |             |
+     |             help: remove this `mut`
+
+warning: method `token_span` is never used
+   --> crates/hipfire-runtime/src/prefix_index.rs:140:8
+    |
+112 | impl Node {
+    | --------- method in this implementation
+...
+140 |     fn token_span(&self) -> u64 {
+    |        ^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `exhausted_query` is never read
+   --> crates/hipfire-runtime/src/prefix_index.rs:400:5
+    |
+393 | struct WalkResult {
+    |        ---------- field in this struct
+...
+400 |     exhausted_query: bool,
+    |     ^^^^^^^^^^^^^^^
+
+warning: field `decode_lanes` is never read
+   --> crates/hipfire-runtime/src/serve_fairness.rs:217:5
+    |
+215 | pub struct FairQueue {
+    |            --------- field in this struct
+216 |     max_batch_tokens: u64,
+217 |     decode_lanes: u64,
+    |     ^^^^^^^^^^^^
+    |
+    = note: `FairQueue` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: type alias `FnWidthPriceRow` is never used
+    --> crates/hipfire-runtime/src/spec_economics.rs:4003:6
+     |
+4003 | type FnWidthPriceRow = (
+     |      ^^^^^^^^^^^^^^^
+
+warning: type alias `FnWidthRouteField` is never used
+    --> crates/hipfire-runtime/src/spec_economics.rs:4017:6
+     |
+4017 | type FnWidthRouteField = (&'static str, &'static str, &'static str, &'static str);
+     |      ^^^^^^^^^^^^^^^^^
+
+warning: function `measured_oracle_load_identity` is never used
+    --> crates/hipfire-runtime/src/spec_economics.rs:4247:4
+     |
+4247 | fn measured_oracle_load_identity<'a>(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `measured_index_price` is never used
+    --> crates/hipfire-runtime/src/spec_economics.rs:4770:4
+     |
+4770 | fn measured_index_price(
+     |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: method `take` is never used
+   --> crates/hipfire-runtime/src/weight_store.rs:817:8
+    |
+623 | impl WeightStore {
+    | ---------------- method in this implementation
+...
+817 |     fn take(&mut self, name: &str, layer: Option<usize>, device: usize) -> Option<WeightHandle> {
+    |        ^^^^
+
+warning: method `append_assistant_turn_tokens` is never used
+   --> crates/hipfire-runtime/src/prompt_frame.rs:407:8
+    |
+351 | impl<'a> ChatScaffold<'a> {
+    | ------------------------- method in this implementation
+...
+407 |     fn append_assistant_turn_tokens(&self, out: &mut Vec<u32>, body: &[u32]) {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `bf16_bits_to_f32` is never used
+  --> crates/hipfire-runtime/src/calibration.rs:24:4
+   |
+24 | fn bf16_bits_to_f32(bits: u16) -> f32 {
+   |    ^^^^^^^^^^^^^^^^
+
+   Compiling hipfire-reap v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-reap)
+   Compiling hipfire-arch-qwen35-vl v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-qwen35-vl)
+   Compiling hipfire-arch-qwen2 v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-qwen2)
+   Compiling hipfire-arch-lfm2-vl v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-lfm2-vl)
+   Compiling hipfire-ds4-parent v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-ds4-parent)
+   Compiling hipfire-arch-lfm3 v0.1.0 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-lfm3)
+warning: structure field `conv_L_cache` should have a snake case name
+   --> crates/hipfire-arch-lfm3/src/config.rs:111:5
+    |
+111 |     conv_L_cache: usize,
+    |     ^^^^^^^^^^^^ help: convert the identifier to snake case: `conv_l_cache`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+   Compiling hipfire-arch-dots-ocr v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-dots-ocr)
+warning: unused macro definition: `probe`
+    --> crates/hipfire-arch-dots-ocr/src/dots_ocr.rs:1472:18
+     |
+1472 |     macro_rules! probe {
+     |                  ^^^^^
+     |
+     = note: `#[warn(unused_macros)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `stage_l2` is never used
+   --> crates/hipfire-ds4-parent/src/model.rs:594:4
+    |
+594 | fn stage_l2(gpu: &Gpu, t: &GpuTensor, nelems: usize) -> Result<f32, String> {
+    |    ^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `hidden_f32` is never read
+  --> crates/hipfire-ds4-parent/src/moe.rs:83:16
+   |
+73 | pub struct ParentMoeScratch {
+   |            ---------------- field in this struct
+...
+83 |     pub(crate) hidden_f32: GpuTensor,
+   |                ^^^^^^^^^^
+
+   Compiling hipfire-arch-deepseek4 v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-deepseek4)
+warning: unused import: `json`
+  --> crates/hipfire-arch-deepseek4/src/dsml.rs:35:18
+   |
+35 | use serde_json::{json, Value};
+   |                  ^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `hipfire_dispatch::context::DispatchCtx`
+  --> crates/hipfire-arch-deepseek4/src/ep.rs:15:5
+   |
+15 | use hipfire_dispatch::context::DispatchCtx;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `SuperOpKind` and `self`
+  --> crates/hipfire-arch-deepseek4/src/ep.rs:16:43
+   |
+16 | use hipfire_dispatch::pipeline::superop::{self, SuperOpKind};
+   |                                           ^^^^  ^^^^^^^^^^^
+
+warning: unused import: `hipfire_runtime::multi_gpu::Gpus`
+  --> crates/hipfire-arch-deepseek4/src/ep.rs:17:5
+   |
+17 | use hipfire_runtime::multi_gpu::Gpus;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `Gpu`
+  --> crates/hipfire-arch-deepseek4/src/ep.rs:18:20
+   |
+18 | use rdna_compute::{Gpu, GpuTensor};
+   |                    ^^^
+
+warning: `hipfire-arch-lfm3` (lib) generated 1 warning
+   Compiling hipfire-arch-qwen35-embed v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-qwen35-embed)
+warning: `hipfire-arch-dots-ocr` (lib) generated 1 warning
+   Compiling hipfire-arch-qwen4 v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-qwen4)
+   Compiling hipfire-arch-lfm3-omni v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-lfm3-omni)
+warning: unused import: `hip_bridge::HipResult`
+  --> crates/hipfire-arch-lfm3-omni/src/codec.rs:42:5
+   |
+42 | use hip_bridge::HipResult;
+   |     ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `inter`
+   --> crates/hipfire-arch-lfm3-omni/src/codec.rs:299:9
+    |
+299 |     let inter = cfg.intermediate_size;
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_inter`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `token_id`
+    --> crates/hipfire-arch-deepseek4/src/forward.rs:3840:5
+     |
+3840 |     token_id: u32,
+     |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_token_id`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `dflash_sampled_accept_rows`
+  --> crates/hipfire-arch-qwen35/src/dflash_slot.rs:51:5
+   |
+51 |     dflash_sampled_accept_rows, DeltaNetSnapshot, DflashSampleCfg, DflashSampledDraft, GdnTape,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `EmbeddingFormat`
+  --> crates/hipfire-arch-qwen35/src/forward_slots/vmm.rs:46:30
+   |
+46 | use hipfire_runtime::llama::{EmbeddingFormat, KvCache, KvCacheExt, KvDims, KvLayers, KvTarget};
+   |                              ^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_dispatch::families::gemm::residual_gemm_key_for`
+   --> crates/hipfire-arch-qwen35/src/forward_slots.rs:109:5
+    |
+109 | use hipfire_dispatch::families::gemm::residual_gemm_key_for;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `TensorClass`
+  --> crates/hipfire-arch-qwen35/src/gguf_source.rs:32:70
+   |
+32 |     ExpectedTensor, GgufTransform, Qwen35GgufHparams, Qwen35GgufMap, TensorClass, TensorGroup,
+   |                                                                      ^^^^^^^^^^^
+
+warning: unused import: `super::weights::StateQuant`
+  --> crates/hipfire-arch-qwen35/src/qwen35/forward.rs:21:5
+   |
+21 | use super::weights::StateQuant;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unnecessary parentheses around type
+    --> crates/hipfire-arch-qwen35/src/qwen35/load.rs:2573:18
+     |
+2573 |     source: &mut (impl WeightSource<Layer = LayerWeights>),
+     |                  ^                                       ^
+     |
+     = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+     |
+2573 -     source: &mut (impl WeightSource<Layer = LayerWeights>),
+2573 +     source: &mut impl WeightSource<Layer = LayerWeights>,
+     |
+
+warning: unnecessary parentheses around type
+    --> crates/hipfire-arch-qwen35/src/qwen35/load.rs:2590:18
+     |
+2590 |     source: &mut (impl WeightSource<Layer = LayerWeights>),
+     |                  ^                                       ^
+     |
+help: remove these parentheses
+     |
+2590 -     source: &mut (impl WeightSource<Layer = LayerWeights>),
+2590 +     source: &mut impl WeightSource<Layer = LayerWeights>,
+     |
+
+warning: unnecessary parentheses around type
+    --> crates/hipfire-arch-qwen35/src/qwen35/load.rs:2599:18
+     |
+2599 |     source: &mut (impl WeightSource<Layer = LayerWeights>),
+     |                  ^                                       ^
+     |
+help: remove these parentheses
+     |
+2599 -     source: &mut (impl WeightSource<Layer = LayerWeights>),
+2599 +     source: &mut impl WeightSource<Layer = LayerWeights>,
+     |
+
+warning: unused macro definition: `givens_cos_view`
+    --> crates/hipfire-arch-qwen35/src/qwen35/prefill.rs:8284:18
+     |
+8284 |     macro_rules! givens_cos_view {
+     |                  ^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(unused_macros)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused macro definition: `givens_sin_view`
+    --> crates/hipfire-arch-qwen35/src/qwen35/prefill.rs:8290:18
+     |
+8290 |     macro_rules! givens_sin_view {
+     |                  ^^^^^^^^^^^^^^^
+
+warning: unused import: `BatchedAttentionTap`
+  --> crates/hipfire-arch-qwen35/src/qwen35/program.rs:26:25
+   |
+26 |     AttentionLayerView, BatchedAttentionTap, FlashScratch, KvView,
+   |                         ^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `capture_slot`
+  --> crates/hipfire-arch-qwen35/src/serve_engine.rs:30:5
+   |
+30 |     capture_slot, capture_slot_mapped, restore_slot, restore_slot_mapped, SnapshotStamp,
+   |     ^^^^^^^^^^^^
+
+warning: unused import: `CheckpointPool`
+  --> crates/hipfire-arch-qwen35/src/serve_engine.rs:43:57
+   |
+43 |     should_drain_checkpoints_for_vmm_map, CheckpointId, CheckpointPool,
+   |                                                         ^^^^^^^^^^^^^^
+
+warning: unused import: `forward_batch_slots_graphed_opts`
+  --> crates/hipfire-arch-qwen35/src/serve_engine.rs:46:28
+   |
+46 | use crate::forward_slots::{forward_batch_slots_graphed_opts, SlotDecodeGraph, SlotDescStaging};
+   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `PrefixIndex`
+  --> crates/hipfire-arch-qwen35/src/serve_engine.rs:54:56
+   |
+54 | use hipfire_runtime::prefix_index::{Handle, PinTicket, PrefixIndex};
+   |                                                        ^^^^^^^^^^^
+
+warning: unused imports: `CacheDomain` and `PrefixLookup`
+  --> crates/hipfire-arch-qwen35/src/serve_engine.rs:59:5
+   |
+59 |     CacheDomain, DrafterDecision, PrefixLookup, PrefixLookupResult,
+   |     ^^^^^^^^^^^                   ^^^^^^^^^^^^
+
+warning: unused import: `Grant`
+  --> crates/hipfire-arch-qwen35/src/serve_engine.rs:61:50
+   |
+61 | use hipfire_runtime::serve_fairness::{FairQueue, Grant, Selection};
+   |                                                  ^^^^^
+
+warning: unused imports: `SpecRequestConfig` and `request_rng_state`
+    --> crates/hipfire-arch-qwen35/src/serve_engine.rs:2211:41
+     |
+2211 |             use hipfire_runtime::spec::{request_rng_state, SpecRequestConfig};
+     |                                         ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_dispatch::families::kv_tier::KTier`
+  --> crates/hipfire-arch-qwen35/src/speculative.rs:32:5
+   |
+32 | use hipfire_dispatch::families::kv_tier::KTier;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `default_applies` and `requested_for`
+  --> crates/hipfire-arch-qwen4/src/ep_vocab_shard.rs:58:35
+   |
+58 | use crate::weights::trunk_shard::{default_applies, parse_switch, requested_for, ShardSwitch};
+   |                                   ^^^^^^^^^^^^^^^                ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `LaneRoute`
+  --> crates/hipfire-arch-qwen4/src/lane_rank.rs:51:44
+   |
+51 | use crate::lane_exec::{pick_at, LaneDraft, LaneRoute};
+   |                                            ^^^^^^^^^
+
+warning: unused import: `PendingWindow`
+  --> crates/hipfire-arch-qwen4/src/lane_rank.rs:65:35
+   |
+65 | use crate::mtp_lanes::{lane_call, PendingWindow};
+   |                                   ^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_runtime::batch_exact::RequestClass`
+  --> crates/hipfire-arch-qwen4/src/lane_rank.rs:67:5
+   |
+67 | use hipfire_runtime::batch_exact::RequestClass;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_dispatch::pipeline::DraftHeadRequestState`
+  --> crates/hipfire-arch-qwen4/src/mesh_rank_copy.rs:70:5
+   |
+70 | use hipfire_dispatch::pipeline::DraftHeadRequestState;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `fn_phase1_ar_price` and `fn_phase1_window_price`
+  --> crates/hipfire-arch-qwen4/src/mtp_spec.rs:51:64
+   |
+51 |     fn_measured_reference_supported, fn_measured_window_price, fn_phase1_ar_price,
+   |                                                                ^^^^^^^^^^^^^^^^^^
+52 |     fn_phase1_window_price, native_margin_bin, CalibrationCounts, ContextBucket, DerivedAction,
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> crates/hipfire-arch-qwen4/src/bundle/pp.rs:360:10
+    |
+360 |         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |id| id.checked_add(1))
+    |          ^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+    |
+360 -         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |id| id.checked_add(1))
+360 +         .try_update(Ordering::Relaxed, Ordering::Relaxed, |id| id.checked_add(1))
+    |
+
+warning: `hipfire-arch-lfm3-omni` (lib) generated 2 warnings (run `cargo fix --lib -p hipfire-arch-lfm3-omni` to apply 2 suggestions)
+   Compiling hipfire-arch-lfm2moe v0.1.0 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-lfm2moe)
+warning: unused import: `hipfire_runtime::llama::KvCacheExt`
+  --> crates/hipfire-arch-lfm2moe/src/lfm2moe.rs:26:5
+   |
+26 | use hipfire_runtime::llama::KvCacheExt;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `bf16_bytes_to_f16`
+  --> crates/hipfire-arch-lfm2moe/src/lfm2moe.rs:30:43
+   |
+30 | use hipfire_runtime::safetensors_source::{bf16_bytes_to_f16, source_bytes_to_f32_vec};
+   |                                           ^^^^^^^^^^^^^^^^^
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-arch-qwen35/src/carrier.rs:1016:13
+     |
+1016 |         let mut ad = match preset {
+     |             ----^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> crates/hipfire-arch-qwen4/src/expert_tier_owners.rs:100:10
+    |
+100 |         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |last| {
+    |          ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+100 -         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |last| {
+100 +         .try_update(Ordering::Relaxed, Ordering::Relaxed, |last| {
+    |
+
+warning: structure field `conv_L_cache` should have a snake case name
+  --> crates/hipfire-arch-lfm2moe/src/config.rs:86:5
+   |
+86 |     conv_L_cache: usize,
+   |     ^^^^^^^^^^^^ help: convert the identifier to snake case: `conv_l_cache`
+   |
+   = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: unused variable: `temp`
+    --> crates/hipfire-arch-qwen35/src/dflash_spec.rs:3173:9
+     |
+3173 |         temp: f32,
+     |         ^^^^ help: if this is intentional, prefix it with an underscore: `_temp`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `lk_ran` is never read
+    --> crates/hipfire-arch-qwen35/src/dflash_spec.rs:3236:47
+     |
+3236 |         let mut lk_ran: Option<lookup::Ran> = None;
+     |                                               ^^^^ this value is reassigned later and never used
+...
+3362 |             lk_ran = ran;
+     |             ------------ `lk_ran` is overwritten here before the previous value is read
+     |
+     = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `p`
+   --> crates/hipfire-arch-qwen35/src/forward_slots/vmm/exact.rs:750:9
+    |
+750 |     let p = &st.pbs;
+    |         ^ help: if this is intentional, prefix it with an underscore: `_p`
+
+warning: value assigned to `fa_prerotated` is never read
+    --> crates/hipfire-arch-qwen35/src/forward_slots/vmm/exact.rs:1296:41
+     |
+1296 |                 let mut fa_prerotated = false;
+     |                                         ^^^^^ this value is reassigned later and never used
+...
+1332 |                     fa_prerotated = bind.fa_output_prerotated;
+     |                     ----------------------------------------- `fa_prerotated` is overwritten here before the previous value is read
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-arch-qwen35/src/forward_slots.rs:5939:5
+     |
+5939 |     mut spec_capture: Option<&mut SpecVerifyCapture>,
+     |     ----^^^^^^^^^^^^
+     |     |
+     |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/hipfire-arch-qwen35/src/qwen35/ep_batch.rs:510:17
+    |
+510 |             let mut check_weight = |wt: &WeightTensor, name: &str| -> HipResult<()> {
+    |                 ----^^^^^^^^^^^^
+    |                 |
+    |                 help: remove this `mut`
+
+warning: unused variable: `fused_la4_lloyd_mq4`
+    --> crates/hipfire-arch-qwen35/src/qwen35/ep_batch.rs:3397:25
+     |
+3397 |                     let fused_la4_lloyd_mq4 = la4_same_dtype && dt == DType::MQ4G256Lloyd;
+     |                         ^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fused_la4_lloyd_mq4`
+
+warning: unused variable: `fused_gu_lloyd_mq4`
+    --> crates/hipfire-arch-qwen35/src/qwen35/ep_batch.rs:3596:25
+     |
+3596 |                     let fused_gu_lloyd_mq4 = same_dtype && dt_g == DType::MQ4G256Lloyd;
+     |                         ^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fused_gu_lloyd_mq4`
+
+warning: unused variable: `fused_fa3_lloyd_mq4`
+    --> crates/hipfire-arch-qwen35/src/qwen35/ep_batch.rs:3683:25
+     |
+3683 |                     let fused_fa3_lloyd_mq4 = fa3_same_dtype && dt == DType::MQ4G256Lloyd;
+     |                         ^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fused_fa3_lloyd_mq4`
+
+warning: unused variable: `fused_gu_lloyd_mq4`
+    --> crates/hipfire-arch-qwen35/src/qwen35/ep_batch.rs:4005:25
+     |
+4005 |                     let fused_gu_lloyd_mq4 = same_dtype && dt_g == DType::MQ4G256Lloyd;
+     |                         ^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fused_gu_lloyd_mq4`
+
+warning: unused variable: `fused_la4_lloyd_mq4`
+    --> crates/hipfire-arch-qwen35/src/qwen35/ep_batch.rs:4093:25
+     |
+4093 |                     let fused_la4_lloyd_mq4 = la4_same_dtype && dt == DType::MQ4G256Lloyd;
+     |                         ^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fused_la4_lloyd_mq4`
+
+warning: unused variable: `fused_fa3_lloyd_mq4`
+    --> crates/hipfire-arch-qwen35/src/qwen35/ep_batch.rs:4311:25
+     |
+4311 |                     let fused_fa3_lloyd_mq4 = fa3_same_dtype && dt == DType::MQ4G256Lloyd;
+     |                         ^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_fused_fa3_lloyd_mq4`
+
+warning: value assigned to `process_res` is never read
+    --> crates/hipfire-arch-qwen35/src/qwen35/forward.rs:4824:25
+     |
+4824 |                         process_res = Err(e);
+     |                         ^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: value assigned to `process_res` is never read
+    --> crates/hipfire-arch-qwen35/src/qwen35/forward.rs:4450:21
+     |
+4450 |                     process_res = Err(e);
+     |                     ^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: unused variable: `s`
+    --> crates/hipfire-arch-qwen35/src/qwen35/forward.rs:5227:14
+     |
+5227 |         let (s, config, layer_idx) = (self.s, self.config, self.layer_idx);
+     |              ^ help: if this is intentional, prefix it with an underscore: `_s`
+
+warning: unused variable: `config`
+    --> crates/hipfire-arch-qwen35/src/qwen35/forward.rs:5227:17
+     |
+5227 |         let (s, config, layer_idx) = (self.s, self.config, self.layer_idx);
+     |                 ^^^^^^ help: if this is intentional, prefix it with an underscore: `_config`
+
+warning: unused variable: `layer_idx`
+    --> crates/hipfire-arch-qwen35/src/qwen35/forward.rs:5227:25
+     |
+5227 |         let (s, config, layer_idx) = (self.s, self.config, self.layer_idx);
+     |                         ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_layer_idx`
+
+warning: unreachable pattern
+    --> crates/hipfire-arch-qwen35/src/qwen35/load.rs:4816:17
+     |
+4816 |                 _ => return Err(HipError::new(0, "dense TP does not admit MoE layers")),
+     |                 ^ no value can reach this
+     |
+note: multiple earlier patterns match some of the same values
+    --> crates/hipfire-arch-qwen35/src/qwen35/load.rs:4816:17
+     |
+4452 |                 crate::qwen35::config::LayerType::FullAttention => {
+     |                 ----------------------------------------------- matches some of the same values
+...
+4611 |                 crate::qwen35::config::LayerType::LinearAttention => {
+     |                 ------------------------------------------------- matches some of the same values
+...
+4816 |                 _ => return Err(HipError::new(0, "dense TP does not admit MoE layers")),
+     |                 ^ collectively making this unreachable
+     = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `info`
+    --> crates/hipfire-arch-qwen35/src/qwen35/load.rs:4434:22
+     |
+4434 |                 let (info, data) = qwen35_tensor_data_cow(hfq, "embed_tokens.weight")
+     |                      ^^^^ help: if this is intentional, prefix it with an underscore: `_info`
+
+warning: unused variable: `mi`
+    --> crates/hipfire-arch-qwen35/src/qwen35/prefill.rs:4797:9
+     |
+4797 |     let mi = config.moe_intermediate_size;
+     |         ^^ help: if this is intentional, prefix it with an underscore: `_mi`
+
+warning: unused variable: `hidden_dim`
+    --> crates/hipfire-arch-qwen35/src/qwen35/prefill.rs:7135:9
+     |
+7135 |     let hidden_dim = config.hidden_dim;
+     |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_hidden_dim`
+
+warning: unused variable: `hidden_dim`
+    --> crates/hipfire-arch-qwen35/src/qwen35/prefill.rs:8264:9
+     |
+8264 |     let hidden_dim = config.hidden_dim;
+     |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_hidden_dim`
+
+warning: unused variable: `weight_bytes`
+    --> crates/hipfire-arch-qwen35/src/serve_engine.rs:1347:13
+     |
+1347 |         let weight_bytes = std::fs::metadata(&cfg.model_path)
+     |             ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_weight_bytes`
+
+   Compiling hipfire-arch-minimax v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-minimax)
+warning: unused import: `hipfire_runtime::llama::KvCacheExt`
+  --> crates/hipfire-arch-minimax/src/minimax.rs:20:5
+   |
+20 | use hipfire_runtime::llama::KvCacheExt;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable `row_offset` is assigned to, but never used
+    --> crates/hipfire-arch-qwen35/src/serve_engine.rs:6598:21
+     |
+6598 |                 let mut row_offset = 0usize;
+     |                     ^^^^^^^^^^^^^^
+     |
+     = note: consider using `_row_offset` instead
+
+warning: value assigned to `row_offset` is never read
+    --> crates/hipfire-arch-qwen35/src/serve_engine.rs:6604:21
+     |
+6604 |                     row_offset += m;
+     |                     ^^^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-arch-qwen35/src/speculative.rs:9088:9
+     |
+9088 |     let mut t_phase = t_spec_start;
+     |         ----^^^^^^^
+     |         |
+     |         help: remove this `mut`
+
+warning: value assigned to `accept_len` is never read
+     --> crates/hipfire-arch-qwen35/src/speculative.rs:10021:26
+      |
+10021 |     let mut accept_len = 0usize;
+      |                          ^^^^^^ this value is reassigned later and never used
+...
+10237 |         accept_len = acc.accepted;
+      |         ------------------------- `accept_len` is overwritten here before the previous value is read
+
+warning: variable does not need to be mutable
+     --> crates/hipfire-arch-qwen35/src/speculative.rs:10584:5
+      |
+10584 |     mut target: DenseTpTargetView<'_>,
+      |     ----^^^^^^
+      |     |
+      |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+     --> crates/hipfire-arch-qwen35/src/speculative.rs:10785:5
+      |
+10785 |     mut target: DenseTpTargetView<'_>,
+      |     ----^^^^^^
+      |     |
+      |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+     --> crates/hipfire-arch-qwen35/src/speculative.rs:10962:5
+      |
+10962 |     mut target: DenseTpTargetView<'_>,
+      |     ----^^^^^^
+      |     |
+      |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/hipfire-arch-qwen35/src/spec_emit.rs:414:13
+    |
+414 |         let mut events = self.push_and_filter(token);
+    |             ----^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: type `LaneState` is more private than the item `Qwen35DecodeBatchEpState::lane_state`
+    --> crates/hipfire-arch-qwen35/src/qwen35/ep_batch.rs:1496:5
+     |
+1496 |     pub fn lane_state(&self, lane: usize) -> Option<LaneState> {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `Qwen35DecodeBatchEpState::lane_state` is reachable at visibility `pub`
+     |
+note: but type `LaneState` is only usable at visibility `pub(crate)`
+    --> crates/hipfire-arch-qwen35/src/qwen35/ep_batch.rs:972:1
+     |
+ 972 | pub(crate) enum LaneState {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^
+     = note: `#[warn(private_interfaces)]` on by default
+
+warning: constant `DFLASH_VERIFY_PM4_EXTRACT_LAYERS` is never used
+  --> crates/hipfire-arch-qwen35/src/dflash_spec.rs:43:7
+   |
+43 | const DFLASH_VERIFY_PM4_EXTRACT_LAYERS: [usize; 5] = [5, 19, 33, 47, 61];
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `free_gpu` is never used
+   --> crates/hipfire-arch-qwen35/src/dflash_spec.rs:157:8
+    |
+156 | impl DflashOwners {
+    | ----------------- method in this implementation
+157 |     fn free_gpu(self, gpu: &mut Gpu) {
+    |        ^^^^^^^^
+
+warning: field `repeat_capacity` is never read
+   --> crates/hipfire-arch-qwen35/src/qwen35/ep_batch.rs:991:5
+    |
+980 | pub struct Qwen35DecodeBatchEpState {
+    |            ------------------------ field in this struct
+...
+991 |     repeat_capacity: usize,
+    |     ^^^^^^^^^^^^^^^
+
+warning: methods `commit_or_poison`, `checked_advance_epoch`, and `clear_poison_lane` are never used
+    --> crates/hipfire-arch-qwen35/src/qwen35/ep_batch.rs:1634:8
+     |
+1447 | impl Qwen35DecodeBatchEpState {
+     | ----------------------------- methods in this implementation
+...
+1634 |     fn commit_or_poison<T>(
+     |        ^^^^^^^^^^^^^^^^
+...
+1651 |     fn checked_advance_epoch(&mut self) -> HipResult<u64> {
+     |        ^^^^^^^^^^^^^^^^^^^^^
+...
+1667 |     fn clear_poison_lane(&mut self, lane: usize) {
+     |        ^^^^^^^^^^^^^^^^^
+
+warning: function `qkvza_via_execute_steps` is never used
+    --> crates/hipfire-arch-qwen35/src/qwen35/forward.rs:2658:4
+     |
+2658 | fn qkvza_via_execute_steps(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `qkv_via_execute_steps` is never used
+    --> crates/hipfire-arch-qwen35/src/qwen35/forward.rs:2695:4
+     |
+2695 | fn qkv_via_execute_steps(
+     |    ^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `gate_up_via_execute_steps` is never used
+    --> crates/hipfire-arch-qwen35/src/qwen35/forward.rs:2730:4
+     |
+2730 | fn gate_up_via_execute_steps(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `deltanet_sigmoid_alpha_gate` is never used
+    --> crates/hipfire-arch-qwen35/src/qwen35/forward.rs:3634:4
+     |
+3634 | fn deltanet_sigmoid_alpha_gate(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `deltanet_qk_l2_norm_scale` is never used
+    --> crates/hipfire-arch-qwen35/src/qwen35/forward.rs:3645:4
+     |
+3645 | fn deltanet_qk_l2_norm_scale(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `load_raw_f32` is never used
+    --> crates/hipfire-arch-qwen35/src/qwen35/load.rs:2233:4
+     |
+2233 | fn load_raw_f32(hfq: &HfqFile, gpu: &mut Gpu, name: &str, n: usize) -> HipResult<GpuTensor> {
+     |    ^^^^^^^^^^^^
+
+warning: function `gather_f32_ranges` is never used
+    --> crates/hipfire-arch-qwen35/src/qwen35/load.rs:4238:4
+     |
+4238 | fn gather_f32_ranges(
+     |    ^^^^^^^^^^^^^^^^^
+
+warning: function `packed_mq4_experts_supported` is never used
+    --> crates/hipfire-arch-qwen35/src/qwen35/load.rs:4972:4
+     |
+4972 | fn packed_mq4_experts_supported(gpu: &Gpu) -> bool {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `experts_host` is never read
+    --> crates/hipfire-arch-qwen35/src/qwen35/load.rs:6445:16
+     |
+6437 | pub(crate) struct ExpertIu4LayerFacts {
+     |                   ------------------- field in this struct
+...
+6445 |     pub(crate) experts_host: bool,
+     |                ^^^^^^^^^^^^
+     |
+     = note: `ExpertIu4LayerFacts` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: method `chunk_batch` is never used
+    --> crates/hipfire-arch-qwen35/src/qwen35/prefill.rs:2072:8
+     |
+2070 | impl OrdinaryPrefillPlan {
+     | ------------------------ method in this implementation
+2071 |     /// Chunk rows actually executed per step (before the hidden-ring cap).
+2072 |     fn chunk_batch(&self, hidden_ring_cap: Option<usize>) -> usize {
+     |        ^^^^^^^^^^^
+
+warning: fields `givens_cos` and `givens_sin` are never read
+    --> crates/hipfire-arch-qwen35/src/qwen35/prefill.rs:5823:9
+     |
+5812 | pub(crate) struct PrefillBandCtx<'a> {
+     |                   -------------- fields in this struct
+...
+5823 |     pub givens_cos: Option<&'a GpuTensor>,
+     |         ^^^^^^^^^^
+5824 |     pub givens_sin: Option<&'a GpuTensor>,
+     |         ^^^^^^^^^^
+
+warning: field `mask_cache_order` is never read
+    --> crates/hipfire-arch-qwen35/src/serve_engine.rs:4906:5
+     |
+4862 | struct GrammarConstraint {
+     |        ----------------- field in this struct
+...
+4906 |     mask_cache_order: std::collections::VecDeque<u64>,
+     |     ^^^^^^^^^^^^^^^^
+
+warning: constant `MASK_CACHE_CAP` is never used
+    --> crates/hipfire-arch-qwen35/src/serve_engine.rs:4912:7
+     |
+4912 | const MASK_CACHE_CAP: usize = 256;
+     |       ^^^^^^^^^^^^^^
+
+warning: unused `std::result::Result` that must be used
+    --> crates/hipfire-arch-qwen35/src/carrier.rs:1287:5
+     |
+1287 |     scratch.free_gpu(gpu);
+     |     ^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: this `Result` may be an `Err` variant, which should be handled
+     = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+     |
+1287 |     let _ = scratch.free_gpu(gpu);
+     |     +++++++
+
+warning: unused `std::result::Result` that must be used
+   --> crates/hipfire-arch-qwen35/src/mtp_probe.rs:172:9
+    |
+172 |         self.pbs.free_gpu(gpu);
+    |         ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: this `Result` may be an `Err` variant, which should be handled
+help: use `let _ = ...` to ignore the resulting value
+    |
+172 |         let _ = self.pbs.free_gpu(gpu);
+    |         +++++++
+
+warning: unused `std::result::Result` that must be used
+    --> crates/hipfire-arch-qwen35/src/mtp_spec.rs:1219:9
+     |
+1219 |         self.trunk_pbs.free_gpu(gpu);
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: this `Result` may be an `Err` variant, which should be handled
+help: use `let _ = ...` to ignore the resulting value
+     |
+1219 |         let _ = self.trunk_pbs.free_gpu(gpu);
+     |         +++++++
+
+warning: unused `std::result::Result` that must be used
+    --> crates/hipfire-arch-qwen35/src/qwen35/ep_batch.rs:4903:21
+     |
+4903 |                     prev_pbs.free_gpu(pg);
+     |                     ^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: this `Result` may be an `Err` variant, which should be handled
+help: use `let _ = ...` to ignore the resulting value
+     |
+4903 |                     let _ = prev_pbs.free_gpu(pg);
+     |                     +++++++
+
+warning: unused `std::result::Result` that must be used
+    --> crates/hipfire-arch-qwen35/src/qwen35/ep_batch.rs:4998:9
+     |
+4998 |         pbs.free_gpu(g);
+     |         ^^^^^^^^^^^^^^^
+     |
+     = note: this `Result` may be an `Err` variant, which should be handled
+help: use `let _ = ...` to ignore the resulting value
+     |
+4998 |         let _ = pbs.free_gpu(g);
+     |         +++++++
+
+warning: unused `std::result::Result` that must be used
+    --> crates/hipfire-arch-qwen35/src/qwen35/forward.rs:1070:5
+     |
+1070 |     scratch.free_gpu(gpu);
+     |     ^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: this `Result` may be an `Err` variant, which should be handled
+help: use `let _ = ...` to ignore the resulting value
+     |
+1070 |     let _ = scratch.free_gpu(gpu);
+     |     +++++++
+
+warning: unused `std::result::Result` that must be used
+    --> crates/hipfire-arch-qwen35/src/qwen35/forward.rs:1674:13
+     |
+1674 |             scratch.free_gpu(&mut gpus.devices[dev_idx]);
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: this `Result` may be an `Err` variant, which should be handled
+help: use `let _ = ...` to ignore the resulting value
+     |
+1674 |             let _ = scratch.free_gpu(&mut gpus.devices[dev_idx]);
+     |             +++++++
+
+warning: unused `std::result::Result` that must be used
+    --> crates/hipfire-arch-qwen35/src/qwen35/prefill.rs:4544:9
+     |
+4544 |         owned.free_gpu(gpu);
+     |         ^^^^^^^^^^^^^^^^^^^
+     |
+     = note: this `Result` may be an `Err` variant, which should be handled
+help: use `let _ = ...` to ignore the resulting value
+     |
+4544 |         let _ = owned.free_gpu(gpu);
+     |         +++++++
+
+warning: unused `std::result::Result` that must be used
+    --> crates/hipfire-arch-qwen35/src/speculative.rs:3400:13
+     |
+3400 |             pbs.free_gpu(gpu);
+     |             ^^^^^^^^^^^^^^^^^
+     |
+     = note: this `Result` may be an `Err` variant, which should be handled
+help: use `let _ = ...` to ignore the resulting value
+     |
+3400 |             let _ = pbs.free_gpu(gpu);
+     |             +++++++
+
+warning: value assigned to `owners_may_be_mutated` is never read
+    --> crates/hipfire-arch-qwen4/src/bundle/mesh_family.rs:1068:21
+     |
+1068 |                     owners_may_be_mutated = true;
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+1084 |         owners_may_be_mutated = true;
+     |         ---------------------------- `owners_may_be_mutated` is overwritten here before the previous value is read
+     |
+     = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: `hipfire-arch-lfm2moe` (lib) generated 3 warnings (run `cargo fix --lib -p hipfire-arch-lfm2moe` to apply 2 suggestions)
+   Compiling hipfire-arch-muse-glimmer v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-muse-glimmer)
+warning: variable does not need to be mutable
+   --> crates/hipfire-arch-muse-glimmer/src/forward.rs:367:5
+    |
+367 |     mut logits_out: Option<&mut Vec<f32>>,
+    |     ----^^^^^^^^^^
+    |     |
+    |     help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> crates/hipfire-arch-muse-glimmer/src/forward.rs:924:5
+    |
+924 |     mut logits_out: Option<&mut Vec<f32>>,
+    |     ----^^^^^^^^^^
+    |     |
+    |     help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> crates/hipfire-arch-muse-glimmer/src/forward.rs:954:5
+    |
+954 |     mut logits_out: Option<&mut Vec<f32>>,
+    |     ----^^^^^^^^^^
+    |     |
+    |     help: remove this `mut`
+
+warning: `hipfire-ds4-parent` (lib) generated 2 warnings
+   Compiling hipfire-arch-lfm3-vl v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-lfm3-vl)
+warning: variable does not need to be mutable
+   --> crates/hipfire-arch-qwen4/src/npu_trunk/forward.rs:386:9
+    |
+386 |     let mut key = match firmware {
+    |         ----^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `cursor` is never read
+   --> crates/hipfire-arch-qwen4/src/gpu_forward/slab_stage.rs:241:17
+    |
+241 |                 cursor = dst;
+    |                 ^^^^^^^^^^^^ this value is reassigned later and never used
+...
+246 |         cursor = run.2 + (run.1 - run.0);
+    |         -------------------------------- `cursor` is overwritten here before the previous value is read
+
+   Compiling hipfire-arch-lfm3-audio v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-lfm3-audio)
+warning: unused variable: `n_fft`
+    --> crates/hipfire-arch-lfm3-audio/src/lfm3_audio.rs:1646:9
+     |
+1646 |     let n_fft = cfg.mel.n_fft;
+     |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_n_fft`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `hipfire-arch-minimax` (lib) generated 1 warning (run `cargo fix --lib -p hipfire-arch-minimax` to apply 1 suggestion)
+   Compiling hipfire-arch-raon v0.1.0 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-raon)
+warning: unused variable: `spec`
+    --> crates/hipfire-arch-qwen4/src/lane.rs:1262:9
+     |
+1262 |         spec: LaneSpecConfig,
+     |         ^^^^ help: if this is intentional, prefix it with an underscore: `_spec`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `spec_config`
+    --> crates/hipfire-arch-qwen4/src/lane_exec.rs:1425:9
+     |
+1425 |     let spec_config = store.spec();
+     |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_spec_config`
+
+warning: unused variable: `spec_config`
+    --> crates/hipfire-arch-qwen4/src/lane_exec.rs:1800:9
+     |
+1800 |     let spec_config = store.spec();
+     |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_spec_config`
+
+warning: unused variable: `spec_config`
+   --> crates/hipfire-arch-qwen4/src/lane_rank.rs:318:13
+    |
+318 |         let spec_config: Option<LaneSpecConfig> = store.spec();
+    |             ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_spec_config`
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-arch-qwen4/src/mtp_spec.rs:9681:25
+     |
+9681 |                     let mut interleaved = if ngram {
+     |                         ----^^^^^^^^^^^
+     |                         |
+     |                         help: remove this `mut`
+
+warning: `hipfire-arch-lfm3-audio` (lib) generated 1 warning (run `cargo fix --lib -p hipfire-arch-lfm3-audio` to apply 1 suggestion)
+   Compiling hipfire-arch-embeddinggemma2 v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-embeddinggemma2)
+warning: `hipfire-arch-muse-glimmer` (lib) generated 3 warnings (run `cargo fix --lib -p hipfire-arch-muse-glimmer` to apply 3 suggestions)
+   Compiling hipfire-arch-diffusion v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-diffusion)
+warning: type `gpu_forward::ScratchField` is more private than the item `EpReserveForwardPlan::persistent_prompt_bytes`
+    --> crates/hipfire-arch-qwen4/src/ep_reserve.rs:625:5
+     |
+ 625 |     pub fn persistent_prompt_bytes(&self, field: ScratchField) -> u64 {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `EpReserveForwardPlan::persistent_prompt_bytes` is reachable at visibility `pub`
+     |
+note: but type `gpu_forward::ScratchField` is only usable at visibility `pub(crate)`
+    --> crates/hipfire-arch-qwen4/src/gpu_forward.rs:8795:1
+     |
+8795 | pub(crate) enum ScratchField {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     = note: `#[warn(private_interfaces)]` on by default
+
+warning: type `gpu_forward::ScratchField` is more private than the item `EpReserveForwardPlan::persistent_resident_bytes`
+    --> crates/hipfire-arch-qwen4/src/ep_reserve.rs:631:5
+     |
+ 631 |     pub fn persistent_resident_bytes(&self, field: ScratchField) -> u64 {
+     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ method `EpReserveForwardPlan::persistent_resident_bytes` is reachable at visibility `pub`
+     |
+note: but type `gpu_forward::ScratchField` is only usable at visibility `pub(crate)`
+    --> crates/hipfire-arch-qwen4/src/gpu_forward.rs:8795:1
+     |
+8795 | pub(crate) enum ScratchField {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: method `forward_chunk_silent` is never used
+    --> crates/hipfire-arch-qwen4/src/bundle.rs:5052:19
+     |
+ 788 | impl Qwen4Bundle {
+     | ---------------- method in this implementation
+...
+5052 |     pub(crate) fn forward_chunk_silent(
+     |                   ^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `SLOWLINK_PRIMITIVES` is never used
+   --> crates/hipfire-arch-qwen4/src/session_pair.rs:290:11
+    |
+290 | pub const SLOWLINK_PRIMITIVES: [&str; 7] = [
+    |           ^^^^^^^^^^^^^^^^^^^
+
+warning: function `primitive_report_honored` is never used
+   --> crates/hipfire-arch-qwen4/src/session_pair.rs:302:4
+    |
+302 | fn primitive_report_honored(name: &str, case: &Value) -> bool {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `primitive_error_case` is never used
+   --> crates/hipfire-arch-qwen4/src/session_pair.rs:314:4
+    |
+314 | fn primitive_error_case(name: &str, error: String) -> Value {
+    |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `collect_primitive_reports` is never used
+   --> crates/hipfire-arch-qwen4/src/session_pair.rs:329:15
+    |
+329 | pub(crate) fn collect_primitive_reports(
+    |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `prompt_window_end` is never used
+   --> crates/hipfire-arch-qwen4/src/session_pair.rs:460:15
+    |
+460 | pub(crate) fn prompt_window_end(
+    |               ^^^^^^^^^^^^^^^^^
+
+warning: methods `prompt_txn_max_cuts`, `prompt_txn_window_end`, and `prompt_txn_stage_bytes` are never used
+    --> crates/hipfire-arch-qwen4/src/session_pair.rs:1465:19
+     |
+ 896 | impl Qwen4Bundle {
+     | ---------------- methods in this implementation
+...
+1465 |     pub(crate) fn prompt_txn_max_cuts(&self) -> usize {
+     |                   ^^^^^^^^^^^^^^^^^^^
+...
+1486 |     pub(crate) fn prompt_txn_window_end(&self, entry: usize, end: usize) -> usize {
+     |                   ^^^^^^^^^^^^^^^^^^^^^
+...
+1495 |     pub(crate) fn prompt_txn_stage_bytes(&self) -> u64 {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `compact_test_config` is never used
+    --> crates/hipfire-arch-qwen4/src/config.rs:2430:15
+     |
+2430 | pub(crate) fn compact_test_config() -> Qwen4Config {
+     |               ^^^^^^^^^^^^^^^^^^^
+
+warning: enum `EpReserveAllocKind` is never used
+   --> crates/hipfire-arch-qwen4/src/ep_reserve.rs:271:17
+    |
+271 | pub(crate) enum EpReserveAllocKind {
+    |                 ^^^^^^^^^^^^^^^^^^
+
+warning: struct `EpReserveAllocation` is never constructed
+   --> crates/hipfire-arch-qwen4/src/ep_reserve.rs:284:19
+    |
+284 | pub(crate) struct EpReserveAllocation {
+    |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: method `allocations` is never used
+   --> crates/hipfire-arch-qwen4/src/ep_reserve.rs:671:19
+    |
+362 | impl EpReserveForwardPlan {
+    | ------------------------- method in this implementation
+...
+671 |     pub(crate) fn allocations(&self) -> Vec<EpReserveAllocation> {
+    |                   ^^^^^^^^^^^
+
+warning: constant `ENTRY_COUNT` is never used
+  --> crates/hipfire-arch-qwen4/src/expert_slab_table.rs:42:7
+   |
+42 | const ENTRY_COUNT: usize = SLAB_COUNT * 2;
+   |       ^^^^^^^^^^^
+
+warning: method `borrow_suspended` is never used
+    --> crates/hipfire-arch-qwen4/src/expert_unit_tail_rank.rs:1608:19
+     |
+1567 | impl UnitTailRank {
+     | ----------------- method in this implementation
+...
+1608 |     pub(crate) fn borrow_suspended(&self) -> bool {
+     |                   ^^^^^^^^^^^^^^^^
+
+warning: method `name` is never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward.rs:1385:25
+     |
+1376 | impl Qwen4ProfilePhase {
+     | ---------------------- method in this implementation
+...
+1385 |     pub(crate) const fn name(self) -> &'static str {
+     |                         ^^^^
+
+warning: function `qwen4_profile_enable` is never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward.rs:1414:15
+     |
+1414 | pub(crate) fn qwen4_profile_enable(enabled: bool) {
+     |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: function `qwen4_profile_reset` is never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward.rs:1418:15
+     |
+1418 | pub(crate) fn qwen4_profile_reset() {
+     |               ^^^^^^^^^^^^^^^^^^^
+
+warning: function `qwen4_profile_snapshot` is never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward.rs:1422:15
+     |
+1422 | pub(crate) fn qwen4_profile_snapshot() -> Qwen4ProfileStats {
+     |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: methods `s1_is_tier` and `s1_tables` are never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward.rs:2498:19
+     |
+2407 | impl Qwen4MoeLayerRuntime {
+     | ------------------------- methods in this implementation
+...
+2498 |     pub(crate) fn s1_is_tier(&self) -> bool {
+     |                   ^^^^^^^^^^
+...
+2548 |     pub(crate) fn s1_tables(&self) -> (&GpuTensor, &GpuTensor) {
+     |                   ^^^^^^^^^
+
+warning: function `compact_arena_groups` is never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward.rs:9173:15
+     |
+9173 | pub(crate) fn compact_arena_groups(
+     |               ^^^^^^^^^^^^^^^^^^^^
+
+warning: method `s1_layer_verdicts` is never used
+     --> crates/hipfire-arch-qwen4/src/gpu_forward.rs:13130:19
+      |
+13026 | impl Qwen4GpuForward {
+      | -------------------- method in this implementation
+...
+13130 |     pub(crate) fn s1_layer_verdicts(&self) -> Vec<(usize, Result<(), &'static str>)> {
+      |                   ^^^^^^^^^^^^^^^^^
+
+warning: function `cold_mass_fraction` is never used
+   --> crates/hipfire-arch-qwen4/src/gpu_forward/cpu_splice.rs:452:15
+    |
+452 | pub(super) fn cold_mass_fraction(cold: &[bool], mass: &[u64]) -> f64 {
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: method `with_pcie_share` is never used
+   --> crates/hipfire-arch-qwen4/src/gpu_forward/cpu_splice.rs:760:19
+    |
+695 | impl HostSpanOwner {
+    | ------------------ method in this implementation
+...
+760 |     pub(super) fn with_pcie_share(self, share: crate::d2_default::PcieShare) -> Self {
+    |                   ^^^^^^^^^^^^^^^
+
+warning: methods `region_count`, `region_bytes`, and `extents` are never used
+   --> crates/hipfire-arch-qwen4/src/gpu_forward/ep_reserve_loan.rs:150:19
+    |
+ 76 | impl ExtentMap {
+    | -------------- methods in this implementation
+...
+150 |     pub(crate) fn region_count(&self) -> usize {
+    |                   ^^^^^^^^^^^^
+...
+155 |     pub(crate) fn region_bytes(&self, region: usize) -> Option<u64> {
+    |                   ^^^^^^^^^^^^
+...
+160 |     pub(crate) fn extents(&self) -> &[LoanPiece] {
+    |                   ^^^^^^^
+
+warning: fields `layer` and `slot` are never read
+   --> crates/hipfire-arch-qwen4/src/gpu_forward/ep_reserve_loan.rs:404:9
+    |
+403 | pub(crate) struct EpLoanMirror<'a> {
+    |                   ------------ fields in this struct
+404 |     pub layer: usize,
+    |         ^^^^^
+405 |     pub slot: EpDonorSlot,
+    |         ^^^^
+    |
+    = note: `EpLoanMirror` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: methods `touched_bytes`, `is_resident`, and `dirty_extent` are never used
+   --> crates/hipfire-arch-qwen4/src/gpu_forward/ep_reserve_loan.rs:713:19
+    |
+624 | impl EpReserveLoan {
+    | ------------------ methods in this implementation
+...
+713 |     pub(crate) fn touched_bytes(&self) -> u64 {
+    |                   ^^^^^^^^^^^^^
+...
+726 |     pub(crate) fn is_resident(&self) -> bool {
+    |                   ^^^^^^^^^^^
+...
+731 |     pub(crate) fn dirty_extent(&self) -> Option<u64> {
+    |                   ^^^^^^^^^^^^
+
+warning: fields `segments`, `placements`, and `device_bytes` are never read
+   --> crates/hipfire-arch-qwen4/src/gpu_forward/ep_reserve_scratch.rs:377:5
+    |
+363 | pub(crate) struct EpReserveBanks {
+    |                   -------------- fields in this struct
+...
+377 |     segments: Vec<EpDonorSegment>,
+    |     ^^^^^^^^
+378 |     placements: Vec<EpRootPlacement>,
+    |     ^^^^^^^^^^
+...
+388 |     device_bytes: u64,
+    |     ^^^^^^^^^^^^
+
+warning: methods `active`, `donor_layout`, `device_bytes`, `registered_token_ids`, and `host_staging` are never used
+   --> crates/hipfire-arch-qwen4/src/gpu_forward/ep_reserve_scratch.rs:721:19
+    |
+422 | impl EpReserveBanks {
+    | ------------------- methods in this implementation
+...
+721 |     pub(crate) fn active(&self) -> EpBankKind {
+    |                   ^^^^^^
+...
+738 |     pub(crate) fn donor_layout(&self) -> (&[EpDonorSegment], &[EpRootPlacement]) {
+    |                   ^^^^^^^^^^^^
+...
+744 |     pub(crate) fn device_bytes(&self) -> u64 {
+    |                   ^^^^^^^^^^^^
+...
+760 |     pub(crate) fn registered_token_ids(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^^^^^^^
+...
+779 |     pub(crate) fn host_staging(&mut self) -> (&mut Vec<u8>, &mut Vec<u8>) {
+    |                   ^^^^^^^^^^^^
+
+warning: methods `device_experts` and `host_ranges` are never used
+   --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:323:19
+    |
+119 | impl LayerExpertSources {
+    | ----------------------- methods in this implementation
+...
+323 |     pub(crate) fn device_experts(&self) -> usize {
+    |                   ^^^^^^^^^^^^^^
+...
+339 |     pub(crate) fn host_ranges(&self) -> &[(usize, usize)] {
+    |                   ^^^^^^^^^^^
+
+warning: function `required_payload_bytes` is never used
+   --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:620:15
+    |
+620 | pub(crate) fn required_payload_bytes(
+    |               ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: field `layers` is never read
+   --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:858:16
+    |
+856 | pub(crate) struct PanelTimeline {
+    |                   ------------- field in this struct
+857 |     pub(crate) spans: Vec<PanelSpanMs>,
+858 |     pub(crate) layers: Vec<LayerSpanMs>,
+    |                ^^^^^^
+    |
+    = note: `PanelTimeline` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: methods `stats`, `is_quarantined`, `try_enqueue`, and `enqueue` are never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:1163:19
+     |
+1141 | impl<B: PanelBackend> RingCore<B> {
+     | --------------------------------- methods in this implementation
+...
+1163 |     pub(crate) fn stats(&self) -> PanelStats {
+     |                   ^^^^^
+...
+1167 |     pub(crate) fn is_quarantined(&self) -> bool {
+     |                   ^^^^^^^^^^^^^^
+...
+1274 |     pub(crate) fn try_enqueue(
+     |                   ^^^^^^^^^^^
+...
+1416 |     pub(crate) fn enqueue(
+     |                   ^^^^^^^
+
+warning: field `extent_bytes` is never read
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:1751:5
+     |
+1746 | pub(crate) struct PanelSchedule {
+     |                   ------------- field in this struct
+...
+1751 |     extent_bytes: u64,
+     |     ^^^^^^^^^^^^
+
+warning: methods `extent_bytes`, `prime`, `enter_layer`, `pump`, `ticket`, and `require` are never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:1793:19
+     |
+1754 | impl PanelSchedule {
+     | ------------------ methods in this implementation
+...
+1793 |     pub(crate) fn extent_bytes(&self) -> u64 {
+     |                   ^^^^^^^^^^^^
+...
+1837 |     pub(crate) fn prime<B: PanelBackend>(
+     |                   ^^^^^
+...
+1846 |     pub(crate) fn enter_layer<B: PanelBackend>(
+     |                   ^^^^^^^^^^^
+...
+1857 |     pub(crate) fn pump<B: PanelBackend>(
+     |                   ^^^^
+...
+1866 |     pub(crate) fn ticket(&self, layer: usize, group: u32) -> Option<PanelTicket> {
+     |                   ^^^^^^
+...
+1873 |     pub(crate) fn require<B: PanelBackend>(
+     |                   ^^^^^^^
+
+warning: multiple fields are never read
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:2575:16
+     |
+2572 | pub(crate) struct PanelBindingParts<'a> {
+     |                   ----------------- fields in this struct
+...
+2575 |     pub(crate) experts: &'a [usize],
+     |                ^^^^^^^
+...
+2578 |     pub(crate) layer: usize,
+     |                ^^^^^
+2579 |     pub(crate) group: u32,
+     |                ^^^^^
+2580 |     pub(crate) codec: PanelCodec,
+     |                ^^^^^
+2581 |     /// The page payload allocation (tables point into it).
+2582 |     pub(crate) payload: &'a GpuTensor,
+     |                ^^^^^^^
+2583 |     /// Bytes of `payload` holding expert data (the tail pad follows).
+2584 |     pub(crate) payload_used: usize,
+     |                ^^^^^^^^^^^^
+...
+2590 |     pub(crate) source_host_base: usize,
+     |                ^^^^^^^^^^^^^^^^
+
+warning: method `ticket` is never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:2601:19
+     |
+2600 | impl<'a> ExpertPanelLease<'a> {
+     | ----------------------------- method in this implementation
+2601 |     pub(crate) fn ticket(&self) -> PanelTicket {
+     |                   ^^^^^^
+
+warning: methods `spec`, `begin_window`, `set_layers`, `try_enqueue`, `enqueue`, and `stats` are never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:2641:19
+     |
+2631 | impl ExpertPanelRing {
+     | -------------------- methods in this implementation
+...
+2641 |     pub(crate) fn spec(&self) -> &PanelPoolSpec {
+     |                   ^^^^
+...
+2677 |     pub(crate) fn begin_window(&mut self, gpu: &Gpu) -> R<()> {
+     |                   ^^^^^^^^^^^^
+...
+2681 |     pub(crate) fn set_layers(&mut self, current: Option<usize>, next: Option<usize>) -> R<()> {
+     |                   ^^^^^^^^^^
+...
+2685 |     pub(crate) fn try_enqueue(
+     |                   ^^^^^^^^^^^
+...
+2694 |     pub(crate) fn enqueue(
+     |                   ^^^^^^^
+...
+2729 |     pub(crate) fn stats(&self) -> PanelStats {
+     |                   ^^^^^
+
+warning: struct `ImageCheck` is never constructed
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:2752:19
+     |
+2752 | pub(crate) struct ImageCheck {
+     |                   ^^^^^^^^^^
+
+warning: function `verify_page_image` is never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:2768:4
+     |
+2768 | fn verify_page_image(
+     |    ^^^^^^^^^^^^^^^^^
+
+warning: struct `PrimitiveSelftestReport` is never constructed
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:2875:19
+     |
+2875 | pub(crate) struct PrimitiveSelftestReport {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `selftest_epoch_summary` is never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:2894:4
+     |
+2894 | fn selftest_epoch_summary(seen: &HashMap<usize, Vec<u64>>) -> PrimitiveSelftestReport {
+     |    ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: trait `DiagMem` is never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:2940:7
+     |
+2940 | trait DiagMem {
+     |       ^^^^^^^
+
+warning: struct `HipDiagMem` is never constructed
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:2949:8
+     |
+2949 | struct HipDiagMem<'a>(&'a Gpu);
+     |        ^^^^^^^^^^
+
+warning: struct `DiagBuffers` is never constructed
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:2965:8
+     |
+2965 | struct DiagBuffers<B> {
+     |        ^^^^^^^^^^^
+
+warning: function `alloc_diag` is never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:2972:4
+     |
+2972 | fn alloc_diag<M: DiagMem>(mem: &mut M, reserve: &SelftestReserve) -> R<DiagBuffers<M::Buf>> {
+     |    ^^^^^^^^^^
+
+warning: function `release_diag_after_drain` is never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:2994:4
+     |
+2994 | fn release_diag_after_drain<M: DiagMem>(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `PendingReader` is never constructed
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:3014:8
+     |
+3014 | struct PendingReader {
+     |        ^^^^^^^^^^^^^
+
+warning: function `primitive_selftest` is never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:3040:15
+     |
+3040 | pub(crate) fn primitive_selftest(
+     |               ^^^^^^^^^^^^^^^^^^
+
+warning: function `run_selftest` is never used
+    --> crates/hipfire-arch-qwen4/src/gpu_forward/panel_stage.rs:3094:4
+     |
+3094 | fn run_selftest(
+     |    ^^^^^^^^^^^^
+
+warning: method `admit` is never used
+    --> crates/hipfire-arch-qwen4/src/lane.rs:1643:8
+     |
+1577 | impl<C: LaneCell> LaneTable<C> {
+     | ------------------------------ method in this implementation
+...
+1643 |     fn admit(
+     |        ^^^^^
+
+warning: method `cost_profile_name` is never used
+    --> crates/hipfire-arch-qwen4/src/mesh_lane_protocol.rs:2019:19
+     |
+1976 | impl MeshRoot {
+     | ------------- method in this implementation
+...
+2019 |     pub(crate) fn cost_profile_name(&self) -> &'static str {
+     |                   ^^^^^^^^^^^^^^^^^
+
+warning: function `prepared_head_rows` is never used
+   --> crates/hipfire-arch-qwen4/src/mesh_rank_copy.rs:262:15
+    |
+262 | pub(crate) fn prepared_head_rows(prep: HeadPrepare, consumed: usize) -> usize {
+    |               ^^^^^^^^^^^^^^^^^^
+
+warning: methods `book` and `capacity` are never used
+   --> crates/hipfire-arch-qwen4/src/mesh_rank_copy.rs:374:19
+    |
+344 | impl HeadLagStore {
+    | ----------------- methods in this implementation
+...
+374 |     pub(crate) fn book(&self) -> &HeadLag {
+    |                   ^^^^
+...
+379 |     pub(crate) fn capacity(&self) -> usize {
+    |                   ^^^^^^^^
+
+warning: associated function `device_bytes` is never used
+   --> crates/hipfire-arch-qwen4/src/mtp_gpu.rs:927:19
+    |
+880 | impl MtpAppendScratch {
+    | --------------------- associated function in this implementation
+...
+927 |     pub(crate) fn device_bytes(config: &Qwen4Config, rows: usize, id_rows: usize) -> Option<usize> {
+    |                   ^^^^^^^^^^^^
+
+warning: struct `MtpStateParityMetadata` is never constructed
+    --> crates/hipfire-arch-qwen4/src/mtp_gpu.rs:1671:19
+     |
+1671 | pub(crate) struct MtpStateParityMetadata {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: struct `MtpStateParityBuffers` is never constructed
+    --> crates/hipfire-arch-qwen4/src/mtp_gpu.rs:1680:19
+     |
+1680 | pub(crate) struct MtpStateParityBuffers<'a> {
+     |                   ^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `from_state` is never used
+    --> crates/hipfire-arch-qwen4/src/mtp_gpu.rs:1691:8
+     |
+1690 | impl MtpStateParityMetadata {
+     | --------------------------- associated function in this implementation
+1691 |     fn from_state(state: &MtpGpuState) -> Self {
+     |        ^^^^^^^^^^
+
+warning: associated items `new`, `parity_metadata`, `parity_buffers`, and `parity_set_metadata` are never used
+    --> crates/hipfire-arch-qwen4/src/mtp_gpu.rs:1800:19
+     |
+1703 | impl MtpGpuState {
+     | ---------------- associated items in this implementation
+...
+1800 |     pub(crate) fn new(
+     |                   ^^^
+...
+2306 |     pub(crate) fn parity_metadata(&self) -> MtpStateParityMetadata {
+     |                   ^^^^^^^^^^^^^^^
+...
+2310 |     pub(crate) fn parity_buffers(&self) -> MtpStateParityBuffers<'_> {
+     |                   ^^^^^^^^^^^^^^
+...
+2322 |     pub(crate) fn parity_set_metadata(&mut self, metadata: MtpStateParityMetadata) {
+     |                   ^^^^^^^^^^^^^^^^^^^
+
+warning: methods `dirty_moe_reuse`, `parity_state`, `download_head_outputs`, and `draft_from_hidden` are never used
+    --> crates/hipfire-arch-qwen4/src/mtp_gpu.rs:3695:19
+     |
+3265 | impl Qwen4MtpGpu {
+     | ---------------- methods in this implementation
+...
+3695 |     pub(crate) fn dirty_moe_reuse(&self, gpu: &mut Gpu) -> Result<(), MtpGpuError> {
+     |                   ^^^^^^^^^^^^^^^
+...
+3877 |     pub(crate) fn parity_state(&self) -> &MtpGpuState {
+     |                   ^^^^^^^^^^^^
+...
+3884 |     pub(crate) fn download_head_outputs(
+     |                   ^^^^^^^^^^^^^^^^^^^^^
+...
+3900 |     pub(crate) fn draft_from_hidden(
+     |                   ^^^^^^^^^^^^^^^^^
+
+warning: variant `Config` is never constructed
+    --> crates/hipfire-arch-qwen4/src/mtp_lanes.rs:1324:5
+     |
+1321 | pub(crate) enum LaneEos {
+     |                 ------- variant in this enum
+...
+1324 |     Config,
+     |     ^^^^^^
+     |
+     = note: `LaneEos` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis
+
+warning: associated constant `NATIVE` is never used
+    --> crates/hipfire-arch-qwen4/src/mtp_lanes.rs:1343:22
+     |
+1341 | impl LaneFinish {
+     | --------------- associated constant in this implementation
+1342 |     /// A native window: greedy accept, the draft chain's row 0 kept.
+1343 |     pub(crate) const NATIVE: Self = Self {
+     |                      ^^^^^^
+
+warning: function `prepare_lane_window` is never used
+    --> crates/hipfire-arch-qwen4/src/mtp_lanes.rs:1357:15
+     |
+1357 | pub(crate) fn prepare_lane_window(
+     |               ^^^^^^^^^^^^^^^^^^^
+
+warning: method `pending_hidden_for_parity` is never used
+    --> crates/hipfire-arch-qwen4/src/mtp_spec.rs:7583:19
+     |
+5690 | impl Qwen4MtpDrafter {
+     | -------------------- method in this implementation
+...
+7583 |     pub(crate) fn pending_hidden_for_parity(&self) -> Result<&GpuTensor, String> {
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `host_facts_from` is never used
+   --> crates/hipfire-arch-qwen4/src/npu_trunk/calibration.rs:134:4
+    |
+134 | fn host_facts_from(root: &Path, gpu_pci: Option<&str>) -> String {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `l2_norm` is never used
+   --> crates/hipfire-arch-qwen4/src/ops.rs:456:4
+    |
+456 | fn l2_norm(values: &[f32]) -> Vec<f32> {
+    |    ^^^^^^^
+
+warning: field `wide` is never read
+    --> crates/hipfire-arch-qwen4/src/slowlink_prefill.rs:1055:16
+     |
+1049 | pub(crate) struct PromptTile<'a> {
+     |                   ---------- field in this struct
+...
+1055 |     pub(crate) wide: &'a GpuTensor,
+     |                ^^^^
+
+warning: variant `Silent` is never constructed
+    --> crates/hipfire-arch-qwen4/src/slowlink_prefill.rs:1068:5
+     |
+1066 | pub(crate) enum PromptOutput<'a> {
+     |                 ------------ variant in this enum
+1067 |     /// State only.
+1068 |     Silent,
+     |     ^^^^^^
+
+warning: field `profile` is never read
+   --> crates/hipfire-arch-qwen4/src/slowlink_prefill/sp.rs:995:16
+    |
+994 | pub(crate) struct TouchedRuntime {
+    |                   -------------- field in this struct
+995 |     pub(crate) profile: SpProfile,
+    |                ^^^^^^^
+
+warning: function `admit_sp` is never used
+   --> crates/hipfire-arch-qwen4/src/slowlink_sp.rs:445:15
+    |
+445 | pub(crate) fn admit_sp(facts: &SpLoadFacts<'_>) -> Result<SpProfile, SpDecline> {
+    |               ^^^^^^^^
+
+warning: function `current_capture_ring_total_slots` is never used
+    --> crates/hipfire-arch-qwen4/src/state.rs:2151:15
+     |
+2151 | pub(crate) fn current_capture_ring_total_slots(rows: usize, gdn_layers: usize) -> Option<usize> {
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: associated function `row_capture_bytes` is never used
+    --> crates/hipfire-arch-qwen4/src/state.rs:4605:19
+     |
+2471 | impl Qwen4State {
+     | --------------- associated function in this implementation
+...
+4605 |     pub(crate) fn row_capture_bytes(
+     |                   ^^^^^^^^^^^^^^^^^
+
+warning: `hipfire-arch-deepseek4` (lib) generated 6 warnings (run `cargo fix --lib -p hipfire-arch-deepseek4` to apply 6 suggestions)
+   Compiling hipfire-arch-gemma4 v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-gemma4)
+   Compiling hipfire-arch-llama v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-llama)
+warning: unused import: `hipfire_runtime::model_source::ModelSource`
+  --> crates/hipfire-arch-llama/src/carrier.rs:18:5
+   |
+18 | use hipfire_runtime::model_source::ModelSource as ModelSourceTrait;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `attachments` is never read
+  --> crates/hipfire-arch-llama/src/carrier.rs:94:5
+   |
+92 | pub(crate) struct AttachedWeightStore {
+   |                   ------------------- field in this struct
+93 |     transaction: WeightLoadTransaction,
+94 |     attachments: AttachmentDescriptors,
+   |     ^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `alias_source` and `attachments` are never used
+   --> crates/hipfire-arch-llama/src/carrier.rs:151:19
+    |
+128 | impl AttachedWeightStore {
+    | ------------------------ methods in this implementation
+...
+151 |     pub(crate) fn alias_source(
+    |                   ^^^^^^^^^^^^
+...
+161 |     pub(crate) fn attachments(&self) -> &AttachmentDescriptors {
+    |                   ^^^^^^^^^^^
+
+   Compiling hipfire-arch-maple v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-maple)
+warning: unused import: `load_maple_from_hfq`
+  --> crates/hipfire-arch-maple/src/carrier.rs:13:21
+   |
+13 | use crate::bundle::{load_maple_from_hfq, MapleBundle};
+   |                     ^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `hipfire-arch-llama` (lib) generated 3 warnings
+   Compiling hipfire-arch-inkling2 v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-inkling2)
+warning: unused import: `Inkling2Bundle`
+ --> crates/hipfire-arch-inkling2/src/arch.rs:8:25
+  |
+8 | use crate::arch_model::{Inkling2Bundle, Inkling2State};
+  |                         ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling hipfire-arch-cohere2moe v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-arch-cohere2moe)
+warning: unused variable: `ladder`
+   --> crates/hipfire-arch-cohere2moe/src/program.rs:398:17
+    |
+398 |                 ladder,
+    |                 ^^^^^^ help: try ignoring the field: `ladder: _`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `plan` is never read
+   --> crates/hipfire-arch-cohere2moe/src/cohere2moe.rs:298:9
+    |
+297 | pub(crate) struct MoeStaticBinding {
+    |                   ---------------- field in this struct
+298 |     pub plan: ExpertExecutionPlan,
+    |         ^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `hipfire-arch-maple` (lib) generated 1 warning (run `cargo fix --lib -p hipfire-arch-maple` to apply 1 suggestion)
+warning: unused variable: `ne`
+   --> crates/hipfire-arch-inkling2/src/weights.rs:883:21
+    |
+883 |                 let ne = shape[0];
+    |                     ^^ help: if this is intentional, prefix it with an underscore: `_ne`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `hipfire-arch-cohere2moe` (lib) generated 2 warnings (run `cargo fix --lib -p hipfire-arch-cohere2moe` to apply 1 suggestion)
+   Compiling hipfire-loader v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-loader)
+warning: unused imports: `MiniMaxState`, `config_from_safetensors`, and `load_weights_from_safetensors`
+  --> crates/hipfire-loader/src/carriers.rs:14:28
+   |
+14 | use hipfire_arch_minimax::{config_from_safetensors, load_weights_from_safetensors, MiniMaxState};
+   |                            ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `fulfill_manifest_from_payloads`
+  --> crates/hipfire-loader/src/carriers.rs:22:37
+   |
+22 | use hipfire_runtime::weight_store::{fulfill_manifest_from_payloads, WeightOrigin};
+   |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_arch_dots_ocr::dots_ocr`
+  --> crates/hipfire-loader/src/lib.rs:34:5
+   |
+34 | use hipfire_arch_dots_ocr::dots_ocr;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_runtime::llama::KvCacheExt`
+  --> crates/hipfire-loader/src/carriers.rs:18:5
+   |
+18 | use hipfire_runtime::llama::KvCacheExt;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_runtime::arch_model::ArchModel`
+  --> crates/hipfire-loader/src/lib.rs:49:5
+   |
+49 | use hipfire_runtime::arch_model::ArchModel;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `scratch_union_bytes`
+    --> crates/hipfire-loader/src/carriers.rs:5722:9
+     |
+5722 |     let scratch_union_bytes =
+     |         ^^^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_scratch_union_bytes`
+     |
+     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `s1_value`
+    --> crates/hipfire-loader/src/carriers.rs:5823:45
+     |
+5823 |     let (s1_slowlink_charge_bytes, s1_note, s1_value) = preload_s1_union(
+     |                                             ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_s1_value`
+
+warning: unused variable: `placement_charges`
+    --> crates/hipfire-loader/src/carriers.rs:8000:9
+     |
+8000 |     let placement_charges = |layer_experts: u64, staged: bool| {
+     |         ^^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_placement_charges`
+
+warning: function `load_cohere2moe` is never used
+    --> crates/hipfire-loader/src/lib.rs:4705:4
+     |
+4705 | fn load_cohere2moe(
+     |    ^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `qwen4_places_every_layer` is never used
+    --> crates/hipfire-loader/src/carriers.rs:3161:4
+     |
+3161 | fn qwen4_places_every_layer(
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `preload_keep_mask_bytes` is never used
+    --> crates/hipfire-loader/src/carriers.rs:6890:4
+     |
+6890 | fn preload_keep_mask_bytes(layers: usize, experts: usize) -> Result<u64, String> {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused `Result` that must be used
+    --> crates/hipfire-loader/src/lib.rs:7206:17
+     |
+7206 |                 b.scratch.free_gpu(&mut gpus.devices[0]);
+     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: this `Result` may be an `Err` variant, which should be handled
+     = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+     |
+7206 |                 let _ = b.scratch.free_gpu(&mut gpus.devices[0]);
+     |                 +++++++
+
+warning: `hipfire-runtime` (lib) generated 32 warnings (run `cargo fix --lib -p hipfire-runtime` to apply 18 suggestions)
+   Compiling hipfire-engine v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-engine)
+warning: use of deprecated method `std::sync::atomic::Atomic::<usize>::fetch_update`: renamed to `try_update` for consistency
+    --> crates/hipfire-engine/src/scheduler.rs:1059:44
+     |
+1059 |             let _ = QUEUED_BATCH_GENERATES.fetch_update(
+     |                                            ^^^^^^^^^^^^
+     |
+     = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+     |
+1059 -             let _ = QUEUED_BATCH_GENERATES.fetch_update(
+1059 +             let _ = QUEUED_BATCH_GENERATES.try_update(
+     |
+
+warning: unused variable: `max_think_tokens`
+   --> crates/hipfire-engine/src/prompt.rs:120:5
+    |
+120 |     max_think_tokens: usize,
+    |     ^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_max_think_tokens`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `rdna-compute` (lib) generated 37 warnings (run `cargo fix --lib -p rdna-compute` to apply 21 suggestions)
+   Compiling hipfire-generate v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-generate)
+warning: unused import: `hipfire_arch_qwen35::qwen35`
+  --> crates/hipfire-generate/src/common.rs:12:5
+   |
+12 | use hipfire_arch_qwen35::qwen35;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `hipfire_engine::prompt::*`
+  --> crates/hipfire-generate/src/common.rs:15:5
+   |
+15 | use hipfire_engine::prompt::*;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_engine::redline::*`
+  --> crates/hipfire-generate/src/common.rs:16:5
+   |
+16 | use hipfire_engine::redline::*;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_engine::scheduler::*`
+  --> crates/hipfire-generate/src/common.rs:17:5
+   |
+17 | use hipfire_engine::scheduler::*;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_arch_deepseek4 as deepseek4`
+  --> crates/hipfire-generate/src/ar.rs:20:5
+   |
+20 | use hipfire_arch_deepseek4 as deepseek4;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_arch_lfm2moe as lfm2moe`
+  --> crates/hipfire-generate/src/ar.rs:21:5
+   |
+21 | use hipfire_arch_lfm2moe as lfm2moe;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_engine::redline::*`
+  --> crates/hipfire-generate/src/ar.rs:25:5
+   |
+25 | use hipfire_engine::redline::*;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_arch_cohere2moe as cohere2moe`
+  --> crates/hipfire-generate/src/qwen.rs:10:5
+   |
+10 | use hipfire_arch_cohere2moe as cohere2moe;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_arch_dots_ocr::dots_ocr`
+  --> crates/hipfire-generate/src/qwen.rs:12:5
+   |
+12 | use hipfire_arch_dots_ocr::dots_ocr;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_arch_gemma4 as gemma4`
+  --> crates/hipfire-generate/src/qwen.rs:13:5
+   |
+13 | use hipfire_arch_gemma4 as gemma4;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_arch_lfm2moe as lfm2moe`
+  --> crates/hipfire-generate/src/qwen.rs:14:5
+   |
+14 | use hipfire_arch_lfm2moe as lfm2moe;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_arch_lfm2moe::batch::Lfm2DecodeBatchState`
+  --> crates/hipfire-generate/src/qwen.rs:15:5
+   |
+15 | use hipfire_arch_lfm2moe::batch::Lfm2DecodeBatchState;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `forward_decode_batch_lfm`, `forward_decode_batch_prepared_lfm`, and `prepare_decode_batch_inputs_lfm`
+  --> crates/hipfire-generate/src/qwen.rs:17:5
+   |
+17 |     forward_decode_batch_lfm, forward_decode_batch_prepared_lfm, prepare_decode_batch_inputs_lfm,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_arch_muse_glimmer as glimmer`
+  --> crates/hipfire-generate/src/qwen.rs:20:5
+   |
+20 | use hipfire_arch_muse_glimmer as glimmer;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_arch_qwen2::qwen2`
+  --> crates/hipfire-generate/src/qwen.rs:21:5
+   |
+21 | use hipfire_arch_qwen2::qwen2;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_arch_qwen35_vl::image`
+  --> crates/hipfire-generate/src/qwen.rs:24:5
+   |
+24 | use hipfire_arch_qwen35_vl::image;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_arch_qwen35_vl::qwen35_vl`
+  --> crates/hipfire-generate/src/qwen.rs:25:5
+   |
+25 | use hipfire_arch_qwen35_vl::qwen35_vl;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `ThinkOutputRouter`, `ThinkRouteEvent`, `ToolOutputRouter`, and `ToolRouteEvent`
+  --> crates/hipfire-generate/src/qwen.rs:27:55
+   |
+27 |     currently_in_think, extract_tool_calls_from_text, ThinkOutputRouter, ThinkRouteEvent,
+   |                                                       ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+28 |     ToolOutputRouter, ToolRouteError, ToolRouteEvent,
+   |     ^^^^^^^^^^^^^^^^                  ^^^^^^^^^^^^^^
+
+warning: unused imports: `Arc`, `Condvar`, `Mutex`, `OnceLock`, and `mpsc`
+  --> crates/hipfire-generate/src/qwen.rs:37:17
+   |
+37 | use std::sync::{mpsc, Arc, Condvar, Mutex, OnceLock};
+   |                 ^^^^  ^^^  ^^^^^^^  ^^^^^  ^^^^^^^^
+
+warning: unused import: `Duration`
+  --> crates/hipfire-generate/src/qwen.rs:38:17
+   |
+38 | use std::time::{Duration, Instant};
+   |                 ^^^^^^^^
+
+warning: unused import: `hipfire_engine::prompt::*`
+  --> crates/hipfire-generate/src/qwen.rs:41:5
+   |
+41 | use hipfire_engine::prompt::*;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_engine::redline::*`
+  --> crates/hipfire-generate/src/qwen.rs:42:5
+   |
+42 | use hipfire_engine::redline::*;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_runtime::prompt_frame`
+  --> crates/hipfire-generate/src/qwen.rs:54:5
+   |
+54 | use hipfire_runtime::prompt_frame;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_engine::prompt::*`
+  --> crates/hipfire-generate/src/dense.rs:29:5
+   |
+29 | use hipfire_engine::prompt::*;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_engine::redline::*`
+  --> crates/hipfire-generate/src/dense.rs:30:5
+   |
+30 | use hipfire_engine::redline::*;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_engine::scheduler::*`
+  --> crates/hipfire-generate/src/dense.rs:31:5
+   |
+31 | use hipfire_engine::scheduler::*;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_arch_qwen35::qwen35`
+  --> crates/hipfire-generate/src/dense.rs:36:5
+   |
+36 | use hipfire_arch_qwen35::qwen35;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `ThinkOutputRouter`, `ThinkRouteEvent`, `ToolOutputRouter`, `ToolRouteError`, and `ToolRouteEvent`
+  --> crates/hipfire-generate/src/dense.rs:39:5
+   |
+39 |     ThinkOutputRouter, ThinkRouteEvent, ToolOutputRouter, ToolRouteError, ToolRouteEvent,
+   |     ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+
+warning: unused imports: `EosFilterConfig` and `EosFilter`
+  --> crates/hipfire-generate/src/dense.rs:41:35
+   |
+41 | use hipfire_runtime::eos_filter::{EosFilter, EosFilterConfig};
+   |                                   ^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: unused imports: `ClientEvent` and `StopReason`
+  --> crates/hipfire-generate/src/dense.rs:43:27
+   |
+43 |     accept_greedy_prefix, ClientEvent, FinishSummary, SpecRequestConfig, SpecTarget, Speculator,
+   |                           ^^^^^^^^^^^
+44 |     StopReason,
+   |     ^^^^^^^^^^
+
+warning: unused import: `crate::common::*`
+  --> crates/hipfire-generate/src/redline.rs:18:5
+   |
+18 | use crate::common::*;
+   |     ^^^^^^^^^^^^^^^^
+
+warning: unused import: `DflashVerifyPm4Phase`
+  --> crates/hipfire-generate/src/redline.rs:28:22
+   |
+28 |     DflashVerifyPm4, DflashVerifyPm4Phase, DFLASH_VERIFY_PM4_BLOCK,
+   |                      ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::common::*`
+  --> crates/hipfire-generate/src/batch.rs:21:5
+   |
+21 | use crate::common::*;
+   |     ^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_arch_deepseek4 as deepseek4`
+  --> crates/hipfire-generate/src/batch.rs:22:5
+   |
+22 | use hipfire_arch_deepseek4 as deepseek4;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `ThinkOutputRouter`, `ToolOutputRouter`, `ToolRouteError`, and `currently_in_think`
+  --> crates/hipfire-generate/src/batch.rs:32:5
+   |
+32 |     currently_in_think, ThinkOutputRouter, ToolOutputRouter, ToolRouteError,
+   |     ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+
+warning: unused imports: `EosFilterConfig`, `EosFilter`, and `FilterAction`
+  --> crates/hipfire-generate/src/batch.rs:34:35
+   |
+34 | use hipfire_runtime::eos_filter::{EosFilter, EosFilterConfig, FilterAction};
+   |                                   ^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^
+
+warning: unused import: `hipfire_runtime::llama`
+  --> crates/hipfire-generate/src/batch.rs:35:5
+   |
+35 | use hipfire_runtime::llama;
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_runtime::prompt_frame::ThinkMode`
+  --> crates/hipfire-generate/src/batch.rs:36:5
+   |
+36 | use hipfire_runtime::prompt_frame::ThinkMode;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `SamplerConfig`
+  --> crates/hipfire-generate/src/batch.rs:37:38
+   |
+37 | use hipfire_runtime::sampler::{self, SamplerConfig};
+   |                                      ^^^^^^^^^^^^^
+
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> crates/hipfire-generate/src/engine/serve.rs:764:14
+    |
+764 |             .fetch_update(
+    |              ^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+help: replace the use of the deprecated method
+    |
+764 -             .fetch_update(
+764 +             .try_update(
+    |
+
+warning: `hipfire-arch-inkling2` (lib) generated 2 warnings (run `cargo fix --lib -p hipfire-arch-inkling2` to apply 2 suggestions)
+warning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency
+   --> crates/hipfire-generate/src/fn_batch.rs:140:10
+    |
+140 |         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+    |          ^^^^^^^^^^^^
+    |
+help: replace the use of the deprecated method
+    |
+140 -         .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+140 +         .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
+    |
+
+warning: unused import: `std::io::Write`
+  --> crates/hipfire-generate/src/common.rs:24:5
+   |
+24 | use std::io::Write;
+   |     ^^^^^^^^^^^^^^
+
+warning: unused import: `base64::Engine`
+ --> crates/hipfire-generate/src/qwen.rs:9:5
+  |
+9 | use base64::Engine;
+  |     ^^^^^^^^^^^^^^
+
+warning: unused import: `BufRead`
+  --> crates/hipfire-generate/src/qwen.rs:36:15
+   |
+36 | use std::io::{BufRead, Write};
+   |               ^^^^^^^
+
+warning: unused import: `SpecTarget`
+  --> crates/hipfire-generate/src/dense.rs:43:74
+   |
+43 |     accept_greedy_prefix, ClientEvent, FinishSummary, SpecRequestConfig, SpecTarget, Speculator,
+   |                                                                          ^^^^^^^^^^
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-generate/src/ar.rs:6690:13
+     |
+6690 |         let mut pending_done = serde_json::json!({
+     |             ----^^^^^^^^^^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `turn_boundary` is never read
+    --> crates/hipfire-generate/src/ar.rs:4336:44
+     |
+4336 |       let mut turn_boundary: Option<usize> = None;
+     |                                              ^^^^ this value is reassigned later and never used
+...
+4779 | /         turn_boundary = hipfire_runtime::prompt_frame::user_turn_resume_boundary(
+4780 | |             tokenizer,
+4781 | |             messages_history,
+4782 | |             &new_tokens,
+4783 | |         );
+     | |_________- `turn_boundary` is overwritten here before the previous value is read
+     |
+     = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-generate/src/dense.rs:1202:9
+     |
+1202 |     let mut tool_calls_parsed_count: usize;
+     |         ----^^^^^^^^^^^^^^^^^^^^^^^
+     |         |
+     |         help: remove this `mut`
+
+warning: value assigned to `last_logits` is never read
+    --> crates/hipfire-generate/src/dense.rs:4861:37
+     |
+4861 |     let mut last_logits: Vec<f32> = Vec::new();
+     |                                     ^^^^^^^^^^ this value is reassigned later and never used
+...
+4890 |             Ok(logits) => last_logits = logits,
+     |                           ----------- `last_logits` is overwritten here before the previous value is read
+
+warning: value assigned to `last_pick` is never read
+    --> crates/hipfire-generate/src/dense.rs:5337:33
+     |
+5337 | ...                   last_pick = next_tok;
+     |                       ^^^^^^^^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: value assigned to `last_pick` is never read
+    --> crates/hipfire-generate/src/dense.rs:5333:33
+     |
+5333 | ...                   last_pick = next_tok;
+     |                       ^^^^^^^^^^^^^^^^^^^^
+     |
+     = help: maybe it is overwritten before being read?
+
+warning: value assigned to `last_pick` is never read
+    --> crates/hipfire-generate/src/dense.rs:5747:25
+     |
+5718 |                         last_pick = tok;
+     |                         --------------- `last_pick` is overwritten here before the previous value is read
+...
+5747 |                         last_pick = tok;
+     |                         ^^^^^^^^^^^^^^^ this value is reassigned later and never used
+
+warning: value assigned to `last_pick` is never read
+    --> crates/hipfire-generate/src/dense.rs:5718:25
+     |
+5718 |                         last_pick = tok;
+     |                         ^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+5937 |                     last_pick = bonus;
+     |                     ----------------- `last_pick` is overwritten here before the previous value is read
+
+warning: value assigned to `primed_think` is never read
+     --> crates/hipfire-generate/src/dense.rs:10400:28
+      |
+10400 |     let mut primed_think = false;
+      |                            ^^^^^ this value is reassigned later and never used
+...
+10459 |                 primed_think = rendered.trim_end().ends_with("<think>");
+      |                 ------------------------------------------------------- `primed_think` is overwritten here before the previous value is read
+
+warning: variable does not need to be mutable
+     --> crates/hipfire-generate/src/dense.rs:10862:9
+      |
+10862 |     let mut turn = |role: &str, content: &str, out: &mut String| {
+      |         ----^^^^
+      |         |
+      |         help: remove this `mut`
+
+warning: value assigned to `primed_think` is never read
+    --> crates/hipfire-generate/src/vision.rs:3905:28
+     |
+3905 |     let mut primed_think = false;
+     |                            ^^^^^ this value is reassigned later and never used
+...
+3926 |                 primed_think = hipfire_engine::emit::render_tail_opens_think(&text);
+     |                 ------------------------------------------------------------------- `primed_think` is overwritten here before the previous value is read
+
+warning: `hipfire-engine` (lib) generated 2 warnings (run `cargo fix --lib -p hipfire-engine` to apply 2 suggestions)
+warning: unused variable: `max_think_tokens`
+   --> crates/hipfire-generate/src/lfm3.rs:253:5
+    |
+253 |     max_think_tokens: usize,
+    |     ^^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_max_think_tokens`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `msg`
+    --> crates/hipfire-generate/src/redline.rs:2230:5
+     |
+2230 |     msg: &serde_json::Value,
+     |     ^^^ help: if this is intentional, prefix it with an underscore: `_msg`
+
+warning: unused variable: `model`
+    --> crates/hipfire-generate/src/redline.rs:2231:5
+     |
+2231 |     model: &mut Option<LoadedModel>,
+     |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_model`
+
+warning: variable does not need to be mutable
+   --> crates/hipfire-generate/src/batch.rs:852:9
+    |
+852 |     let mut loop_guards: Vec<hipfire_runtime::loop_guard::LoopGuard> = (0..batch_size)
+    |         ----^^^^^^^^^^^
+    |         |
+    |         help: remove this `mut`
+
+warning: value assigned to `res` is never read
+    --> crates/hipfire-generate/src/batch.rs:1297:48
+     |
+1297 |                 let mut res: Result<bool, _> = Ok(false);
+     |                                                ^^^^^^^^^ this value is reassigned later and never used
+1298 |                 unsafe {
+1299 |                     res = producer.commit_and_classify(
+     |                     --- `res` is overwritten here before the previous value is read
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-generate/src/batch.rs:5864:9
+     |
+5864 |     let mut loop_guards: Vec<hipfire_runtime::loop_guard::LoopGuard> = (0..batch_size)
+     |         ----^^^^^^^^^^^
+     |         |
+     |         help: remove this `mut`
+
+warning: unused variable: `arch_id`
+    --> crates/hipfire-generate/src/batch.rs:5821:92
+     |
+5821 |     let (gpus_ptr, config_ptr, weights_ptr, batch_ptr, tokenizer_ptr, chat_template_clone, arch_id) = unsafe {
+     |                                                                                            ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_arch_id`
+
+warning: unused variable: `admission`
+    --> crates/hipfire-generate/src/batch.rs:6339:17
+     |
+6339 |             let admission = pending_req.admission;
+     |                 ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_admission`
+
+warning: value assigned to `last_receipt` is never read
+    --> crates/hipfire-generate/src/batch.rs:5872:66
+     |
+5872 |     let mut last_receipt: Option<qwen35::Qwen35EpBatchReceipt> = None;
+     |                                                                  ^^^^ this value is reassigned later and never used
+...
+6389 |             last_receipt = Some(receipt);
+     |             ---------------------------- `last_receipt` is overwritten here before the previous value is read
+
+warning: value assigned to `last_receipt` is never read
+    --> crates/hipfire-generate/src/batch.rs:6389:13
+     |
+6389 |             last_receipt = Some(receipt);
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this value is reassigned later and never used
+...
+6506 |         last_receipt = Some(receipt);
+     |         ---------------------------- `last_receipt` is overwritten here before the previous value is read
+
+warning: value assigned to `res` is never read
+    --> crates/hipfire-generate/src/batch.rs:6550:48
+     |
+6550 |                 let mut res: Result<bool, _> = Ok(false);
+     |                                                ^^^^^^^^^ this value is reassigned later and never used
+6551 |                 unsafe {
+6552 |                     res = producer.commit_and_classify(
+     |                     --- `res` is overwritten here before the previous value is read
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-generate/src/fn_batch.rs:1029:12
+     |
+1029 |     let Ok(mut owner) = Owner::of(m, gpu) else {
+     |            ----^^^^^
+     |            |
+     |            help: remove this `mut`
+
+warning: variable does not need to be mutable
+    --> crates/hipfire-generate/src/fn_batch.rs:2322:25
+     |
+2322 |                     let mut owner = Owner::of(m, gpu)?;
+     |                         ----^^^^^
+     |                         |
+     |                         help: remove this `mut`
+
+warning: field `physical_cap` is never read
+  --> crates/hipfire-generate/src/decide/session.rs:94:5
+   |
+92 | struct SessionLimits {
+   |        ------------- field in this struct
+93 |     max_seq: usize,
+94 |     physical_cap: usize,
+   |     ^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `redline_dflash_sample_positions` is never used
+    --> crates/hipfire-generate/src/redline.rs:2389:4
+     |
+2389 | fn redline_dflash_sample_positions(physical_cap: usize, batch: usize) -> Vec<usize> {
+     |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `hipfire-arch-qwen35` (lib) generated 78 warnings (run `cargo fix --lib -p hipfire-arch-qwen35` to apply 41 suggestions)
+warning: `hipfire-loader` (lib) generated 12 warnings (run `cargo fix --lib -p hipfire-loader` to apply 6 suggestions)
+warning: `hipfire-arch-qwen4` (lib) generated 88 warnings (run `cargo fix --lib -p hipfire-arch-qwen4` to apply 14 suggestions)
+warning: `hipfire-generate` (lib) generated 71 warnings (run `cargo fix --lib -p hipfire-generate` to apply 53 suggestions)
+   Compiling hipfire-daemon v0.4.6 (/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/crates/hipfire-daemon)
+warning: unused import: `hipfire_engine::redline::*`
+  --> crates/hipfire-daemon/src/main.rs:35:5
+   |
+35 | use hipfire_engine::redline::*;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `GenerationRouteInputs`, `GenerationRoute`, `QwenArForwardFailAction`, `QwenArRawCommitDisposition`, `QwenArRouteFinish`, `QwenArSemanticProducer`, `QwenArTerminalCause`, `ckpt_interval`, `ckpt_max`, `deepseek4_spec_requested_from_policy`, `deepseek4_spec_requested`, `emit_qwen_ar_done`, `llama_prefill_sample_seed`, `qwen_ar_cache_action`, `qwen_ar_done_value`, `qwen_ar_drain_pending_into_router`, `qwen_ar_finish_route`, `qwen_ar_forward_fail_action`, `qwen_ar_forward_fail_message`, `qwen_ar_observe_and_route`, `qwen_ar_raw_commit_token`, `qwen_ar_route_filter_text`, `qwen_ar_route_think_events`, `reset_core_arch_key`, `select_generation_route`, and `truncate_checkpoints`
+  --> crates/hipfire-daemon/src/main.rs:43:5
+   |
+43 |     ckpt_interval, ckpt_max, deepseek4_spec_requested, deepseek4_spec_requested_from_policy,
+   |     ^^^^^^^^^^^^^  ^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+44 |     emit_qwen_ar_done, generate, llama_prefill_sample_seed, model_retry_reset_eligible,
+   |     ^^^^^^^^^^^^^^^^^            ^^^^^^^^^^^^^^^^^^^^^^^^^
+45 |     qwen_ar_cache_action, qwen_ar_done_value, qwen_ar_drain_pending_into_router,
+   |     ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+46 |     qwen_ar_finish_route, qwen_ar_forward_fail_action, qwen_ar_forward_fail_message,
+   |     ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+47 |     qwen_ar_observe_and_route, qwen_ar_raw_commit_token, qwen_ar_route_filter_text,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^
+48 |     qwen_ar_route_think_events, reset_core_arch_key, select_generation_route, truncate_checkpoints,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^
+49 |     write_error, GenerationRoute, GenerationRouteInputs, QwenArForwardFailAction,
+   |                  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^
+50 |     QwenArRawCommitDisposition, QwenArRouteFinish, QwenArSemanticProducer, QwenArTerminalCause,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `attach_qwen_ep_batch_receipt_evidence`, `drive_qwen_continuous_batch`, and `is_batch_request_eligible`
+  --> crates/hipfire-daemon/src/main.rs:53:5
+   |
+53 |     attach_qwen_ep_batch_receipt_evidence, drive_qwen35_ep_continuous_batch,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+54 |     drive_qwen_continuous_batch, emit_batch_admission_error, emit_uncorrelated_error,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+55 |     is_batch_request_eligible, is_qwen_ep_batch_request_eligible,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `RedlineDeepseek4Snapshot`, `RedlineDsparkArm`, `RedlineDsparkReplayArm`, `RedlineDsparkVerifySnapshot`, `RedlineLfm2MoeSnapshot`, `RedlineQwenSnapshot`, `RedlineSnapshot`, `redline_append_tensor_slice`, `redline_deepseek4_snapshot`, `redline_dspark_shadow_block`, `redline_dspark_verify_guard`, `redline_dspark_verify_snapshot`, `redline_is_dense_lfm`, `redline_lfm2moe_snapshot`, `redline_pm4_prefix_profile_deepseek4`, `redline_prepare_retained_fixture`, `redline_prime_deepseek4`, `redline_prime_dspark_shadow_arm`, `redline_prime_qwen`, `redline_prime_retained_fixture`, `redline_qwen_debug_hashes`, `redline_qwen_snapshot`, `redline_reset_deepseek4`, `redline_reset_lfm2moe`, `redline_reset_qwen`, `redline_run_deepseek4_decode`, `redline_run_direct_fixture`, `redline_run_dspark_capture_arm`, `redline_run_dspark_direct_arm`, `redline_run_dspark_replay_arm`, `redline_shadow_deepseek4`, `redline_shadow_dspark_verify_pm4`, and `redline_snapshot`
+  --> crates/hipfire-daemon/src/main.rs:62:28
+   |
+62 |     handle_redline_shadow, redline_append_tensor_slice, redline_deepseek4_snapshot,
+   |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+63 |     redline_dspark_shadow_block, redline_dspark_verify_guard, redline_dspark_verify_snapshot,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+64 |     redline_is_dense_lfm, redline_lfm2moe_snapshot, redline_pm4_prefix_profile_deepseek4,
+   |     ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+65 |     redline_prepare_retained_fixture, redline_prime_deepseek4, redline_prime_dspark_shadow_arm,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+66 |     redline_prime_qwen, redline_prime_retained_fixture, redline_qwen_debug_hashes,
+   |     ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^
+67 |     redline_qwen_snapshot, redline_reset_deepseek4, redline_reset_lfm2moe, redline_reset_qwen,
+   |     ^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^
+68 |     redline_run_deepseek4_decode, redline_run_direct_fixture, redline_run_dspark_capture_arm,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+69 |     redline_run_dspark_direct_arm, redline_run_dspark_replay_arm, redline_shadow_deepseek4,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^
+70 |     redline_shadow_dspark_verify_pm4, redline_snapshot, RedlineDeepseek4Snapshot, RedlineDsparkArm,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+71 |     RedlineDsparkReplayArm, RedlineDsparkVerifySnapshot, RedlineLfm2MoeSnapshot,
+   |     ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
+72 |     RedlineQwenSnapshot, RedlineSnapshot,
+   |     ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: unused imports: `ThinkOutputRouter`, `ThinkRouteEvent`, `ToolOutputRouter`, `ToolRouteError`, `ToolRouteEvent`, `currently_in_think`, and `extract_tool_calls_from_text`
+  --> crates/hipfire-daemon/src/main.rs:75:5
+   |
+75 |     currently_in_think, extract_tool_calls_from_text, ThinkOutputRouter, ThinkRouteEvent,
+   |     ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+76 |     ToolOutputRouter, ToolRouteError, ToolRouteEvent,
+   |     ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^
+
+warning: unused imports: `EosFilterConfig`, `EosFilter`, and `FilterAction`
+  --> crates/hipfire-daemon/src/main.rs:78:35
+   |
+78 | use hipfire_runtime::eos_filter::{EosFilter, EosFilterConfig, FilterAction};
+   |                                   ^^^^^^^^^  ^^^^^^^^^^^^^^^  ^^^^^^^^^^^^
+
+warning: unused import: `hipfire_runtime::llama`
+  --> crates/hipfire-daemon/src/main.rs:79:5
+   |
+79 | use hipfire_runtime::llama;
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `SamplerConfig` and `self`
+  --> crates/hipfire-daemon/src/main.rs:81:32
+   |
+81 | use hipfire_runtime::sampler::{self, SamplerConfig};
+   |                                ^^^^  ^^^^^^^^^^^^^
+
+warning: unused import: `hipfire_runtime::spec::accept_greedy_prefix`
+  --> crates/hipfire-daemon/src/main.rs:82:5
+   |
+82 | use hipfire_runtime::spec::accept_greedy_prefix;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Arc`, `Condvar`, `Mutex`, and `OnceLock`
+  --> crates/hipfire-daemon/src/main.rs:85:23
+   |
+85 | use std::sync::{mpsc, Arc, Condvar, Mutex, OnceLock};
+   |                       ^^^  ^^^^^^^  ^^^^^  ^^^^^^^^
+
+warning: unused import: `apply_vision_mode_gate`
+   --> crates/hipfire-daemon/src/main.rs:100:21
+    |
+100 | use vision_ladder::{apply_vision_mode_gate, resolve_vision_ladder};
+    |                     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `AsstTurnCache`
+   --> crates/hipfire-daemon/src/main.rs:105:22
+    |
+105 | use hipfire_loader::{AsstTurnCache, LoadedModel};
+    |                      ^^^^^^^^^^^^^
+
+warning: unused imports: `ClientEvent`, `EmitOutcome`, `FinishSummary`, `PrefillOutcome`, `SpecAdvance`, `SpecEmit`, `SpecTarget`, and `StopReason`
+   --> crates/hipfire-daemon/src/main.rs:107:5
+    |
+107 |     ClientEvent, EmitOutcome, FinishSummary, PrefillOutcome, SpecAdvance, SpecEmit, SpecTarget,
+    |     ^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^  ^^^^^^^^^^
+108 |     Speculator, StopReason,
+    |                 ^^^^^^^^^^
+
+warning: unused import: `Speculator`
+   --> crates/hipfire-daemon/src/main.rs:108:5
+    |
+108 |     Speculator, StopReason,
+    |     ^^^^^^^^^^
+
+warning: constant `GLIMMER_SEMANTIC_CONTRACT_VERSION` is never used
+   --> crates/hipfire-daemon/src/main.rs:420:7
+    |
+420 | const GLIMMER_SEMANTIC_CONTRACT_VERSION: u32 = 2;
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `qwen_dflash_malformed_error_value` is never used
+   --> crates/hipfire-daemon/src/main.rs:423:4
+    |
+423 | fn qwen_dflash_malformed_error_value(
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `turn_hash` is never used
+    --> crates/hipfire-daemon/src/slots.rs:2822:8
+     |
+2822 | pub fn turn_hash(s: &str) -> u64 {
+     |        ^^^^^^^^^
+
+warning: function `build_convo` is never used
+    --> crates/hipfire-daemon/src/slots.rs:3122:8
+     |
+3122 | pub fn build_convo(turns: &[(Role, String)], last_user: &str) -> Vec<u64> {
+     |        ^^^^^^^^^^^
+
+warning: function `build_convo_with_system` is never used
+    --> crates/hipfire-daemon/src/slots.rs:3126:8
+     |
+3126 | pub fn build_convo_with_system(
+     |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `hipfire-daemon` (bin "daemon") generated 19 warnings (run `cargo fix --bin "daemon" -p hipfire-daemon` to apply 13 suggestions)
+    Finished `release` profile [optimized] target(s) in 3m 24s

@@ -1,0 +1,27 @@
+
+running 2 tests
+test portable_qsa_ar_matches_serial_bytes ... GPU dev 0: gfx1030 (34.3 GB VRAM, HIP 7.16)
+  pre-compiled kernels: /home/husrcf/.hipfire_kernels/gfx1030
+start=126, rows=1, ties=false, parallel=false: selector and F32 attention match
+start=127, rows=1, ties=false, parallel=true: selector and F32 attention match
+start=2047, rows=1, ties=false, parallel=true: selector and F32 attention match
+start=2048, rows=1, ties=false, parallel=true: selector and F32 attention match
+start=2056, rows=1, ties=true, parallel=true: selector and F32 attention match
+start=4095, rows=1, ties=false, parallel=true: selector and F32 attention match
+start=4096, rows=1, ties=false, parallel=false: selector and F32 attention match
+start=738, rows=1, ties=false, parallel=false: selector and F32 attention match
+ok
+test portable_qsa_prefill_matches_serial_bytes ... GPU dev 0: gfx1030 (34.3 GB VRAM, HIP 7.16)
+  pre-compiled kernels: /home/husrcf/.hipfire_kernels/gfx1030
+start=0, rows=31, ties=false, parallel=false: selector and F32 attention match
+start=0, rows=32, ties=false, parallel=true: selector and F32 attention match
+start=37, rows=39, ties=false, parallel=true: selector and F32 attention match
+start=2037, rows=33, ties=false, parallel=true: selector and F32 attention match
+start=2051, rows=32, ties=true, parallel=true: selector and F32 attention match
+start=4059, rows=37, ties=false, parallel=true: selector and F32 attention match
+start=4060, rows=37, ties=false, parallel=false: selector and F32 attention match
+start=0, rows=32, ties=false, parallel=false: selector and F32 attention match
+ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 119.78s
+

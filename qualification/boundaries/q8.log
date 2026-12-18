@@ -1,0 +1,8 @@
+
+running 1 test
+GPU dev 0: gfx1030 (34.3 GB VRAM, HIP 7.16)
+  pre-compiled kernels: /home/husrcf/.hipfire_kernels/gfx1030
+test gfx1030_q8_lds_prefill_matches_legacy_bytes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
+

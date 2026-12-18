@@ -1,0 +1,57 @@
+{
+  "greedy_ids_match": true,
+  "cases": [
+    {
+      "case": 0,
+      "prompt_tokens": 343,
+      "logits": 248320,
+      "off_sha256": "992ebf6898203c2769d2baaa43aabac6164c3d62f204fec9dbceab418d77c2ae",
+      "on_sha256": "992ebf6898203c2769d2baaa43aabac6164c3d62f204fec9dbceab418d77c2ae",
+      "different_fp32_words": 0,
+      "max_abs": 0.0,
+      "expected_dispatch": true,
+      "off_kernels": {
+        "gemm_q8_0_batched": 1200,
+        "indexed_attention_attention_f32_batched_serial": 10,
+        "indexed_attention_cache_append_f32_batched": 10,
+        "indexed_attention_norm_rope_f32_batched": 30,
+        "indexed_attention_pool_rope_f32": 10,
+        "indexed_attention_select_f32_batched_serial": 10
+      },
+      "on_kernels": {
+        "gemm_q8_0_batched_lds_gfx1030": 200,
+        "indexed_attention_attention_f32_batched": 10,
+        "indexed_attention_cache_append_f32_batched": 10,
+        "indexed_attention_norm_rope_f32_batched": 30,
+        "indexed_attention_pool_rope_f32": 10,
+        "indexed_attention_select_f32_batched": 10
+      }
+    },
+    {
+      "case": 1,
+      "prompt_tokens": 1691,
+      "logits": 248320,
+      "off_sha256": "3bbad1c9c4076b77ca692e938c902590c87fbf9a100a6d880a3742f38191bf32",
+      "on_sha256": "3bbad1c9c4076b77ca692e938c902590c87fbf9a100a6d880a3742f38191bf32",
+      "different_fp32_words": 0,
+      "max_abs": 0.0,
+      "expected_dispatch": true,
+      "off_kernels": {
+        "gemm_q8_0_batched": 5400,
+        "indexed_attention_attention_f32_batched_serial": 20,
+        "indexed_attention_cache_append_f32_batched": 20,
+        "indexed_attention_norm_rope_f32_batched": 60,
+        "indexed_attention_pool_rope_f32": 20,
+        "indexed_attention_select_f32_batched_serial": 20
+      },
+      "on_kernels": {
+        "gemm_q8_0_batched_lds_gfx1030": 400,
+        "indexed_attention_attention_f32_batched": 20,
+        "indexed_attention_cache_append_f32_batched": 20,
+        "indexed_attention_norm_rope_f32_batched": 60,
+        "indexed_attention_pool_rope_f32": 20,
+        "indexed_attention_select_f32_batched": 20
+      }
+    }
+  ]
+}

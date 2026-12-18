@@ -1,0 +1,78 @@
+Recovery output: /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/recovery-20261218T065001Z
+/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/next/bin/daemon: OK
+2026-12-18T00:50:01-06:00 starting partial-input recovery
+2026-12-18T00:50:02-06:00 verifying artifact checksums
+retained defaults visible-127 from /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/recovery-20261217T144041Z/boundaries
+retained defaults visible-128 from /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/recovery-20261217T144041Z/boundaries
+retained defaults visible-2048 from /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/recovery-20261217T144041Z/boundaries
+retained defaults visible-2049 from /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/recovery-20261217T144041Z/boundaries
+retained defaults visible-4096 from /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/recovery-20261217T144041Z/boundaries
+retained defaults visible-4097 from /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/recovery-20261217T144041Z/boundaries
+retained off visible-127 from /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/recovery-20261217T144041Z/boundaries
+retained off visible-128 from /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/recovery-20261217T144041Z/boundaries
+retained off visible-2048 from /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/recovery-20261217T144041Z/boundaries
+retained off visible-2049 from /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/recovery-20261217T144041Z/boundaries
+2026-12-18T00:52:42-06:00 starting off-4096
+true
+2026-12-18T02:55:44-06:00 finished off-4096 (rc=0)
+true
+2026-12-18T02:55:44-06:00 starting off-4097
+true
+2026-12-18T04:58:58-06:00 finished off-4097 (rc=0)
+true
+defaults 390 validated dispatches and IDs
+off 390 validated dispatches and IDs
+2026-12-18T04:58:58-06:00 starting defaults and prefill checks
+2026-12-18T05:01:20-06:00 starting native-defaults
+2026-12-18T05:02:08-06:00 finished native-defaults (rc=0)
+2026-12-18T05:02:08-06:00 starting native-off
+2026-12-18T05:03:26-06:00 finished native-off (rc=0)
+native-defaults fragments match: True resolved settings match: True
+2026-12-18T05:03:26-06:00 starting prefill-off
+2026-12-18T05:06:39-06:00 finished prefill-off (rc=0)
+2026-12-18T05:06:39-06:00 starting prefill-on
+2026-12-18T05:08:06-06:00 finished prefill-on (rc=0)
+{"greedy_ids_match": true, "cases": [{"case": 0, "prompt_tokens": 343, "logits": 248320, "off_sha256": "992ebf6898203c2769d2baaa43aabac6164c3d62f204fec9dbceab418d77c2ae", "on_sha256": "992ebf6898203c2769d2baaa43aabac6164c3d62f204fec9dbceab418d77c2ae", "different_fp32_words": 0, "max_abs": 0.0, "expected_dispatch": true, "off_kernels": {"gemm_q8_0_batched": 1200, "indexed_attention_attention_f32_batched_serial": 10, "indexed_attention_cache_append_f32_batched": 10, "indexed_attention_norm_rope_f32_batched": 30, "indexed_attention_pool_rope_f32": 10, "indexed_attention_select_f32_batched_serial": 10}, "on_kernels": {"gemm_q8_0_batched_lds_gfx1030": 200, "indexed_attention_attention_f32_batched": 10, "indexed_attention_cache_append_f32_batched": 10, "indexed_attention_norm_rope_f32_batched": 30, "indexed_attention_pool_rope_f32": 10, "indexed_attention_select_f32_batched": 10}}, {"case": 1, "prompt_tokens": 1691, "logits": 248320, "off_sha256": "3bbad1c9c4076b77ca692e938c902590c87fbf9a100a6d880a3742f38191bf32", "on_sha256": "3bbad1c9c4076b77ca692e938c902590c87fbf9a100a6d880a3742f38191bf32", "different_fp32_words": 0, "max_abs": 0.0, "expected_dispatch": true, "off_kernels": {"gemm_q8_0_batched": 5400, "indexed_attention_attention_f32_batched_serial": 20, "indexed_attention_cache_append_f32_batched": 20, "indexed_attention_norm_rope_f32_batched": 60, "indexed_attention_pool_rope_f32": 20, "indexed_attention_select_f32_batched_serial": 20}, "on_kernels": {"gemm_q8_0_batched_lds_gfx1030": 400, "indexed_attention_attention_f32_batched": 20, "indexed_attention_cache_append_f32_batched": 20, "indexed_attention_norm_rope_f32_batched": 60, "indexed_attention_pool_rope_f32": 20, "indexed_attention_select_f32_batched": 20}}]}
+2026-12-18T05:08:06-06:00 starting stock ABBA
+2026-12-18T05:10:27-06:00 trial 1: A
+{"label":"warm64","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":64,"ms":632.54,"tok_s":101.2,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"pp512","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":512,"ms":9420.52,"tok_s":54.3,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"pp1024","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":1024,"ms":31579.3,"tok_s":32.4,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"pp2048","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":2048,"ms":168196.8,"tok_s":12.2,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"warm-real","stage":"done","receipt":{"type":"done","id":"warm-real","tokens":4,"tok_s":10.6,"prefill_tokens":30,"prefill_ms":260.5,"prefill_tok_s":115.2,"decode_tok_s":34.5,"decode_ms":116.1,"ttft_ms":260.5,"cached_tokens":0,"finish_reason":"length","attempt_id":1,"loop":"legacy","client_ttft_ms":287.134127}}
+{"label":"real-long","stage":"done","receipt":{"type":"done","id":"real-long","tokens":64,"tok_s":1.2,"prefill_tokens":353,"prefill_ms":5362.3,"prefill_tok_s":65.8,"decode_tok_s":1.3,"decode_ms":48620.1,"ttft_ms":5362.3,"cached_tokens":0,"finish_reason":"length","attempt_id":1,"loop":"legacy","client_ttft_ms":5374.082264}}
+2026-12-18T05:15:47-06:00 trial 2: B
+{"label":"warm64","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":64,"ms":388.66,"tok_s":164.7,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"pp512","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":512,"ms":2466.1,"tok_s":207.6,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"pp1024","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":1024,"ms":5282.95,"tok_s":193.8,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"pp2048","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":2048,"ms":11284.96,"tok_s":181.5,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"warm-real","stage":"done","receipt":{"type":"done","id":"warm-real","tokens":4,"tok_s":10.5,"prefill_tokens":30,"prefill_ms":262.6,"prefill_tok_s":114.3,"decode_tok_s":34.1,"decode_ms":117.2,"ttft_ms":262.6,"cached_tokens":0,"finish_reason":"length","attempt_id":1,"loop":"legacy","client_ttft_ms":289.127519}}
+{"label":"real-long","stage":"done","receipt":{"type":"done","id":"real-long","tokens":64,"tok_s":21.1,"prefill_tokens":353,"prefill_ms":1698.7,"prefill_tok_s":207.8,"decode_tok_s":48.2,"decode_ms":1328.0,"ttft_ms":1698.7,"cached_tokens":0,"finish_reason":"length","attempt_id":1,"loop":"legacy","client_ttft_ms":1711.723638}}
+2026-12-18T05:17:14-06:00 trial 3: B
+{"label":"warm64","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":64,"ms":385.48,"tok_s":166.0,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"pp512","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":512,"ms":2465.89,"tok_s":207.6,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"pp1024","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":1024,"ms":5274.46,"tok_s":194.1,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"pp2048","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":2048,"ms":11287.73,"tok_s":181.4,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"warm-real","stage":"done","receipt":{"type":"done","id":"warm-real","tokens":4,"tok_s":10.5,"prefill_tokens":30,"prefill_ms":262.5,"prefill_tok_s":114.3,"decode_tok_s":33.5,"decode_ms":119.4,"ttft_ms":262.5,"cached_tokens":0,"finish_reason":"length","attempt_id":1,"loop":"legacy","client_ttft_ms":289.743856}}
+{"label":"real-long","stage":"done","receipt":{"type":"done","id":"real-long","tokens":64,"tok_s":21.2,"prefill_tokens":353,"prefill_ms":1699.3,"prefill_tok_s":207.7,"decode_tok_s":48.6,"decode_ms":1317.6,"ttft_ms":1699.3,"cached_tokens":0,"finish_reason":"length","attempt_id":1,"loop":"legacy","client_ttft_ms":1714.773787}}
+2026-12-18T05:18:40-06:00 trial 4: A
+{"label":"warm64","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":64,"ms":631.86,"tok_s":101.3,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"pp512","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":512,"ms":9447.5,"tok_s":54.2,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"pp1024","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":1024,"ms":31608.23,"tok_s":32.4,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"pp2048","stage":"done","profile_only":false,"receipt":{"type":"prefill_result","tokens":2048,"ms":168554.77,"tok_s":12.2,"topology":{"pp":1,"tp":1,"ep":1,"cards":["0"]}}}
+{"label":"warm-real","stage":"done","receipt":{"type":"done","id":"warm-real","tokens":4,"tok_s":10.5,"prefill_tokens":30,"prefill_ms":261.9,"prefill_tok_s":114.5,"decode_tok_s":33.8,"decode_ms":118.3,"ttft_ms":261.9,"cached_tokens":0,"finish_reason":"length","attempt_id":1,"loop":"legacy","client_ttft_ms":290.375465}}
+{"label":"real-long","stage":"done","receipt":{"type":"done","id":"real-long","tokens":64,"tok_s":1.2,"prefill_tokens":353,"prefill_ms":5355.3,"prefill_tok_s":65.9,"decode_tok_s":1.3,"decode_ms":48700.4,"ttft_ms":5355.3,"cached_tokens":0,"finish_reason":"length","attempt_id":1,"loop":"legacy","client_ttft_ms":5369.41096}}
+| Metric | A1 | B1 | B2 | A2 | A median | B median | Speedup |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| PP512 (tok/s) | 54.349 | 207.615 | 207.633 | 54.194 | 54.272 | 207.624 | 3.826x |
+| PP1024 (tok/s) | 32.426 | 193.831 | 194.143 | 32.397 | 32.411 | 193.987 | 5.985x |
+| PP2048 (tok/s) | 12.176 | 181.480 | 181.436 | 12.150 | 12.163 | 181.458 | 14.919x |
+| Real prefill (tok/s) | 65.830 | 207.806 | 207.733 | 65.916 | 65.873 | 207.769 | 3.154x |
+| Client TTFT (s) | 5.374 | 1.712 | 1.715 | 5.369 | 5.372 | 1.713 | 3.135x |
+| Client decode (tok/s) | 1.296 | 47.804 | 48.279 | 1.294 | 1.295 | 48.041 | 37.099x |
+
+Real prompt tokens: 353.
+Output token counts: [64, 64, 64, 64].
+Finish reasons: ['length', 'length', 'length', 'length'].
+Streamed fragments and finish reason match across all four arms: True.
+2026-12-18T05:24:08-06:00 finished recovery and ABBA

@@ -1,0 +1,15 @@
+{"label": "diag", "stage": "start", "command": "diag"}
+{"label": "load", "stage": "start", "command": "load"}
+{"label": "warm64", "stage": "start", "command": "bench_prefill"}
+{"label": "warm64", "stage": "done", "profile_only": false, "receipt": {"type": "prefill_result", "tokens": 64, "ms": 631.86, "tok_s": 101.3, "topology": {"pp": 1, "tp": 1, "ep": 1, "cards": ["0"]}}}
+{"label": "pp512", "stage": "start", "command": "bench_prefill"}
+{"label": "pp512", "stage": "done", "profile_only": false, "receipt": {"type": "prefill_result", "tokens": 512, "ms": 9447.5, "tok_s": 54.2, "topology": {"pp": 1, "tp": 1, "ep": 1, "cards": ["0"]}}}
+{"label": "pp1024", "stage": "start", "command": "bench_prefill"}
+{"label": "pp1024", "stage": "done", "profile_only": false, "receipt": {"type": "prefill_result", "tokens": 1024, "ms": 31608.23, "tok_s": 32.4, "topology": {"pp": 1, "tp": 1, "ep": 1, "cards": ["0"]}}}
+{"label": "pp2048", "stage": "start", "command": "bench_prefill"}
+{"label": "pp2048", "stage": "done", "profile_only": false, "receipt": {"type": "prefill_result", "tokens": 2048, "ms": 168554.77, "tok_s": 12.2, "topology": {"pp": 1, "tp": 1, "ep": 1, "cards": ["0"]}}}
+{"label": "warm-real", "stage": "start", "command": "generate"}
+{"label": "warm-real", "stage": "done", "receipt": {"type": "done", "id": "warm-real", "tokens": 4, "tok_s": 10.5, "prefill_tokens": 30, "prefill_ms": 261.9, "prefill_tok_s": 114.5, "decode_tok_s": 33.8, "decode_ms": 118.3, "ttft_ms": 261.9, "cached_tokens": 0, "finish_reason": "length", "attempt_id": 1, "loop": "legacy", "client_ttft_ms": 290.375465}}
+{"label": "real-long", "stage": "start", "command": "generate"}
+{"label": "real-long", "stage": "done", "receipt": {"type": "done", "id": "real-long", "tokens": 64, "tok_s": 1.2, "prefill_tokens": 353, "prefill_ms": 5355.3, "prefill_tok_s": 65.9, "decode_tok_s": 1.3, "decode_ms": 48700.4, "ttft_ms": 5355.3, "cached_tokens": 0, "finish_reason": "length", "attempt_id": 1, "loop": "legacy", "client_ttft_ms": 5369.41096}}
+{"label": "unload", "stage": "start", "command": "unload"}

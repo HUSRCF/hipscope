@@ -1,0 +1,7 @@
+{"label": "diag", "stage": "start", "command": "diag"}
+{"label": "load", "stage": "start", "command": "load"}
+{"label": "warm-real", "stage": "start", "command": "generate"}
+{"label": "warm-real", "stage": "done", "receipt": {"type": "done", "id": "warm-real", "tokens": 4, "tok_s": 8.7, "prefill_tokens": 30, "prefill_ms": 341.4, "prefill_tok_s": 87.9, "decode_tok_s": 33.7, "decode_ms": 118.6, "ttft_ms": 341.4, "cached_tokens": 0, "finish_reason": "length", "attempt_id": 1, "loop": "legacy", "client_ttft_ms": 368.367473}}
+{"label": "real-long", "stage": "start", "command": "generate"}
+{"label": "real-long", "stage": "done", "receipt": {"type": "done", "id": "real-long", "tokens": 32, "tok_s": 1.2, "prefill_tokens": 353, "prefill_ms": 5333.9, "prefill_tok_s": 66.2, "decode_tok_s": 1.5, "decode_ms": 21838.2, "ttft_ms": 5333.9, "cached_tokens": 0, "finish_reason": "length", "attempt_id": 1, "loop": "legacy", "client_ttft_ms": 5348.117974}}
+{"label": "unload", "stage": "start", "command": "unload"}

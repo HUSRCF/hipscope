@@ -1,0 +1,34 @@
+diff --git a/crates/hipfire-arch-qwen4/examples/qwen4_greedy_ids.rs b/crates/hipfire-arch-qwen4/examples/qwen4_greedy_ids.rs
+--- a/crates/hipfire-arch-qwen4/examples/qwen4_greedy_ids.rs
++++ b/crates/hipfire-arch-qwen4/examples/qwen4_greedy_ids.rs
+@@ -739,11 +739,27 @@ impl Model {
+         let mut ids = Vec::with_capacity(max_new);
+         while ids.len() < max_new {
+             // Runs the pending token (first step) or the argmax of the
+             // previous decode row, and returns the token it ran.
+-            let token = self
++            let symbols = std::sync::Arc::new(std::sync::Mutex::new(
++                Vec::<String>::new(),
++            ));
++            let tally = symbols.clone();
++            let previous = self.gpu.set_lab_launch_observer(Some(std::sync::Arc::new(
++                move |_, launch| {
++                    if launch.symbol.starts_with("indexed_attention_") {
++                        tally.lock().unwrap().push(launch.symbol.to_string());
++                    }
++                    Ok(())
++                },
++            )));
++            let result = self
+                 .bundle
+-                .forward_token_or_argmax(&mut self.gpu, pending.take(), &self.decode_logits)
+-                .map_err(|e| format!("decode: {e}"))?;
++                .forward_token_or_argmax(&mut self.gpu, pending.take(), &self.decode_logits);
++            self.gpu.set_lab_launch_observer(previous);
++            let token = result.map_err(|e| format!("decode: {e}"))?;
++            let visible = prompt.len() + ids.len() + 1;
++            let symbols = symbols.lock().unwrap();
++            eprintln!("gfx1030-qsa-witness {}", serde_json::json!({"prompt_len":prompt.len(),"step":ids.len(),"visible":visible,"token_id":token,"symbols":&*symbols}));
+             ids.push(token);
+             if token == self.eos_token || self.tokenizer.is_terminator(token) {
+                 return Ok((ids, "stop", prefill_s, route));

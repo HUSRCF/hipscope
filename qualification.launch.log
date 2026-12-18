@@ -1,0 +1,12 @@
+2026-12-17T00:48:20-06:00 building GPU oracles
+2026-12-17T00:50:54-06:00 building greedy ID and dispatch witness
+2026-12-17T00:53:40-06:00 verifying artifact checksums
+2026-12-17T00:56:06-06:00 starting qsa
+true
+2026-12-17T00:58:07-06:00 finished qsa (rc=0)
+2026-12-17T00:58:07-06:00 starting q8
+true
+2026-12-17T00:58:11-06:00 finished q8 (rc=0)
+2026-12-17T00:58:11-06:00 starting defaults
+true
+2026-12-17T03:58:11-06:00 finished defaults (rc=124)

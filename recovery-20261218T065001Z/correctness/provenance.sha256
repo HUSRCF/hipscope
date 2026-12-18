@@ -1,0 +1,6 @@
+1d061cdc1822a0ae16f1585b3a9c3ed2b1de8c0af228102df678f220884d400c  /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/next/bin/daemon
+7e5e4ede1eeeff6fdacfd6bc4f13fd9f60fa5c5a39e12af0ac4b0c2db792d946  /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/next/bin/qwen4_prefill_bytes_witness
+81bc38e7f650b0245adfdd61d82a190c7d4c809bb3dc3199b2fb2864450ead10  /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/src/benchmarks/prompts/deepseek4_mq2r_prose_ctx8192.txt
+849ac2a87d9923b42496230585df40754989f4a13c027e4cdd1dec4131749b25  /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/recovery-20261218T065001Z/correctness/pr1357-prefill-and-defaults-w6800.sh
+1c685ca1990ac11a4372164242406d16f0d897a34541a7ead3562aae55b42ad1  /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/recovery-20261218T065001Z/correctness/profile-prefill.py
+a941a270699d6d361dfe49a47b6fb644987d51a75da9b015b7b7737e77486d67  /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/recovery-20261218T065001Z/correctness/pr1357-prefill-bytes-witness.patch

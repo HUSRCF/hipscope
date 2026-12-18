@@ -1,0 +1,6 @@
+1e76f7c9b62079eebe480f601a8f44acbdd15f19322cd4d2fb114ec6839a7463  /home/husrcf/Code/ProtBind/hipfire-w6800-qwen4-pr-a4a3c354-abba/target/release/examples/qwen4_greedy_ids
+0115529260518b04a292047d98fc507294c68fc8115aa2ca2007c2654d23d0cf  /home/husrcf/Code/ProtBind/hipfire-w6800-qwen4-pr-a4a3c354-abba/target/release/build/rdna-compute/adaa88eb0eff1838/out/qsa_gfx1030_prefill_oracle-adaa88eb0eff1838
+3916ecc54ec0c071e2b1319d7a87e79739718f4f8655dc24ad5bdab8966dc67c  /home/husrcf/Code/ProtBind/hipfire-w6800-qwen4-pr-a4a3c354-abba/target/release/build/rdna-compute/9ee2ebbf7b92739b/out/gemm_q8_0_batched_lds_gfx1030-9ee2ebbf7b92739b
+cbae21ee96e340e5736ea59ccc65ce9c17eea33247942a0d693c22b345cb7d3c  /home/husrcf/.hipfire/models/qwen4-35b-a3b.mq4-xts-rtn-sym
+06c440ceb2ab45ade39834d0f5bdf905198b6a46bcc54427ee01f205ab2e9546  /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/scripts/pr1357-review-boundaries.sh
+e00aea836b53172f86a70e85e065ebac7604fc8d045d5a5de157bdceaa351e28  /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/qualification/boundaries/prompts.jsonl

@@ -1,0 +1,67 @@
+diff --git a/crates/hipfire-arch-qwen4/examples/qwen4_prefill_bytes_witness.rs b/crates/hipfire-arch-qwen4/examples/qwen4_prefill_bytes_witness.rs
+--- a/crates/hipfire-arch-qwen4/examples/qwen4_prefill_bytes_witness.rs
++++ b/crates/hipfire-arch-qwen4/examples/qwen4_prefill_bytes_witness.rs
+@@ -685,3 +685,5 @@
+         resume_at: Option<usize>,
+         max_new: usize,
++        witness_dir: &Path,
++        ordinal: usize,
+     ) -> Result<(Vec<u32>, &'static str, f64, Vec<Option<Value>>), String> {
+@@ -701,4 +703,18 @@
+         }
+         let prefill_started = std::time::Instant::now();
++        let symbols = std::sync::Arc::new(std::sync::Mutex::new(
++            std::collections::BTreeMap::<String, u64>::new(),
++        ));
++        let tally = symbols.clone();
++        let previous = self.gpu.set_lab_launch_observer(Some(std::sync::Arc::new(
++            move |_, launch| {
++                if launch.symbol.starts_with("indexed_attention_")
++                    || launch.symbol.starts_with("gemm_q8_0_batched")
++                {
++                    *tally.lock().unwrap().entry(launch.symbol.into()).or_default() += 1;
++                }
++                Ok(())
++            },
++        )));
+         let mut route = Vec::new();
+         match resume_at {
+@@ -728,11 +744,27 @@
+             }
+         }
++        self.gpu.set_lab_launch_observer(previous);
+         let row = self
+             .gpu
+             .download_f32(&self.prompt_logits)
+             .map_err(|e| e.to_string())?;
+         let prefill_s = prefill_started.elapsed().as_secs_f64();
+         if row.iter().any(|v| !v.is_finite()) {
+             return Err("non-finite prefill logits".into());
+         }
++        let file = witness_dir.join(format!("prefill-{ordinal:02}.f32le"));
++        let mut dump = std::io::BufWriter::new(
++            std::fs::File::create(&file).map_err(|e| format!("create {}: {e}", file.display()))?,
++        );
++        for value in &row {
++            dump.write_all(&value.to_le_bytes())
++                .map_err(|e| format!("write {}: {e}", file.display()))?;
++        }
++        dump.flush()
++            .map_err(|e| format!("flush {}: {e}", file.display()))?;
++        eprintln!(
++            "gfx1030-prefill-witness {}",
++            serde_json::json!({"ordinal": ordinal, "prompt_tokens": prompt.len(),
++                "logits": row.len(), "symbols": &*symbols.lock().unwrap()})
++        );
+         let mut pending = Some(hipfire_runtime::llama::argmax(&row));
+@@ -762,2 +793,5 @@
+     let args = parse_args(argv).map_err(|e| format!("{e}\n{USAGE}"))?;
++    let witness_dir = std::env::var_os("PREFILL_WITNESS_DIR")
++        .map(PathBuf::from)
++        .ok_or("PREFILL_WITNESS_DIR is required for this validation example")?;
+     // Parse everything before the expensive model load.
+@@ -785,3 +819,3 @@
+         let (ids, finish, prefill_s, route) = model
+-            .generate(&prompt, record.resume_at, args.max_new_tokens)
++            .generate(&prompt, record.resume_at, args.max_new_tokens, &witness_dir, i)
+             .map_err(|e| format!("record {label}: {e}"))?;

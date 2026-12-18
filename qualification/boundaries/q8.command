@@ -1,0 +1,1 @@
+timeout --signal=TERM --kill-after=20s 20m /home/husrcf/Code/ProtBind/hipfire-w6800-qwen4-pr-a4a3c354-abba/target/release/build/rdna-compute/9ee2ebbf7b92739b/out/gemm_q8_0_batched_lds_gfx1030-9ee2ebbf7b92739b gfx1030_q8_lds_prefill_matches_legacy_bytes --exact --ignored --nocapture 

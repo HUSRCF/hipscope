@@ -1,0 +1,32 @@
+Recovery output: /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/recovery-20261217T144041Z
+/home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/next/bin/daemon: OK
+2026-12-17T08:40:41-06:00 starting partial-input recovery
+2026-12-17T08:40:42-06:00 verifying artifact checksums
+retained defaults visible-127 from /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/qualification/boundaries
+retained defaults visible-128 from /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/qualification/boundaries
+retained defaults visible-2048 from /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/qualification/boundaries
+retained defaults visible-2049 from /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/qualification/boundaries
+retained defaults visible-4096 from /home/husrcf/Code/ProtBind/hipfire-pr1357-1126a6bc/qualification/boundaries
+2026-12-17T08:42:55-06:00 starting defaults-4097
+true
+2026-12-17T10:46:18-06:00 finished defaults-4097 (rc=0)
+true
+2026-12-17T10:46:18-06:00 starting off-127
+true
+2026-12-17T10:47:16-06:00 finished off-127 (rc=0)
+true
+2026-12-17T10:47:16-06:00 starting off-128
+true
+2026-12-17T10:48:17-06:00 finished off-128 (rc=0)
+true
+2026-12-17T10:48:17-06:00 starting off-2048
+true
+2026-12-17T11:41:32-06:00 finished off-2048 (rc=0)
+true
+2026-12-17T11:41:32-06:00 starting off-2049
+true
+2026-12-17T12:34:49-06:00 finished off-2049 (rc=0)
+true
+2026-12-17T12:34:49-06:00 starting off-4096
+true
+2026-12-17T13:12:14-06:00 finished off-4096 (rc=143)
