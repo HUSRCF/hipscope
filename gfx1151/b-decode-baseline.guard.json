@@ -1,0 +1,3230 @@
+{
+  "schema_version": 3,
+  "accounting": "vram_plus_gtt",
+  "guard_kind": "sampled_not_hard_limit",
+  "counter_source": "sysfs",
+  "limitations": "Device-wide sampling can miss short spikes or overshoot; not a hard allocation cap. Escaped process groups are not contained. Unrelated GPU users are never signalled.",
+  "pci_bdf": "0000:c6:00.0",
+  "command": [
+    "./qwen35_tiered_kv_oracle",
+    "--mode",
+    "baseline",
+    "--model",
+    "/home/husrcf/.hipfire/models/qwen3.8-27b.mq4-xts",
+    "--prompt-file",
+    "mq4v2_k5120_long_ar.txt",
+    "--prefix-records",
+    "288",
+    "--window-blocks",
+    "8",
+    "--decode-tokens",
+    "1024",
+    "--out",
+    "/home/husrcf/kv939.ZFWMvd0p/b-decode-baseline.json"
+  ],
+  "limit_bytes": 25769803776,
+  "safety_margin_bytes": 536870912,
+  "guard_limit_bytes": 25232932864,
+  "sample_interval_seconds": 0.05,
+  "baseline_bytes": 319119360,
+  "peak_bytes": 17448001536,
+  "peak_delta_bytes": 17128882176,
+  "samples": [
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.0006891869998071343,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.0016910020203795284,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.05203397601144388,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.10232714199810289,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.15259015900664963,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.20281844699638896,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.2530715340108145,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.30328720301622525,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.353541899996344,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.4037472290219739,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.45394074902287684,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.5041162990091834,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.5543812760151923,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.6045941550110001,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.6547543460037559,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.7049415759975091,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.7552114330173936,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.8054179419996217,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.8556156209961046,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.9058430300210603,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 0.9560796779987868,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.0063432550232392,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.0565766930230893,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.1068024720007088,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.157033199997386,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.2074478120193817,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.2576764200057369,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.307893218996469,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.3581073280074634,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.408442012994783,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.4586555130081251,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.5088576020207256,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.5590741120104212,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.609391036996385,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.6595146199979354,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.7095987230131868,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.7596821070183069,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.8097781609976664,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.8598732240207028,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.9099578380119056,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 1.9600469309953041,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.0101269150036387,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.060216019017389,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.1102986330224667,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.160387776006246,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.2105320380069315,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.2606804789975286,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.3107919820176903,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.360922343999846,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.4110679660225287,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.461202619015239,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.5113218520127703,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.5614513939945027,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.611561668018112,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.661700340016978,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.7118798709998373,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.762054782011546,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.812181394023355,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.86239982402185,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.912633503001416,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 2.962876192003023,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.0131212400156073,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.0633513890206814,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.113538289995631,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.1636552330164704,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.2137743060011417,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.2639361470064614,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.3141300980059896,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.364402526000049,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.4146295149985235,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.4648748740146402,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.515109872998437,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.5654686290072277,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.615684129006695,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.665922957996372,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.7161304280161858,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.7663673470087815,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.816587467008503,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.8667558990127873,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.9168699430010747,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 3.9669970350223593,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.017108408996137,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.067325429001357,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.1175358690088615,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.167761439020978,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.2179757289995905,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.2682015690079425,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.318420949013671,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.3686673380143475,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.418879878008738,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.469117238011677,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.519337967998581,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.569565368001349,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.6197724690136965,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.669994369003689,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.720211139007006,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.770436529011931,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.820654250012012,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.870876530010719,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.921128368994687,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 4.971434895996936,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.021677226002794,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.071934945008252,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.122184144012863,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.172457813023357,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.222702952014515,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.272956741013331,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.3232391189958435,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.373518186999718,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.423757867014501,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.474010627018288,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.524296885007061,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.5745434050040785,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.624776784999995,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.6750244750001,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.725298254023073,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.775561243004631,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.82579444302246,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.8760505730169825,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.926434718014207,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 5.976705695997225,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.0269520160218235,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.077197336009704,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.127446655998938,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.177686286013341,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.227925176004646,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.2781892950006295,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.328576910018455,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.378832059010165,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.429087319003884,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.479400976997567,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.529491492023226,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.579551219008863,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.6296060160093475,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.679657382017467,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.7297046490130015,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.77976706600748,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.829814143013209,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.879862219997449,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.929908437014092,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 6.9799552140175365,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.029997691017343,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.080049387004692,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.130090085003758,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.180133601999842,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.230176579003455,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.280239295010688,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.33028703200398,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.380335419002222,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.4303838460182305,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.4804828820051625,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.530652245011879,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.580840848007938,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.631043910019798,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.681185513996752,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.731394355010707,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.781517860013992,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.8316327950160485,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.881748020008672,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.9318632050126325,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 7.981980420008767,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.032096014998388,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.082213460002095,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.132338915020227,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.18248686901643,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.232714790006867,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.282951080997009,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.333190842007753,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.38343263301067,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.433716682018712,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.484017351001967,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.534433616005117,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.584675997000886,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.634940968011506,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.68517324901768,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.7355329359998,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.785821644996759,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.836139604012715,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.88647504200344,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.936711162998108,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 8.986949404003099,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.037221124017378,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.087517833017046,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.137688317016,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.187888518994441,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.238130690006074,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.28854562601191,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.338817405019654,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.389066686009755,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.439356726012193,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.48959978800849,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.539856759016402,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.590106400020886,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.64029568299884,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.690422428015154,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.740649290004512,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.790841694019036,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.840969329001382,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.891119534004247,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.941302667022683,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 9.99142243200913,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.041549068002496,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.091663514001993,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.141775800002506,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.191897545009851,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.242010390997166,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.292134347022511,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.342484034015797,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.392638418998104,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.443006265995791,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.493168601009529,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.543407223012764,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.59357777700643,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.643729052011622,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.693840318010189,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.743961704021785,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.794081710017053,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.844219826016342,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.89434337199782,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.944467157009058,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 10.994579214020632,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.044717719021719,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.094829355017282,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.144941402017139,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.195069197012344,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.24521329201525,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.295360857999185,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.345499463001033,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.395637809007894,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.445787614007713,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.49592875901726,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.5460401760065,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.59617661201628,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.646396494994406,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.696625058015343,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.746777723019477,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.796925708011258,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.84704107500147,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.897156681021443,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.94738986401353,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 11.997640656016301,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.047905576997437,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.098183488007635,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.148458189010853,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.198706031020265,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.248951643006876,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.299222335015656,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.349438378005289,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.399583234015154,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.449715290014865,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.499829437001608,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.54994915300631,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.60006145000807,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.650174438022077,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.700373191997642,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.75050450800336,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.800657304003835,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.850772160018096,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.900923576002242,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 12.951039833016694,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 13.001155110017862,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 13.051360384008149,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 13.101504740014207,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 13.151636826019967,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 13.201778632006608,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 13.251896108995425,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 13.302055303996895,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 13.352204299997538,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 13.402449373010313,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 13.452659577014856,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 13.503034255001694,
+      "vram_used_bytes": 271044608,
+      "raw": "271044608\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 13.553900657017948,
+      "vram_used_bytes": 271044608,
+      "raw": "271044608\n"
+    },
+    {
+      "gtt_used_bytes": 48099328,
+      "raw_gtt": "48099328\n",
+      "elapsed_seconds": 13.60439189200406,
+      "vram_used_bytes": 271060992,
+      "raw": "271060992\n"
+    },
+    {
+      "gtt_used_bytes": 52322304,
+      "raw_gtt": "52322304\n",
+      "elapsed_seconds": 13.65462675501476,
+      "vram_used_bytes": 271081472,
+      "raw": "271081472\n"
+    },
+    {
+      "gtt_used_bytes": 52322304,
+      "raw_gtt": "52322304\n",
+      "elapsed_seconds": 13.704863398015732,
+      "vram_used_bytes": 271081472,
+      "raw": "271081472\n"
+    },
+    {
+      "gtt_used_bytes": 52322304,
+      "raw_gtt": "52322304\n",
+      "elapsed_seconds": 13.75510514099733,
+      "vram_used_bytes": 271081472,
+      "raw": "271081472\n"
+    },
+    {
+      "gtt_used_bytes": 52322304,
+      "raw_gtt": "52322304\n",
+      "elapsed_seconds": 13.805385723011568,
+      "vram_used_bytes": 271081472,
+      "raw": "271081472\n"
+    },
+    {
+      "gtt_used_bytes": 52322304,
+      "raw_gtt": "52322304\n",
+      "elapsed_seconds": 13.85560125601478,
+      "vram_used_bytes": 271081472,
+      "raw": "271081472\n"
+    },
+    {
+      "gtt_used_bytes": 52322304,
+      "raw_gtt": "52322304\n",
+      "elapsed_seconds": 13.905879227997502,
+      "vram_used_bytes": 271081472,
+      "raw": "271081472\n"
+    },
+    {
+      "gtt_used_bytes": 52322304,
+      "raw_gtt": "52322304\n",
+      "elapsed_seconds": 13.956148919998668,
+      "vram_used_bytes": 271081472,
+      "raw": "271081472\n"
+    },
+    {
+      "gtt_used_bytes": 52322304,
+      "raw_gtt": "52322304\n",
+      "elapsed_seconds": 14.006348374998197,
+      "vram_used_bytes": 271081472,
+      "raw": "271081472\n"
+    },
+    {
+      "gtt_used_bytes": 52322304,
+      "raw_gtt": "52322304\n",
+      "elapsed_seconds": 14.05647321100696,
+      "vram_used_bytes": 271081472,
+      "raw": "271081472\n"
+    },
+    {
+      "gtt_used_bytes": 52322304,
+      "raw_gtt": "52322304\n",
+      "elapsed_seconds": 14.106600639002863,
+      "vram_used_bytes": 271081472,
+      "raw": "271081472\n"
+    },
+    {
+      "gtt_used_bytes": 52322304,
+      "raw_gtt": "52322304\n",
+      "elapsed_seconds": 14.156764554005349,
+      "vram_used_bytes": 271081472,
+      "raw": "271081472\n"
+    },
+    {
+      "gtt_used_bytes": 52322304,
+      "raw_gtt": "52322304\n",
+      "elapsed_seconds": 14.206896531017264,
+      "vram_used_bytes": 271081472,
+      "raw": "271081472\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 14.257192022021627,
+      "vram_used_bytes": 1809129472,
+      "raw": "1809129472\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 14.307443265017355,
+      "vram_used_bytes": 1809129472,
+      "raw": "1809129472\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 14.357701586995972,
+      "vram_used_bytes": 1811226624,
+      "raw": "1811226624\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 14.407928900996922,
+      "vram_used_bytes": 1811226624,
+      "raw": "1811226624\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 14.458181344001787,
+      "vram_used_bytes": 1811226624,
+      "raw": "1811226624\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 14.508533982996596,
+      "vram_used_bytes": 1811226624,
+      "raw": "1811226624\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 14.55871185901924,
+      "vram_used_bytes": 1811226624,
+      "raw": "1811226624\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 14.609001181001076,
+      "vram_used_bytes": 2488606720,
+      "raw": "2488606720\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 14.659261063003214,
+      "vram_used_bytes": 2488606720,
+      "raw": "2488606720\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 14.70952359601506,
+      "vram_used_bytes": 2582978560,
+      "raw": "2582978560\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 14.75983292699675,
+      "vram_used_bytes": 2698321920,
+      "raw": "2698321920\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 14.810090200015111,
+      "vram_used_bytes": 2840928256,
+      "raw": "2840928256\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 14.86037791200215,
+      "vram_used_bytes": 2954174464,
+      "raw": "2954174464\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 14.910663954011397,
+      "vram_used_bytes": 3098877952,
+      "raw": "3098877952\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 14.960968985018553,
+      "vram_used_bytes": 3226804224,
+      "raw": "3226804224\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.011235797021072,
+      "vram_used_bytes": 3352633344,
+      "raw": "3352633344\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.061496530019213,
+      "vram_used_bytes": 3465879552,
+      "raw": "3465879552\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.111798821017146,
+      "vram_used_bytes": 3790938112,
+      "raw": "3790938112\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.162144401023397,
+      "vram_used_bytes": 4252315648,
+      "raw": "4252315648\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.21245220201672,
+      "vram_used_bytes": 4577374208,
+      "raw": "4577374208\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.262747683998896,
+      "vram_used_bytes": 4722077696,
+      "raw": "4722077696\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.313051905017346,
+      "vram_used_bytes": 4847906816,
+      "raw": "4847906816\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.363350376021117,
+      "vram_used_bytes": 4944375808,
+      "raw": "4944375808\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.413635858014459,
+      "vram_used_bytes": 5086982144,
+      "raw": "5086982144\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.463874942011898,
+      "vram_used_bytes": 5231689728,
+      "raw": "5231689728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.51409684700775,
+      "vram_used_bytes": 5344935936,
+      "raw": "5344935936\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.564343180012656,
+      "vram_used_bytes": 5460279296,
+      "raw": "5460279296\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.614655532001052,
+      "vram_used_bytes": 5623857152,
+      "raw": "5623857152\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.664864676014986,
+      "vram_used_bytes": 5730811904,
+      "raw": "5730811904\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.71511656002258,
+      "vram_used_bytes": 5873418240,
+      "raw": "5873418240\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.765330285008531,
+      "vram_used_bytes": 5969887232,
+      "raw": "5969887232\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.81559639700572,
+      "vram_used_bytes": 6085230592,
+      "raw": "6085230592\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.865899908996653,
+      "vram_used_bytes": 6248812544,
+      "raw": "6248812544\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.916188071016222,
+      "vram_used_bytes": 6343184384,
+      "raw": "6343184384\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 15.966452713997569,
+      "vram_used_bytes": 6500470784,
+      "raw": "6500470784\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.016722057014704,
+      "vram_used_bytes": 6613716992,
+      "raw": "6613716992\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.066991090017837,
+      "vram_used_bytes": 6756323328,
+      "raw": "6756323328\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.1172714419954,
+      "vram_used_bytes": 6871666688,
+      "raw": "6871666688\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.167582854017382,
+      "vram_used_bytes": 7016370176,
+      "raw": "7016370176\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.217824196995934,
+      "vram_used_bytes": 7129620480,
+      "raw": "7129620480\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.268063511000946,
+      "vram_used_bytes": 7274323968,
+      "raw": "7274323968\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.31840577101684,
+      "vram_used_bytes": 7400153088,
+      "raw": "7400153088\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.368684094020864,
+      "vram_used_bytes": 7542759424,
+      "raw": "7542759424\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.418947877013125,
+      "vram_used_bytes": 7639228416,
+      "raw": "7639228416\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.469221600011224,
+      "vram_used_bytes": 7802806272,
+      "raw": "7802806272\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.519460215000436,
+      "vram_used_bytes": 7918149632,
+      "raw": "7918149632\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.569721188017866,
+      "vram_used_bytes": 8060755968,
+      "raw": "8060755968\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.619990951003274,
+      "vram_used_bytes": 8186589184,
+      "raw": "8186589184\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.67029280299903,
+      "vram_used_bytes": 8331292672,
+      "raw": "8331292672\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.720632454002043,
+      "vram_used_bytes": 8427761664,
+      "raw": "8427761664\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.770886048005195,
+      "vram_used_bytes": 8572465152,
+      "raw": "8572465152\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.821115452010417,
+      "vram_used_bytes": 8685711360,
+      "raw": "8685711360\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.87143964401912,
+      "vram_used_bytes": 8895426560,
+      "raw": "8895426560\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.921695616998477,
+      "vram_used_bytes": 9195323392,
+      "raw": "9195323392\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 16.971934611006873,
+      "vram_used_bytes": 9310666752,
+      "raw": "9310666752\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.022175876016263,
+      "vram_used_bytes": 9423912960,
+      "raw": "9423912960\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.072443279001163,
+      "vram_used_bytes": 9587490816,
+      "raw": "9587490816\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.122687623021193,
+      "vram_used_bytes": 9681862656,
+      "raw": "9681862656\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.172952035994967,
+      "vram_used_bytes": 9839149056,
+      "raw": "9839149056\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.223188800999196,
+      "vram_used_bytes": 9952395264,
+      "raw": "9952395264\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.27345126401633,
+      "vram_used_bytes": 10097098752,
+      "raw": "10097098752\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.323725387017475,
+      "vram_used_bytes": 10355052544,
+      "raw": "10355052544\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.374002930009738,
+      "vram_used_bytes": 10516533248,
+      "raw": "10516533248\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.424262924003415,
+      "vram_used_bytes": 10671722496,
+      "raw": "10671722496\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.474575666012242,
+      "vram_used_bytes": 10789163008,
+      "raw": "10789163008\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.524744873022428,
+      "vram_used_bytes": 10931769344,
+      "raw": "10931769344\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.574978148011724,
+      "vram_used_bytes": 11047112704,
+      "raw": "11047112704\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.625362687016604,
+      "vram_used_bytes": 11189723136,
+      "raw": "11189723136\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.675655669998378,
+      "vram_used_bytes": 11305066496,
+      "raw": "11305066496\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.725932493020082,
+      "vram_used_bytes": 11401535488,
+      "raw": "11401535488\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.77620826702332,
+      "vram_used_bytes": 11527364608,
+      "raw": "11527364608\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.826582447014516,
+      "vram_used_bytes": 11701428224,
+      "raw": "11701428224\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.876813890994526,
+      "vram_used_bytes": 11814674432,
+      "raw": "11814674432\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.92708812499768,
+      "vram_used_bytes": 11927920640,
+      "raw": "11927920640\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 17.977808373019798,
+      "vram_used_bytes": 12072624128,
+      "raw": "12072624128\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.02842898500967,
+      "vram_used_bytes": 12236206080,
+      "raw": "12236206080\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.079302066995297,
+      "vram_used_bytes": 12552876032,
+      "raw": "12552876032\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.13018227001885,
+      "vram_used_bytes": 12974403584,
+      "raw": "12974403584\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.180808432021877,
+      "vram_used_bytes": 13387546624,
+      "raw": "13387546624\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.231418114010012,
+      "vram_used_bytes": 13792296960,
+      "raw": "13792296960\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.28217529001995,
+      "vram_used_bytes": 14222217216,
+      "raw": "14222217216\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.33278348200838,
+      "vram_used_bytes": 14643744768,
+      "raw": "14643744768\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.38341347401729,
+      "vram_used_bytes": 15010746368,
+      "raw": "15010746368\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.434285447001457,
+      "vram_used_bytes": 15413403648,
+      "raw": "15413403648\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.484886880003614,
+      "vram_used_bytes": 15797182464,
+      "raw": "15797182464\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.53523786101141,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.585914160998072,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.636588291003136,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.687284540006658,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.738178983010584,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.78884324300452,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.83952260299702,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.89034856800572,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.94142938501318,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 18.99229912800365,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.042717477015685,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.092862085002707,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.142991394008277,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.19311839301372,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.24331673901179,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.29346949700266,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.343598366016522,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.3937409640057,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.44385834300192,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.493989812996006,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.544113462005043,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.594260080019012,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.644417597999563,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.69455663699773,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.744732265011407,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.79487506300211,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.845043181005167,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.895214709016727,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.94535812700633,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 19.995491256006062,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 20.045717332017375,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 20.095893938996596,
+      "vram_used_bytes": 17391177728,
+      "raw": "17391177728\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 20.14617031402304,
+      "vram_used_bytes": 17391304704,
+      "raw": "17391304704\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 20.19642677801312,
+      "vram_used_bytes": 17393553408,
+      "raw": "17393553408\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 20.246575657016365,
+      "vram_used_bytes": 17393553408,
+      "raw": "17393553408\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 20.296750694018556,
+      "vram_used_bytes": 17393553408,
+      "raw": "17393553408\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 20.3468832730141,
+      "vram_used_bytes": 17393553408,
+      "raw": "17393553408\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 20.397021392011084,
+      "vram_used_bytes": 17393553408,
+      "raw": "17393553408\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 20.447166421014117,
+      "vram_used_bytes": 17393553408,
+      "raw": "17393553408\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 20.497390207019635,
+      "vram_used_bytes": 17393553408,
+      "raw": "17393553408\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 20.547668351995526,
+      "vram_used_bytes": 17393553408,
+      "raw": "17393553408\n"
+    },
+    {
+      "gtt_used_bytes": 54448128,
+      "raw_gtt": "54448128\n",
+      "elapsed_seconds": 20.597827279998455,
+      "vram_used_bytes": 17393553408,
+      "raw": "17393553408\n"
+    },
+    {
+      "gtt_used_bytes": 48132096,
+      "raw_gtt": "48132096\n",
+      "elapsed_seconds": 20.64807410602225,
+      "vram_used_bytes": 17214636032,
+      "raw": "17214636032\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 20.69823916401947,
+      "vram_used_bytes": 14781796352,
+      "raw": "14781796352\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 20.698502654995536,
+      "vram_used_bytes": 14762921984,
+      "raw": "14762921984\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 20.74860430500121,
+      "vram_used_bytes": 10319056896,
+      "raw": "10319056896\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 20.79874799400568,
+      "vram_used_bytes": 5856317440,
+      "raw": "5856317440\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 20.84891447299742,
+      "vram_used_bytes": 1433423872,
+      "raw": "1433423872\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 20.89951227599522,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 20.94993770500878,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.000389644003008,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.05081169301411,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.101631649013143,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.15208418801194,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.20255660501425,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.253272494999692,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.30370661400957,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.354132993001258,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.404881112015573,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.45536097002332,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.506996887997957,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.55748773601954,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.608978789008688,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.65947229700396,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.710209245007718,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.760937695013126,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.81164788501337,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.862380195001606,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.91281828400679,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 21.96352701401338,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 22.014979979023337,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 22.06547469602083,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 22.116218145005405,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 22.166988023003796,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 22.21767245401861,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 22.268111063021934,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 22.318550882017007,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 22.369241262000287,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 22.419762539997464,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 22.470475609996356,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 22.520943889016053,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 22.57140121801058,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 22.621812758006854,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 22.672305236017564,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    },
+    {
+      "gtt_used_bytes": 48087040,
+      "raw_gtt": "48087040\n",
+      "elapsed_seconds": 22.69888544001151,
+      "vram_used_bytes": 271032320,
+      "raw": "271032320\n"
+    }
+  ],
+  "child_pid": 319572,
+  "child_exit_code": 1,
+  "termination_signals": [
+    "SIGTERM",
+    "SIGKILL"
+  ],
+  "status": "completed",
+  "sysfs_counter": "/sys/class/drm/card1/device/mem_info_vram_used",
+  "resolved_counter": "/sys/devices/pci0000:00/0000:00:08.1/0000:c6:00.0/mem_info_vram_used",
+  "elapsed_seconds": 22.69891830801498,
+  "exit_code": 1
+}

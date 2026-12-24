@@ -1,0 +1,5 @@
+{
+  "schema": "hipfire.tiered_prefill.v3",
+  "pass": false,
+  "error": "bounded oracle requires a physical cap smaller than the prompt"
+}

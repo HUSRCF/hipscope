@@ -1,0 +1,78 @@
+{
+  "schema": "hipfire.tiered_kv_comparison.v1",
+  "pass": true,
+  "oracle_schema": "hipfire.tiered_kv_model.v2",
+  "scope": "Lab positional/state comparison only; NOT a quality, serving, or performance gate.",
+  "inputs": {
+    "baseline": {
+      "path": "/home/husrcf/kv939.ZFWMvd0p/e-decode-baseline.json",
+      "sha256": "04449025e2e4c1e00859f6462217b3e31d78a74f52d3d3bdc5a6a481f6a1e332"
+    },
+    "identity": {
+      "path": "/home/husrcf/kv939.ZFWMvd0p/e-decode-identity.json",
+      "sha256": "ad53c3070b30a80f2a6f29d879b096d4f22a9df3fd47fb49d18a5e4087ffd9e8"
+    },
+    "bounded": {
+      "path": "/home/husrcf/kv939.ZFWMvd0p/e-decode-bounded.json",
+      "sha256": "4e95e7938f3da17b427b64cb822b6b117f6f82447a2940959cd5fadf069a5fe4"
+    },
+    "wrong-rope": {
+      "path": "/home/husrcf/kv939.ZFWMvd0p/e-decode-wrong-rope.json",
+      "sha256": "2ff95560c02b36ed2bad1a25d22cb03da5601038d1c9b64e5604efa157e5d0fb"
+    },
+    "baseline_guard": {
+      "path": "/home/husrcf/kv939.ZFWMvd0p/e-decode-baseline.guard.json",
+      "sha256": "27204b464ba06986031f3c70b409201a792909a71ca1c986f5899c2963c536c7"
+    },
+    "identity_guard": {
+      "path": "/home/husrcf/kv939.ZFWMvd0p/e-decode-identity.guard.json",
+      "sha256": "769f4c00b18e32719ee3f27d4489b7360bebdb6a81eb1ffcb9d267c779e2e0d5"
+    },
+    "bounded_guard": {
+      "path": "/home/husrcf/kv939.ZFWMvd0p/e-decode-bounded.guard.json",
+      "sha256": "3f2c2c55c5e6f7dd43ed81104c2a7fd63245e0e61e3701f3dff68d3d7ef815db"
+    },
+    "wrong-rope_guard": {
+      "path": "/home/husrcf/kv939.ZFWMvd0p/e-decode-wrong-rope.guard.json",
+      "sha256": "e0bcb4915e5f4713177a8e6c1fa99f33ded8387e23d1c59309c0e3652eee6dfe"
+    }
+  },
+  "checks": [
+    "identity: full trace, prefill/final DN/KV/hidden and first FA K bit-exact",
+    "bounded: byte-verified staged history, common prefill/first token, real gap, smaller capacity, absolute-position FA K matches",
+    "wrong-rope: byte-verified staged history, common prefill/first token, real gap, smaller capacity, wrong-position FA K differs"
+  ],
+  "guard_evidence": {
+    "baseline": "sampled_guard_passed_not_hard_cap_proof",
+    "identity": "sampled_guard_passed_not_hard_cap_proof",
+    "bounded": "sampled_guard_passed_not_hard_cap_proof",
+    "wrong-rope": "sampled_guard_passed_not_hard_cap_proof"
+  },
+  "sparse_later_tokens_required_equal": false,
+  "validated_arms": {
+    "baseline": {
+      "requested_decode_tokens": 1024,
+      "generated_tokens": 1024,
+      "finish_reason": "length",
+      "physical_cap": 7199
+    },
+    "identity": {
+      "requested_decode_tokens": 1024,
+      "generated_tokens": 1024,
+      "finish_reason": "length",
+      "physical_cap": 7199
+    },
+    "bounded": {
+      "requested_decode_tokens": 1024,
+      "generated_tokens": 1024,
+      "finish_reason": "length",
+      "physical_cap": 2079
+    },
+    "wrong-rope": {
+      "requested_decode_tokens": 1024,
+      "generated_tokens": 1024,
+      "finish_reason": "length",
+      "physical_cap": 2079
+    }
+  }
+}

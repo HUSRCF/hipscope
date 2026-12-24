@@ -1,0 +1,87 @@
+{
+  "schema": "hipfire.tiered_prefill_comparison.v3",
+  "oracle_schema": "hipfire.tiered_prefill.v3",
+  "scope": "Lab streaming state comparison only; NOT a serving, quality or performance gate.",
+  "pass": true,
+  "state_comparison_pass": true,
+  "long_decode_pass": true,
+  "inputs": {
+    "baseline": {
+      "path": "/home/husrcf/kv939.ZFWMvd0p/e-prefill-baseline.json",
+      "sha256": "38da0e7361f20ed48edc03de68f52ca3632ba1621c2501d855d745b457283657"
+    },
+    "identity": {
+      "path": "/home/husrcf/kv939.ZFWMvd0p/e-prefill-identity.json",
+      "sha256": "b37a3a84d39701770406879b06e131d4b0b74be5456d58aa5d298f9324cb5f60"
+    },
+    "bounded": {
+      "path": "/home/husrcf/kv939.ZFWMvd0p/e-prefill-bounded.json",
+      "sha256": "916fcb198f840787e0677619c27850b07579d5d6cbd16fe1b9e4c99d536231ae"
+    },
+    "baseline_guard": {
+      "path": "/home/husrcf/kv939.ZFWMvd0p/e-prefill-baseline.guard.json",
+      "sha256": "25f733604d258e6fe242f2e2ffcd6d5e46d6a095943349fc7c532a9b82e9e10f"
+    },
+    "identity_guard": {
+      "path": "/home/husrcf/kv939.ZFWMvd0p/e-prefill-identity.guard.json",
+      "sha256": "424596d3fea556834fa4717f019fd9eb19cbe69be8b1dda08dccfe56e119ee5e"
+    },
+    "bounded_guard": {
+      "path": "/home/husrcf/kv939.ZFWMvd0p/e-prefill-bounded.guard.json",
+      "sha256": "2edc3ffdcbc4d32d92429bde46cd8ea0a443b6c84bf59c1323324a9eeec6e276"
+    }
+  },
+  "guard_evidence": {
+    "baseline": "sampled_guard_passed_not_hard_cap_proof",
+    "identity": "sampled_guard_passed_not_hard_cap_proof",
+    "bounded": "sampled_guard_passed_not_hard_cap_proof"
+  },
+  "sparse_later_tokens_required_equal": false,
+  "validated_arms": {
+    "baseline": {
+      "long_decode_pass": true,
+      "natural_short_stop": false,
+      "generated_tokens": 1024,
+      "requested_decode_tokens": 1024,
+      "physical_cap": 7423,
+      "managed_limits": {
+        "device_bytes": 21474836480,
+        "gtt_bytes": 21474836480,
+        "shared_host_bytes": 26843545600,
+        "uma": true
+      },
+      "first_fa_blocks_checked": 48,
+      "first_fa_tail_rows_checked": 31
+    },
+    "identity": {
+      "long_decode_pass": true,
+      "natural_short_stop": false,
+      "generated_tokens": 1024,
+      "requested_decode_tokens": 1024,
+      "physical_cap": 7423,
+      "managed_limits": {
+        "device_bytes": 21474836480,
+        "gtt_bytes": 21474836480,
+        "shared_host_bytes": 26843545600,
+        "uma": true
+      },
+      "first_fa_blocks_checked": 48,
+      "first_fa_tail_rows_checked": 31
+    },
+    "bounded": {
+      "long_decode_pass": true,
+      "natural_short_stop": false,
+      "generated_tokens": 1024,
+      "requested_decode_tokens": 1024,
+      "physical_cap": 2175,
+      "managed_limits": {
+        "device_bytes": 21474836480,
+        "gtt_bytes": 21474836480,
+        "shared_host_bytes": 26843545600,
+        "uma": true
+      },
+      "first_fa_blocks_checked": 48,
+      "first_fa_tail_rows_checked": 31
+    }
+  }
+}
