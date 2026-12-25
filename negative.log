@@ -1,0 +1,5 @@
+unmodified PASS, max gap (s): 0.051618098019389436
+rejected: bounded: host_archive_bytes must cover only the complete archived blocks
+rejected: bounded.staged_history_verified_blocks_per_side: expected integer >= 0
+rejected: bounded.staged_history_verified_tail_rows_per_side: expected integer >= 0
+rejected: bounded: guard sample times must strictly increase

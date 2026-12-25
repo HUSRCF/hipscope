@@ -1,0 +1,210 @@
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/usr/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+running 2258 tests
+test admission::tests::a_single_session_over_budget_is_rejected_not_silently_capped ... ok
+test admission::tests::page_bytes_computes_sum_over_layers ... ok
+test admission::tests::page_bytes_empty_layers_is_zero ... ok
+test admission::tests::page_bytes_mismatched_strides_returns_none ... ok
+test admission::tests::page_bytes_overflow_returns_none ... ok
+test admission::tests::page_bytes_single_layer ... ok
+test admission::tests::pinned_host_weights_are_charged_to_the_host_tier ... ok
+test admission::tests::rejection_reports_the_numbers_not_just_a_failure ... ok
+test admission::tests::release_returns_budget_so_a_later_session_fits ... ok
+test admission::tests::request_sized_grants_admit_a_second_session_a_full_cap_grant_would_block ... ok
+test admission::tests::resize_grows_within_budget_and_refuses_beyond ... ok
+test admission::tests::resize_shrink_returns_credit_and_unknown_session_refuses ... ok
+test admission::tests::the_27b_cannot_take_four_agents_at_128k ... ok
+test admission::tests::the_27b_does_take_four_agents_at_96k ... ok
+test admission::tests::the_35b_does_take_four_agents_at_128k ... ok
+test admission::tests::the_host_tier_has_its_own_budget ... ok
+test admission::tests::weights_are_charged_once_not_per_session ... ok
+test ar_hc_exchange::tests::lockstep_slices_tile_both_ranges_in_every_launch ... ok
+test ar_hc_exchange::tests::qualification_partials_are_distinct_and_bounded ... ok
+test ar_hc_exchange::tests::sizes_and_bounds ... ok
+test arch_mapping::tests::embedding_gemma2_resolves_to_18_by_every_route ... ok
+test arch_mapping::tests::quantize_arch_id_reads_architectures_only_for_the_embed_encoder ... ok
+test arch_mapping::tests::qwen3_5_embed_architecture_resolves_to_17 ... ok
+test arch_mapping::tests::qwen4_is_reserved_and_not_in_executable_table ... ok
+test arch_mapping::tests::qwen4_near_misses_fail_closed ... ok
+test arch_mapping::tests::qwen4_outer_and_text_model_types_share_reserved_architecture_id ... ok
+test arch_mapping::tests::raon1_mini_is_executable_arch_19 ... ok
+test arch_model::tests::a_model_owns_no_mesh_lifecycle_by_default ... ok
+test arch_model::tests::defaults_cover_a_stateless_arch ... ok
+test arch_model::tests::trait_is_object_safe ... ok
+test batch_exact::tests::modes_name_the_row_exact_classes ... ok
+test batch_exact::tests::unseeded_sampled_rows_do_not_count ... ok
+test bf16_loader::tests::gptq_target_recognizes_canonical_qwen35_names ... ok
+test bf16_loader::tests::gptq_target_recognizes_deltanet_projections ... ok
+test bf16_loader::tests::gptq_target_recognizes_moe_router ... ok
+test bf16_loader::tests::gptq_target_rejects_norms_and_embed ... ok
+test cache_plan::tests::t01_empty_prior_miss ... ok
+test cache_plan::tests::t02_qwen35_forward_extension_hit ... ok
+test cache_plan::tests::t03_ds4_forward_extension_hit ... ok
+test cache_plan::tests::t04_qwen35_exact_match_miss ... ok
+test cache_plan::tests::t05_ds4_exact_match_stepback_then_partial_cold ... ok
+test cache_plan::tests::t06_qwen35_partial_no_resume_miss ... ok
+test cache_plan::tests::t07_qwen35_partial_resume_latest_ckpt ... ok
+test cache_plan::tests::t08_qwen35_partial_resume_ckpt_beyond_lcp_miss ... ok
+test cache_plan::tests::t09_ds4_partial_cold_miss ... ok
+test cache_plan::tests::t10_ds4_rendered_shorter_than_prior_miss ... ok
+test cache_plan::tests::t11_qwen35_rendered_shorter_full_prefix_exact_miss ... ok
+test cache_plan::tests::t12_ds4_forward_extension_cached_tokens_eq_start_pos ... ok
+test calibration::tests::compact_hessian_size_matches_diag_plus_lower_triangle ... ok
+test calibration::tests::compact_hessian_writer_keeps_diag_f32_and_lower_bf16 ... ok
+test checkpoint_pool::tests::a7_capture_at_128_plan_200 ... ok
+test checkpoint_pool::tests::a7_empty_prompt_no_underflow ... ok
+test checkpoint_pool::tests::a7_exact_match_selects_earlier_boundary ... ok
+test checkpoint_pool::tests::a7_exact_match_with_prior_checkpoint ... ok
+test checkpoint_pool::tests::a8_evicted_checkpoint_is_evicted ... ok
+test checkpoint_pool::tests::a8_missing_checkpoint_is_no_checkpoint ... ok
+test checkpoint_pool::tests::a8_missing_is_not_silent_hit ... ok
+test checkpoint_pool::tests::a9_boundary_is_materialized_prefix ... ok
+test checkpoint_pool::tests::a9_exact_match_boundary_strictly_less ... ok
+test checkpoint_pool::tests::aligned_pin_remains_idempotent_boolean ... ok
+test checkpoint_pool::tests::byte_accounting ... ok
+test ar_hc_exchange::tests::host_gate_abort_releases_and_skip_launch_arrives ... ok
+test checkpoint_pool::tests::checkpoint_drain_bytes_uses_one_reading_and_the_smallest_sufficient_prefix ... ok
+test checkpoint_pool::tests::checkpoint_ids_are_monotonic ... ok
+test checkpoint_pool::tests::contains_id_tracks_live_entries_and_clears_on_eviction ... ok
+test checkpoint_pool::tests::displaced_blobs_are_returned_never_dropped ... ok
+test checkpoint_pool::tests::domain_isolation ... ok
+test checkpoint_pool::tests::domain_isolation_eviction ... ok
+test checkpoint_pool::tests::drafter_decision_is_input ... ok
+test checkpoint_pool::tests::drain_candidates_orders_unprotected_before_soft_protected ... ok
+test checkpoint_pool::tests::exact_match_falls_back_to_p0 ... ok
+test checkpoint_pool::tests::insert_excluding_evicts_unprotected_before_soft_protected_at_ceiling ... ok
+test checkpoint_pool::tests::insert_refuses_unaligned_but_insert_unaligned_accepts_it ... ok
+test checkpoint_pool::tests::lru_access_refreshes_recency ... ok
+test checkpoint_pool::tests::lru_evicts_oldest_unpinned ... ok
+test checkpoint_pool::tests::lru_pinned_survives_eviction ... ok
+test checkpoint_pool::tests::non_aligned_boundary_rejected ... ok
+test checkpoint_pool::tests::p0_is_valid_boundary ... ok
+test checkpoint_pool::tests::pop_lru_excluding_skips_live_session_checkpoints ... ok
+test checkpoint_pool::tests::pop_lru_returns_oldest_unpinned_and_never_a_pinned_entry ... ok
+test checkpoint_pool::tests::r1_divergent_prefixes_same_boundary_get_distinct_entries ... ok
+test checkpoint_pool::tests::r1_resume_for_prefix_a_never_returns_prefix_b_state ... ok
+test checkpoint_pool::tests::r1_shared_prefix_reuses_same_checkpoint ... ok
+test checkpoint_pool::tests::resumable_rounds_down_to_page_boundary ... ok
+test checkpoint_pool::tests::resume_plan_refuses_incomplete_bundle ... ok
+test config::dense_mtp_auto_tests::absolute_floor_arms_a_context_the_retention_rule_declines ... ok
+test config::dense_mtp_auto_tests::arch_level_qualification_declines_with_a_typed_reason ... ok
+test config::dense_mtp_auto_tests::authored_context_arms_only_when_admitted_unchanged_by_both_plans ... ok
+test config::dense_mtp_auto_tests::invalid_capacity_and_non_fitting_head_decline ... ok
+test config::dense_mtp_auto_tests::log_line_carries_reason_capacities_margin_and_basis ... ok
+test config::dense_mtp_auto_tests::retention_line_is_exact_at_the_boundary ... ok
+test config::legacy_spelling_golden::legacy_spelling_grammars_match_golden ... ok
+test config::legacy_spelling_golden::legacy_spelling_names_map_to_known_grammars ... ok
+test config::legacy_spelling_golden::regenerate_legacy_spelling_golden ... ignored, regenerates tests/golden/flags-legacy-spelling/grammars.tsv
+test config::tests::attached_draft_kind_comes_from_the_speculator ... ok
+test config::tests::cpu_offload_requires_explicit_spill_on_either_tier ... ok
+test config::tests::a3b_mq4rs_stays_on_hip_on_gfx1151 ... ok
+test config::tests::deepseek4_mq2r_redline_default_requires_gfx1151_ar ... ok
+test config::tests::a3b_mq4rs_takes_retained_redline_on_gfx1100_and_gfx1201_only ... ok
+test config::tests::attached_draft_admission_truth_table ... ok
+test config::tests::emulate_gpus_parser_requires_at_least_two ... ok
+test config::tests::engine_loop_parses_auto_legacy_engine_and_explicit_values_win_over_auto ... ok
+test config::tests::expert_parallel_never_admits_retained_redline ... ok
+test config::tests::gemma4_never_takes_the_retained_redline_default ... ok
+test config::tests::gfx1100_qwen35_dense_admits_qualified_weight_formats_and_nothing_wider ... ok
+test config::tests::muse_glimmer_mq4r_defers_redline_until_pm4_lowering ... ok
+test config::tests::ngram_loop_guard_is_off_by_default ... ok
+test config::tests::normalize_prompt_accepts_no_as_false ... ok
+test config::tests::qwen35_dense_redline_default_requires_gfx1201_single_gpu_ar ... ok
+test config::tests::qwen4_redline_default_admits_gfx1201_and_the_rdna35_apus_single_gpu ... ok
+test config::tests::process_config_populates_runtime_without_ambient_env ... ok
+test config::tests::qwen4_retained_arches_are_the_rdna35_apus ... ok
+test config::tests::redline_default_is_limited_to_exact_runtime_arches_and_single_gpu_mq4r ... ok
+test config::tests::npu_spillover_is_off_unless_process_snapshot_enables_it ... ok
+test config::tests::route_comes_from_the_sku_never_from_the_file_name ... ok
+test coproc::admission::tests::auto_failure_to_arm_is_a_warning_and_ineligible_stays_plain ... ok
+test coproc::admission::tests::checks_precede_download_pack_alloc_and_open ... ok
+test coproc::containment::tests::faulted_request_reruns_once_from_the_replanned_start ... ok
+test coproc::containment::tests::latch_trips_once_and_request_flag_clears ... ok
+test coproc::containment::tests::non_fault_error_is_not_rerun ... ok
+test coproc::mode::tests::default_auto_resolves_only_where_admitted ... ok
+test coproc::mode::tests::from_value_absent_takes_default_present_is_strict ... ok
+test coproc::mode::tests::parse_all_modes_roundtrip ... ok
+test coproc::mode::tests::parse_is_case_and_space_insensitive ... ok
+test coproc::mode::tests::parse_rejects_unknown_and_empty ... ok
+test coproc::pair::tests::cut_sites_split_the_group_at_the_snapshot_row ... ok
+test coproc::plan::tests::costs_follow_the_map_layer_counts_and_reduction_depth ... ok
+test coproc::schedule::tests::schedule_is_a_topological_order_of_every_edge ... ok
+test coproc::schedule::tests::the_coprocessor_works_on_one_bank_while_the_gpu_runs_the_other ... ok
+test coproc::stage::tests::groups_partition_families_into_contiguous_ranges ... ok
+test coproc::stage::tests::ownership_is_whole_groups_and_gpu_keeps_the_rest ... ok
+test coproc::stage::tests::the_map_must_match_the_loaded_models_layers_and_width ... ok
+test copy_lane::tests::capacity_follows_the_prompt_within_bounds ... ok
+test copy_lane::tests::a_rejected_tail_leaves_no_trace_in_the_history_or_the_index ... ok
+test copy_lane::tests::counters_follow_observations_and_reset_with_the_request ... ok
+test copy_lane::tests::declines_before_a_request_and_after_it_ends ... ok
+test copy_lane::tests::planted_fault_candidates_in_the_history_change_the_next_proposal ... ok
+test copy_lane::tests::proposes_the_verbatim_continuation_capped_by_the_window ... ok
+test copy_lane::tests::the_index_is_request_local ... ok
+test copy_lane::tests::the_wide_lane_serves_the_dflash2_chain_window ... ok
+test cpu_router::tests::topk_logits_are_descending ... ok
+test cpu_router::tests::topk_picks_dominant_expert ... ok
+test cpu_router::tests::topk_returns_k_distinct_indices ... ok
+test device_mesh::tests::composed_coordinates_groups_stages_and_squeeze ... ok
+test device_mesh::tests::coordinate_round_trip_holds_for_every_device ... ok
+test device_mesh::tests::duplicate_axis_is_rejected ... ok
+test device_mesh::tests::pp_bands_and_boundary_hints_are_uniform ... ok
+test device_mesh::tests::rectangular_cardinality_overflow_is_rejected ... ok
+test device_mesh::tests::single_and_empty_rect_have_same_shape_but_fresh_identity ... ok
+test device_mesh::tests::single_is_one_device_and_identity_collectives_are_noops ... ok
+test device_mesh::tests::stale_device_and_bad_coordinate_fail_closed ... ok
+test dflash2_spec::tests::draft_resume_keeps_this_prompts_rows_or_needs_a_window_suffix ... ok
+test dflash2_spec::tests::draft_side_penalty_demotes_history_tokens_in_q ... ok
+test dflash2_spec::tests::host_ar_path_costs ... ignored, timing printout, not an assertion
+test dflash2_spec::tests::lane_parking_requires_a_greedy_neutral_aligned_context ... ok
+test dflash2_spec::tests::lookup_windows_follow_the_emitted_stream_of_this_request_only ... ok
+test dflash2_spec::tests::penalized_greedy_verify_flips_emitted_argmax_like_sample_cpu ... ok
+test dflash2_spec::tests::penalty_request_defaults_keep_the_prompt_in_the_history ... ok
+test dflash2_spec::tests::selector_q_keeps_each_rows_candidates ... ok
+test dflash2_spec::tests::one_token_pick_is_the_ar_sampler_stream ... ok
+test dflash2_spec::tests::terminal_trim_preserves_live_draft_resume_after_full_lane_commit ... ok
+test dflash2_spec::tests::trimmed_feature_rows_keep_the_last_window_in_order ... ok
+test dflash2_spec::tests::the_copy_window_is_taken_only_on_the_requests_own_evidence ... ok
+test dflash2_spec::tests::verify_depth_keeps_the_confident_prefix ... ok
+test dflash::block_policy_tests::auto_depends_on_serving_configuration_only ... ok
+test dflash::block_policy_tests::causal_reads_is_causal_and_defaults_off ... ok
+test dflash::block_policy_tests::causal_route_validation_and_layer_selection ... ok
+test dflash::block_policy_tests::legacy_drafts_keep_their_declared_width ... ok
+test dflash::block_policy_tests::param_parses_auto_fixed_and_absent ... ok
+test dflash::block_policy_tests::streams_parse_nested_flat_and_default ... ok
+test dflash::construction_tests::late_base_scratch_failure_reuses_every_staged_owner ... ignored, requires an AMD GPU; exercises real base-scratch rollback and retry
+test dflash::construction_tests::late_layer_failure_reuses_every_completed_layer ... ignored, requires an AMD GPU and the canonical Qwen3.5-27B DFlash draft
+test dflash::construction_tests::late_weight_failure_reuses_every_staged_owner ... ignored, requires an AMD GPU and the canonical Qwen3.5-27B DFlash draft
+test dflash::construction_tests::late_window_extension_failure_reuses_base_and_extensions ... ignored, requires an AMD GPU; exercises real window-extension rollback and retry
+test dflash::ring_tests::identity_modulus_is_single_segment ... ok
+test dflash::ring_tests::no_wrap_within_ring ... ok
+test dflash::ring_tests::span_never_exceeds_ring ... ok
+test ar_hc_exchange::tests::host_gate_waits_for_a_stalled_peer_and_crosses_in_order ... ok
+test dflash2_spec::tests::copy_window_point_mass_keeps_the_target_law ... ok
+test dflash2_spec::tests::selector_sparse_q_rejection_matches_the_reference_law ... ok
+test dflash2_spec::tests::sampled_verify_depth_keeps_the_target_law ... ok
+test dflash::ring_tests::target_hidden_log_restores_a_speculative_append ... ok
+test dflash::ring_tests::wrap_splits_at_boundary ... ok
+
+Thread 178 "dflash::constru" received signal SIGSEGV, Segmentation fault.
+[Switching to Thread 0x7cf3bf3f86c0 (LWP 328730)]
+__strlen_avx2 () at ../sysdeps/x86_64/multiarch/strlen-avx2.S:76
+warning: 76	../sysdeps/x86_64/multiarch/strlen-avx2.S: No such file or directory
+#0  __strlen_avx2 () at ../sysdeps/x86_64/multiarch/strlen-avx2.S:76
+#1  0x00007cf3bc7ea9f5 in ?? () from /opt/rocm/lib/libamdhip64.so
+#2  0x00007cf3bc7e6d80 in ?? () from /opt/rocm/lib/libamdhip64.so
+#3  0x00007cf3bc32c491 in ?? () from /opt/rocm/lib/libamdhip64.so
+#4  0x00007cf3c02a1ca3 in __pthread_once_slow (once_control=0x7cf3bdceb330, init_routine=0x7cf3968eb420 <__once_proxy>) at ./nptl/pthread_once.c:116
+#5  0x00007cf3bc32cf31 in ?? () from /opt/rocm/lib/libamdhip64.so
+#6  0x00007cf3bc6b54c9 in hipInit () from /opt/rocm/lib/libamdhip64.so
+#7  0x0000573f6e56d83e in <hip_bridge::ffi::HipRuntime>::load ()
+#8  0x0000573f6e2a8dc0 in <rdna_compute::dispatch::Gpu>::init_with_device ()
+#9  0x0000573f6da77999 in hipfire_runtime::dflash::construction_tests::leaf_upload_copy_failure_returns_pool_allocation ()
+#10 0x0000573f6d9da789 in <hipfire_runtime::dflash::construction_tests::leaf_upload_copy_failure_returns_pool_allocation::{closure#0} as core::ops::function::FnOnce<()>>::call_once ()
+#11 0x0000573f6df3a3bb in test::__rust_begin_short_backtrace::<core::result::Result<(), alloc::string::String>, fn() -> core::result::Result<(), alloc::string::String>> ()

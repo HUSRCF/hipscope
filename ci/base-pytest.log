@@ -1,0 +1,60 @@
+...FF.......F....                                                        [100%]
+=================================== FAILURES ===================================
+_ Qwen4KvModeTests.test_packed_state_mismatch_cannot_hide_behind_null_float_diagnostics _
+
+self = <test_redline_daemon_harness.Qwen4KvModeTests testMethod=test_packed_state_mismatch_cannot_hide_behind_null_float_diagnostics>
+
+    def test_packed_state_mismatch_cannot_hide_behind_null_float_diagnostics(self):
+        shadow = valid_qwen4_shadow()
+>       self.assertEqual(harness.qwen4_shadow_failures(shadow), [])
+E       AssertionError: Lists differ: ['shadow plan covers the whole window (Non[53 chars]ice'] != []
+E       
+E       First list contains 1 additional elements.
+E       First extra element 0:
+E       'shadow plan covers the whole window (None body of None launches): the LM head would replay twice'
+E       
+E       + []
+E       - ['shadow plan covers the whole window (None body of None launches): the LM '
+E       -  'head would replay twice']
+
+tests/test_redline_daemon_harness.py:118: AssertionError
+_ Qwen4KvModeTests.test_recovery_error_rejects_report_without_losing_original_cause_or_windows _
+
+self = <test_redline_daemon_harness.Qwen4KvModeTests testMethod=test_recovery_error_rejects_report_without_losing_original_cause_or_windows>
+
+    def test_recovery_error_rejects_report_without_losing_original_cause_or_windows(self):
+        shadow = valid_qwen4_shadow()
+>       self.assertEqual(harness.qwen4_shadow_failures(shadow), [])
+E       AssertionError: Lists differ: ['shadow plan covers the whole window (Non[53 chars]ice'] != []
+E       
+E       First list contains 1 additional elements.
+E       First extra element 0:
+E       'shadow plan covers the whole window (None body of None launches): the LM head would replay twice'
+E       
+E       + []
+E       - ['shadow plan covers the whole window (None body of None launches): the LM '
+E       -  'head would replay twice']
+
+tests/test_redline_daemon_harness.py:130: AssertionError
+___________ CatalogIntegrity.test_census_rows_remain_byte_identical ____________
+
+self = <test-pm-rdna-xml.CatalogIntegrity testMethod=test_census_rows_remain_byte_identical>
+
+    def test_census_rows_remain_byte_identical(self):
+        for target, (_, xml_hash, census_hash) in PINS.items():
+            with self.subTest(target=target):
+                data = (ISA / f'{target}.tbl').read_bytes()
+                self.assertIn(xml_hash.encode(), data.splitlines()[0])
+                rows = b''.join(line for line in data.splitlines(keepends=True)
+                                if line.strip() and not line.startswith(b'#'))
+>               self.assertEqual(hashlib.sha256(rows).hexdigest(), census_hash)
+E               AssertionError: '176d48ec382f87d0007982fc9066bbc4fca869ebf1b9d65122f287f7713e0073' != '05c5d1a0828d78501298109a902afa61092ec3a7bfa0d8a5c623af73920f2484'
+E               - 176d48ec382f87d0007982fc9066bbc4fca869ebf1b9d65122f287f7713e0073
+E               + 05c5d1a0828d78501298109a902afa61092ec3a7bfa0d8a5c623af73920f2484
+
+scripts/test-pm-rdna-xml.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_redline_daemon_harness.py::Qwen4KvModeTests::test_packed_state_mismatch_cannot_hide_behind_null_float_diagnostics
+FAILED tests/test_redline_daemon_harness.py::Qwen4KvModeTests::test_recovery_error_rejects_report_without_losing_original_cause_or_windows
+FAILED scripts/test-pm-rdna-xml.py::CatalogIntegrity::test_census_rows_remain_byte_identical
+3 failed, 14 passed in 0.85s

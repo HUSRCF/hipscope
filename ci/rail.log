@@ -1,0 +1,397 @@
+warning: function `mask64` is never used
+  --> crates/peacemaker-cdna/src/sim/salu.rs:60:4
+   |
+60 | fn mask64(width: u32) -> u64 {
+   |    ^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `peacemaker-cdna` (lib) generated 1 warning
+   Compiling peacemaker-ir v0.4.6 (/home/husrcf/Code/ProtBind/hipfireTMP/hipfire-939-rework/crates/peacemaker-ir)
+warning: variable does not need to be mutable
+    --> crates/peacemaker-ir/src/passes/kernargs.rs:2488:13
+     |
+2488 |         let mut src_ix = |i: usize, it: &mut Interner| -> Ix {
+     |             ----^^^^^^
+     |             |
+     |             help: remove this `mut`
+     |
+     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `ev`
+   --> crates/peacemaker-ir/src/passes/wg_footprint/guard.rs:569:9
+    |
+569 |         ev: &Eval,
+    |         ^^ help: if this is intentional, prefix it with an underscore: `_ev`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `execute` is never used
+   --> crates/peacemaker-ir/src/emu/memory.rs:484:15
+    |
+484 | pub(super) fn execute(
+    |               ^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `graph`, `rev`, and `rev_exit` are never read
+   --> crates/peacemaker-ir/src/passes/cfg.rs:514:5
+    |
+513 | pub struct Cfg {
+    |            --- fields in this struct
+514 |     graph: DiGraph<BlockId, ()>,
+    |     ^^^^^
+515 |     node: HashMap<BlockId, NodeIndex>,
+516 |     rev: DiGraph<BlockId, ()>,
+    |     ^^^
+517 |     rev_node: HashMap<BlockId, NodeIndex>,
+518 |     rev_exit: Option<NodeIndex>,
+    |     ^^^^^^^^
+
+warning: constant `LEAF_WG` is never used
+   --> crates/peacemaker-ir/src/passes/kernarg_ix.rs:195:18
+    |
+195 | pub(super) const LEAF_WG: u8 = 1;
+    |                  ^^^^^^^
+
+warning: constant `LEAF_LANE` is never used
+   --> crates/peacemaker-ir/src/passes/kernarg_ix.rs:196:18
+    |
+196 | pub(super) const LEAF_LANE: u8 = 2;
+    |                  ^^^^^^^^^
+
+warning: constant `LEAF_ATOM` is never used
+   --> crates/peacemaker-ir/src/passes/kernarg_ix.rs:198:18
+    |
+198 | pub(super) const LEAF_ATOM: u8 = 4;
+    |                  ^^^^^^^^^
+
+warning: constant `LEAF_OTHER` is never used
+   --> crates/peacemaker-ir/src/passes/kernarg_ix.rs:200:18
+    |
+200 | pub(super) const LEAF_OTHER: u8 = 8;
+    |                  ^^^^^^^^^^
+
+warning: field `leaf` is never read
+   --> crates/peacemaker-ir/src/passes/kernarg_ix.rs:208:5
+    |
+204 | pub(super) struct Interner {
+    |                   -------- field in this struct
+...
+208 |     leaf: HashMap<Ix, u8>,
+    |     ^^^^
+
+warning: method `leaves` is never used
+   --> crates/peacemaker-ir/src/passes/kernarg_ix.rs:849:12
+    |
+280 | impl Interner {
+    | ------------- method in this implementation
+...
+849 |     pub fn leaves(&mut self, ix: Ix) -> u8 {
+    |            ^^^^^^
+
+warning: field `cyclic` is never read
+    --> crates/peacemaker-ir/src/passes/kernargs.rs:1501:9
+     |
+1495 | pub(super) struct WriteSite {
+     |                   --------- field in this struct
+...
+1501 |     pub cyclic: bool,
+     |         ^^^^^^
+
+warning: variants `Visit` and `Build` are never constructed
+   --> crates/peacemaker-ir/src/passes/predicates.rs:313:5
+    |
+312 | enum NotTask {
+    |      ------- variants in this enum
+313 |     Visit(BddId),
+    |     ^^^^^
+314 |     Build(BddId),
+    |     ^^^^^
+    |
+    = note: `NotTask` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: function `complemented` is never used
+   --> crates/peacemaker-ir/src/passes/predicates.rs:356:4
+    |
+356 | fn complemented(cached: &HashMap<BddId, BddId>, id: BddId) -> Option<BddId> {
+    |    ^^^^^^^^^^^^
+
+warning: method `not` is never used
+   --> crates/peacemaker-ir/src/passes/predicates.rs:429:19
+    |
+386 | impl Bdd {
+    | -------- method in this implementation
+...
+429 |     pub(crate) fn not(&mut self, a: BddId) -> BddId {
+    |                   ^^^
+
+warning: function `show_ix` is never used
+    --> crates/peacemaker-ir/src/passes/wg_footprint.rs:1260:15
+     |
+1260 | pub(super) fn show_ix(it: &Interner, ix: Ix, depth: u32) -> String {
+     |               ^^^^^^^
+
+   Compiling peacemaker-lift v0.4.6 (/home/husrcf/Code/ProtBind/hipfireTMP/hipfire-939-rework/crates/peacemaker-lift)
+   Compiling railgun-cert v0.4.6 (/home/husrcf/Code/ProtBind/hipfireTMP/hipfire-939-rework/crates/railgun-cert)
+warning: `peacemaker-ir` (lib) generated 15 warnings (run `cargo fix --lib -p peacemaker-ir` to apply 2 suggestions)
+    Finished `ci` profile [unoptimized] target(s) in 11.45s
+     Running unittests src/lib.rs (target/ci/deps/railgun_cert-97de38e82454eec5)
+
+running 17 tests
+test recording::tests::scan_counts_code_tokens_only ... ok
+test task_graph::sealed_tests::pool_record_with_sealed_templates_validates_with_both_witnesses ... ok
+test task_graph::sealed_tests::other_conditional_shapes_are_refused ... ok
+test task_graph::sealed_tests::sealed_only_conditional_is_admitted_with_unchanged_offsets ... ok
+test whole16::tests::hidden_check_refuses_unsupplied_kinds_only ... ok
+test whole16::tests::abi_table_accepts_the_table_and_refuses_each_deviation ... ok
+test recording::tests::inventory_rows_are_consistent ... ok
+test recording::tests::raon_ar_program_is_inventoried_by_name_and_not_refused ... ok
+test tests::written_argument_the_metadata_calls_read_only_fails ... ok
+test tests::metadata_write_the_proven_summary_misses_fails_but_not_when_unknown ... ok
+test whole16::tests::proven_exact_objects_build_and_verify ... ok
+test whole16::tests::missing_fact_or_artifact_refuses ... ok
+test whole16::tests::hipdirect_graph_and_missing_class_refuse ... ok
+test whole16::tests::wrong_digest_refuses ... ok
+test tests::a_body_record_equals_the_full_record_without_the_pm_obligations_and_footprints ... ok
+test tests::receipt_for_a_lifted_object_binds_identities_and_facts ... ok
+test recording::tests::every_recording_predicate_in_the_tree_has_an_inventory_row ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.19s
+
+     Running unittests src/main.rs (target/ci/deps/railgun_cert-a7af50a2a5dd7929)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/conditional_writer.rs (target/ci/deps/conditional_writer-a3d90b41bd2c4bae)
+
+running 3 tests
+test writer_is_conditional_with_guards_effects_and_a_witness_requirement ... ok
+test receipt_round_trip_keeps_every_fact_and_tampering_fails_admission ... ok
+test whole16_node_is_conditional_witness_required_and_never_proven ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/copy_kernel.rs (target/ci/deps/copy_kernel-2f995db1f213ce6d)
+
+running 2 tests
+test copies_through_table_loaded_pointers_stay_unknown ... ok
+test both_copy_kernels_are_proven_with_exact_modes_on_every_arch ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/event_sync.rs (target/ci/deps/event_sync-48e2f561b6fe3e92)
+
+running 6 tests
+test a_load_between_the_wait_and_global_inv_voids_the_acquire ... ok
+test fenced_handoff_event_is_release_and_acquire ... ok
+test handoff_without_global_inv_is_a_plain_load ... ok
+test handoff_without_release_waits_stays_relaxed ... ok
+test system_scope_release_needs_the_writeback_and_acquire_needs_its_scope ... ok
+test dispatcher_queue_is_a_relaxed_claim_and_a_release_completion ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+
+     Running tests/gfx1100_raon_decode.rs (target/ci/deps/gfx1100_raon_decode-597bede13144504b)
+
+running 3 tests
+test the_moe_pointer_table_kernels_are_sealed_table_conditional_on_gfx11_encodings ... ok
+test ffn_situ_is_conditional_with_a_signed_guard_and_a_null_guard_on_gfx11 ... ok
+test the_objects_that_hit_decode_gaps_lift_and_are_proven ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running tests/gfx1100_raon_mq8.rs (target/ci/deps/gfx1100_raon_mq8-07c1dbbdb309de05)
+
+running 1 test
+test the_gfx1100_mq8_decode_gemvs_are_proven_read_only_weights_one_output ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+
+     Running tests/guard_kernel.rs (target/ci/deps/guard_kernel-06e9b6250595902d)
+
+running 2 tests
+test guarded_kernels_certify_their_no_op_path ... ok
+test unguarded_objects_carry_no_guard ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/inkling_expert_m1.rs (target/ci/deps/inkling_expert_m1-bd42733862adfc7b)
+
+running 3 tests
+test the_qt49_object_is_a_separate_module_with_the_gate_up_entry_and_its_plants_only ... ok
+test the_expert_m1_entries_are_sealed_table_conditional_like_the_incumbent ... ok
+test the_qt49_expert_m1_gate_up_entry_has_the_qt44_entrys_sealed_table_verdict ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.04s
+
+     Running tests/inkling_halo_owned_objects.rs (target/ci/deps/inkling_halo_owned_objects-42cdfb8f6b763b39)
+
+running 1 test
+test the_loaded_halo_closure_objects_are_the_cert_fixtures_and_certify ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.78s
+
+     Running tests/inkling_r9_attn_partial_flat.rs (target/ci/deps/inkling_r9_attn_partial_flat-4f003e6ac62fb09c)
+
+running 3 tests
+test any_changed_byte_leaves_the_pin ... ok
+test the_sidecar_fixtures_name_files_not_paths_and_bind_the_object ... ok
+test the_flat_partials_are_the_pinned_objects_and_certify_proven ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+
+     Running tests/inkling_r9_hilo_flat.rs (target/ci/deps/inkling_r9_hilo_flat-ba7ce04e18cde507)
+
+running 3 tests
+test the_sidecar_fixture_names_files_not_paths ... ok
+test the_loaded_object_is_the_pinned_fixture ... ok
+test the_flat_kernels_certify_proven_with_and_without_the_sidecar ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.24s
+
+     Running tests/inkling_r9_post_owned_object.rs (target/ci/deps/inkling_r9_post_owned_object-625b979da4e84a40)
+
+running 2 tests
+test the_sidecar_fixture_names_files_not_paths ... ok
+test the_loaded_object_is_the_pinned_one_and_certifies_proven ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running tests/inkling_route_row_split_gfx1151.rs (target/ci/deps/inkling_route_row_split_gfx1151-7db58fce897f7dd0)
+
+running 4 tests
+test topk_is_proven_and_prod_is_the_sealed_table_conditional ... ok
+test the_split_pair_is_the_pinned_gfx1151_object ... ok
+test a_changed_table_site_breaks_the_case_digest ... ok
+test the_fused_incumbent_stays_unknown ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+     Running tests/inkling_route_row_split_gfx1201.rs (target/ci/deps/inkling_route_row_split_gfx1201-fed0d34333f00255)
+
+running 4 tests
+test the_split_pair_is_the_pinned_gfx1201_object ... ok
+test topk_is_proven_and_prod_is_the_sealed_table_conditional ... ok
+test a_changed_table_site_breaks_the_case_digest ... ok
+test the_fused_row_is_the_other_sealed_table_closure_of_the_same_seam ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s
+
+     Running tests/moe_sealed_standalone.rs (target/ci/deps/moe_sealed_standalone-afcb19693d6cf342)
+
+running 2 tests
+test down_dni_kernels_are_conditional_sealed_tables_bounded_by_n_experts ... ok
+test gate_up_o4_kernels_are_conditional_sealed_tables_bounded_by_n_experts ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.58s
+
+     Running tests/route_row_loaded_object.rs (target/ci/deps/route_row_loaded_object-093d0c790f33b3d3)
+
+running 4 tests
+test the_sidecar_fixture_names_files_not_paths ... ok
+test any_changed_loaded_byte_leaves_the_pin ... ok
+test the_loaded_object_is_the_pinned_one_and_the_offline_probe ... ok
+test the_loaded_row_is_conditional_sealed_table_with_and_without_the_sidecar ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.56s
+
+     Running tests/sealed_table.rs (target/ci/deps/sealed_table-db4e4383ebbee731)
+
+running 5 tests
+test a_sealed_case_cannot_be_dressed_as_proven_or_unknown ... ok
+test awq_table_kernel_is_conditional_with_a_signed_guard_and_a_null_guard ... ok
+test moe_kernels_are_conditional_sealed_tables_with_a_valid_case_digest ... ok
+test whole16_node_is_conditional_with_a_sealed_table_witness_requirement ... ok
+test any_change_to_the_sealed_case_fails_admission ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running tests/sealed_table_readfirstlane.rs (target/ci/deps/sealed_table_readfirstlane-89e3a1c6400608a2)
+
+running 6 tests
+test a_wave_read_case_cannot_be_dressed_as_proven_or_unknown ... ok
+test the_probe_objects_are_the_pinned_ones ... ok
+test a_recomputed_digest_of_a_fabricated_case_is_identity_not_proof ... ok
+test whole16_node_is_conditional_with_a_sealed_table_witness_requirement ... ok
+test route_row_probes_are_conditional_sealed_tables_with_a_valid_case_digest ... ok
+test any_change_to_the_wave_read_case_fails_admission ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.08s
+
+     Running tests/task_graph.rs (target/ci/deps/task_graph-45ddd0e4fda4024e)
+
+running 38 tests
+test the_default_bounds_are_the_documented_ones ... ok
+test a_standalone_object_with_the_wrong_digest_is_refused ... ok
+test a_flipped_region_byte_is_refused ... ok
+test the_native_expand_live_region_writes_only_the_live_list_and_the_count ... ok
+test a_missing_standalone_source_is_refused ... ok
+test a_native_barrier_that_a_wave_can_skip_is_refused ... ok
+test removing_the_span_pred_none_poison_is_refused ... ok
+test a_size_bound_refuses_before_any_analysis ... ok
+test a_branch_from_the_span_poison_block_into_a_region_is_refused ... ok
+test a_branch_into_the_middle_of_a_region_is_refused ... ok
+test removing_the_pred_acquire_fence_is_refused ... ok
+test removing_the_done_increments_release_waits_is_refused ... ok
+test b128_carries_the_sealed_tables_of_its_two_moe_bodies ... ok
+test a_protocol_visit_bound_refuses ... ok
+test a_protocol_partition_bound_refuses ... ok
+test native_copy_region_is_analysed_from_its_own_instructions ... ok
+test an_lds_slot_that_is_not_stable_within_the_pass_bound_refuses ... ok
+test a_parked_region_proves_its_restore_values ... ok
+test a_second_write_of_the_step_counter_withholds_region_wg ... ok
+test a_region_that_writes_the_parking_vgpr_is_refused ... ok
+test a_restore_from_the_wrong_lane_is_refused ... ok
+test a_restore_of_a_register_that_was_never_parked_is_refused ... ok
+test a_missing_restore_of_one_register_is_refused ... ok
+test an_a1_work_bound_refuses_the_shell_and_the_bodies ... ok
+test a_plain_store_or_a_swap_as_poison_is_refused ... ok
+test a_region_entered_without_the_kernel_entry_exec_is_refused ... ok
+test the_max_one_on_the_loop_bound_does_not_change_what_is_proved ... ok
+test the_ar_hc_debug_pointers_are_null_guarded ... ok
+test real_templates_carry_their_hidden_grid_words ... ok
+test real_templates_carry_their_non_commutative_atomic_opcodes ... ok
+test a_region_entered_without_the_counter_drain_is_refused ... ok
+test each_standalone_object_is_used_once_per_call_and_only_for_its_kernel ... ok
+test every_region_records_its_lds_assumption_status ... ok
+test span_pools_carry_the_span_abi_and_the_table_arena ... ok
+test real_pools_are_certified ... ok
+test region_wg_is_withheld_when_the_dispatcher_does_not_derive_it_from_the_header ... ok
+test no_exceeded_bound_admits_anything ... ok
+test removing_a_span_check_is_refused has been running for over 60 seconds
+test removing_a_span_check_is_refused ... ok
+
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 138.85s
+
+     Running tests/wg_footprint.rs (target/ci/deps/wg_footprint-b5d5c7fe8d8c46df)
+
+running 8 tests
+test zero_f32_is_disjoint_along_x_under_the_group_size_requirement ... ok
+test zero_f32_record_carries_block_bound_and_requirement ... ok
+test t18_down_dni_is_disjoint_under_explicit_preconditions ... ok
+test t18_record_carries_the_mask_and_cap_relations ... ok
+test t9_hyper_read_up_needs_the_grid_relation ... ok
+test the_j8250_gate_up_conflict_is_proven_the_k4_otile_one_is_not ... ok
+test gate_rotate_proves_all_three_written_arguments ... ok
+test dump_real_bodies ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.55s
+
+     Running tests/whole16_fp8_abi.rs (target/ci/deps/whole16_fp8_abi-788298d87778943f)
+
+running 3 tests
+test explicit_abi_table_matches_the_object_metadata_and_facts ... ok
+test a_changed_table_refuses_against_the_real_object ... ok
+test manifest_generates_the_gqa8_receipt_without_admitting_it ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 29.77s
+
+   Doc-tests railgun_cert
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

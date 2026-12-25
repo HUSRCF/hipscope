@@ -1,0 +1,19 @@
+6213:2026-12-25T10:03:39.2931178Z test carrier::tests::bounded_lab_cap_is_exact_and_never_clamped ... ok
+6214:2026-12-25T10:03:39.2931575Z test carrier::tests::bounded_lab_kv_envelope_is_fail_closed ... ok
+6302:2026-12-25T10:03:39.3385362Z test engine::tests::bounded_lab_requires_an_idle_engine ... ok
+6797:2026-12-25T10:03:42.4336647Z test tiered::tests::tiered_checked_position_domains ... ok
+14748:2026-12-25T10:04:57.7654029Z test tiered_kv::streaming::tests::carries_are_forwarded_once_and_published_only_when_complete ... ok
+14749:2026-12-25T10:04:57.7706860Z test tiered_kv::streaming::tests::every_remainder_and_chunk_has_no_hole_or_duplicate_block ... ok
+14750:2026-12-25T10:04:57.7713151Z test tiered_kv::streaming::tests::independent_absolute_row_oracle_survives_archive_stage_and_carry ... ok
+14751:2026-12-25T10:04:57.7713771Z test tiered_kv::streaming::tests::invalid_or_overflowing_plan_refuses_before_state_change ... ok
+14752:2026-12-25T10:04:57.7714682Z test tiered_kv::streaming::tests::selection_is_identity_before_window_fills ... ok
+14753:2026-12-25T10:04:57.7715138Z test tiered_kv::tests::byte_budgets_refuse_before_allocation ... ok
+14754:2026-12-25T10:04:57.7715694Z test tiered_kv::tests::duplicate_unsorted_mixed_owner_and_overbudget_selection_is_atomic ... ok
+14755:2026-12-25T10:04:57.7716278Z test tiered_kv::tests::equal_layout_does_not_grant_truncate_ownership ... ok
+14756:2026-12-25T10:04:57.7716939Z test tiered_kv::tests::partial_transfer_failure_poison_and_retry_recopies_every_block ... ok
+14757:2026-12-25T10:04:57.7717489Z test tiered_kv::tests::physical_slots_do_not_replace_absolute_positions ... ok
+14758:2026-12-25T10:04:57.7718016Z test tiered_kv::tests::qwen27_q8_bytes_include_both_sides_and_generation_reserve ... ok
+14759:2026-12-25T10:04:57.7718860Z test tiered_kv::tests::revised_suffix_or_recycled_request_never_reuses_stale_bytes ... ok
+14760:2026-12-25T10:04:57.7719371Z test tiered_kv::tests::unchanged_blocks_have_zero_transfers_and_one_change_copies_once ... ok
+15118:2026-12-25T10:05:08.6579871Z Ran 86 tests in 10.763s
+15121:2026-12-25T10:05:08.6752047Z test tiered_receipt_tools ... ok

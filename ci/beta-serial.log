@@ -1,0 +1,14 @@
+
+running 6 tests
+test dflash::construction_tests::awq_sidecar_copy_failure_propagates_and_frees_trunk ... [hip-bridge] GPU_PINNED_MIN_XFER_SIZE=100000: pageable weight copies staged out of reclaim
+skip: no GPU
+ok
+test dflash::construction_tests::late_base_scratch_failure_reuses_every_staged_owner ... ignored, requires an AMD GPU; exercises real base-scratch rollback and retry
+test dflash::construction_tests::late_layer_failure_reuses_every_completed_layer ... ignored, requires an AMD GPU and the canonical Qwen3.5-27B DFlash draft
+test dflash::construction_tests::late_weight_failure_reuses_every_staged_owner ... ignored, requires an AMD GPU and the canonical Qwen3.5-27B DFlash draft
+test dflash::construction_tests::late_window_extension_failure_reuses_base_and_extensions ... ignored, requires an AMD GPU; exercises real window-extension rollback and retry
+test dflash::construction_tests::leaf_upload_copy_failure_returns_pool_allocation ... skip: no GPU
+ok
+
+test result: ok. 2 passed; 0 failed; 4 ignored; 0 measured; 2252 filtered out; finished in 0.11s
+

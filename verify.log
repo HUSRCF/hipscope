@@ -1,0 +1,19 @@
+gfx1100 prefill baseline peak VRAM 15344844800 peak VRAM+GTT 15392559104 max gap (ms) 50.855
+gfx1100 prefill identity peak VRAM 15344844800 peak VRAM+GTT 15392559104 max gap (ms) 50.738
+gfx1100 prefill bounded peak VRAM 15179169792 peak VRAM+GTT 15226884096 max gap (ms) 50.919
+gfx1100 prefill PASS 3 arms
+gfx1100 storage digest and byte controls PASS
+gfx1151 prefill baseline peak VRAM 16826732544 peak VRAM+GTT 16881180672 max gap (ms) 51.644
+gfx1151 prefill identity peak VRAM 16826724352 peak VRAM+GTT 16881172480 max gap (ms) 50.909
+gfx1151 prefill bounded peak VRAM 16677822464 peak VRAM+GTT 16732270592 max gap (ms) 51.047
+gfx1151 prefill PASS 3 arms
+gfx1151 singleton baseline peak VRAM 16891748352 peak VRAM+GTT 16946196480 max gap (ms) 51.103
+gfx1151 singleton identity peak VRAM 16891731968 peak VRAM+GTT 16946180096 max gap (ms) 50.844
+gfx1151 singleton bounded peak VRAM 16742838272 peak VRAM+GTT 16797286400 max gap (ms) 50.915
+gfx1151 singleton PASS 3 arms
+gfx1151 decode baseline peak VRAM 17434447872 peak VRAM+GTT 17488896000 max gap (ms) 51.072
+gfx1151 decode identity peak VRAM 17434447872 peak VRAM+GTT 17488896000 max gap (ms) 51.322
+gfx1151 decode bounded peak VRAM 17434480640 peak VRAM+GTT 17488928768 max gap (ms) 51.618
+gfx1151 decode wrong-rope peak VRAM 17434529792 peak VRAM+GTT 17488977920 max gap (ms) 50.886
+gfx1151 decode PASS 4 arms
+gfx1151 storage digest and byte controls PASS
